@@ -288,6 +288,19 @@ def build_pareto_scatter(df: pd.DataFrame, full_df: pd.DataFrame | None = None,
         lx0, lx1 = math.log10(lo_x), math.log10(hi_x)
         pad_x = max(0.08, (lx1 - lx0) * 0.06)
         x_range = [lx0 - pad_x, lx1 + pad_x]
+        # Reach the next 1-2-5 tick when an end of the data would otherwise go
+        # unlabelled: with the top model at $32 the pad stopped at $44, so the
+        # last label read $20 and the priciest frontier sat past every tick.
+        ladder, _ = _log_price_ticks(lo_x / 10, hi_x * 10)
+        if ladder:
+            if not any(10 ** x_range[0] <= v <= lo_x * 1.5 for v in ladder):
+                below = [v for v in ladder if v <= lo_x]
+                if below:
+                    x_range[0] = min(x_range[0], math.log10(below[-1]) - 0.02)
+            if not any(hi_x / 1.5 <= v <= 10 ** x_range[1] for v in ladder):
+                above = [v for v in ladder if v >= hi_x]
+                if above:
+                    x_range[1] = max(x_range[1], math.log10(above[0]) + 0.02)
         q_lo, q_hi = float(rng_df["quality"].min()), float(rng_df["quality"].max())
         pad_y = max(2.0, (q_hi - q_lo) * 0.08)
         y_range = [max(0.0, q_lo - pad_y), q_hi + pad_y]

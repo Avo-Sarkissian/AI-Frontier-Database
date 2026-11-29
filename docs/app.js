@@ -146,6 +146,7 @@ const PROVIDER_COLORS = {
   "Celeris":                 "#fdba74",
   "Sarvam":                  "#f472b6",
   "Swiss AI Initiative":     "#bee9fa",
+  "Liquid AI":               "#b1ccf9",
 };
 const DEFAULT_PROVIDER_COLOR = "#6b7280";
 

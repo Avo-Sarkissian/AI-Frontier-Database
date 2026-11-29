@@ -453,7 +453,6 @@ _LOCAL_ONLY_COLORS: dict[str, str] = {
     "InternLM":                                "#74c0fc",  # not in AA's catalogue
     "HuggingFace":                             "#fab005",  # not in AA's catalogue
     "SOLAR":                                   "#ff6b6b",  # not in AA's catalogue
-    "Liquid AI":                               "#38bdf8",  # AA paints it #000000 — no hue to mirror
     "Ornith AI":                               "#f0abfc",  # not in AA's catalogue
     "AI9Stars":                                "#795bcf",  # AA verbatim
     "Institute of Foundation Models":          "#4a6ae4",  # AA #1521a9 lifted to 4.02:1 (AA dropped "MBZUAI " 2026-09-17)

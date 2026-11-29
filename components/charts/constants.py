@@ -443,6 +443,7 @@ AA_NO_HUE: dict[str, str] = {
     "Z AI":              "collision rule — AA's blue belongs to Meta here",
     "Thinking Machines": "AA paints it #676767, which reads as the grey Other bucket",
     "Sarvam":            "AA paints it #807d77, which reads as the grey Other bucket",
+    "Liquid AI":         "AA paints it #000000, which is invisible on #111111",
 }
 
 SPOTLIGHT_PROVIDERS: tuple[str, ...] = (
@@ -498,6 +499,12 @@ CURATED_PROVIDER_COLORS: dict[str, str] = {
     "Celeris":                   "#fdba74",  # not in AA's catalogue
     "Sarvam":                    "#f472b6",  # AA paints it #807d77 — no hue to mirror
     "Swiss AI Initiative":       "#bee9fa",  # AA verbatim
+    # Moved here from data/local_models._LOCAL_ONLY_COLORS on 2026-11-29, when
+    # AA started pricing LFM3 hosted. A lab hand-picked on one tab is skipped
+    # by the automatic palette, so it rendered grey on Overview. Its old
+    # #38bdf8 sat dE 2.7 from Tencent; this is auto_palette.resolve() against
+    # every colour on the LLM tabs (dE 10.8 from Tencent, the nearest).
+    "Liquid AI":                 "#b1ccf9",  # AA paints it #000000 — no hue to mirror
 }
 
 # Every company AA lists that nobody hand-picked a colour for, coloured from
@@ -544,6 +551,10 @@ _EXPLICIT_SHAPES: dict[str, str] = {
     "Z AI":      "star-square",
     "Microsoft": "square-cross",
     "Cohere":    "circle-cross",
+    # Pinned OUTSIDE the pool: added to the hand-picked palette on 2026-11-29,
+    # and drawing from the pool alphabetically would have moved the shape of
+    # the thirteen providers after it (LongCat through Thinking Machines).
+    "Liquid AI": "octagon-open",
 }
 
 # Remaining filled symbols, assigned deterministically to every other provider
