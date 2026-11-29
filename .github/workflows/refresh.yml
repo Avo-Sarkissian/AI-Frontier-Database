@@ -27,6 +27,9 @@ on:
         default: false
 permissions:
   contents: write
+  # Failures are filed to rolling issues (scripts/health_issue.sh) instead of
+  # turning the run red: a red hourly run is an hourly email.
+  issues: write
 concurrency:
   group: refresh-data
   cancel-in-progress: false
@@ -147,14 +150,22 @@ jobs:
           [ "$due" = "true" ] && echo "Republishing freshness (no data moved)." || true
       # Absolute floor + relative drop. The old check was the floor alone, which
       # a 53% contraction (329 -> 155 rows on 2026-07-24) sailed straight past.
+      #
+      # A refusal still blocks the publish (the two steps below check its
+      # outcome), but it no longer fails the run: it is filed to a rolling
+      # issue at the end, like a scrape failure.
       - name: Sanity check — absolute floor and row-loss guard
+        id: sanity
         if: steps.guard.outputs.changed == 'true'
-        run: python data_guard.py --require-baseline ${{ inputs.allow_shrink && '--allow-shrink' || '' }}
+        continue-on-error: true
+        run: |
+          set -o pipefail
+          python data_guard.py --require-baseline ${{ inputs.allow_shrink && '--allow-shrink' || '' }} 2>&1 | tee data_guard.log
       - name: Rebuild static site (data-only)
-        if: steps.guard.outputs.changed == 'true' || steps.heartbeat.outputs.due == 'true'
+        if: steps.sanity.outcome != 'failure' && (steps.guard.outputs.changed == 'true' || steps.heartbeat.outputs.due == 'true')
         run: python build_static.py --data-only
       - name: Commit + push
-        if: steps.guard.outputs.changed == 'true' || steps.heartbeat.outputs.due == 'true'
+        if: steps.sanity.outcome != 'failure' && (steps.guard.outputs.changed == 'true' || steps.heartbeat.outputs.due == 'true')
         run: |
           git config user.name  "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -179,18 +190,51 @@ jobs:
           fi
 
       # Last, so a broken scraper never blocks publishing the datasets that did
-      # refresh — but the run still goes red instead of hiding a dead endpoint.
+      # refresh. It must not be hidden either — `|| echo ::warning::` once kept
+      # a dead image endpoint green for 29 days — but a red run emails the
+      # owner every hour it repeats (and a shrink confirmation repeats it for
+      # 12h on purpose). So each failure kind keeps ONE open issue: opened once
+      # (one email), edited on repeats (silent), closed by the first clean run.
+      # If filing the issue fails, the script exits non-zero and the run goes
+      # red after all: the fallback is the old email, never silence.
       - name: Report scrape failures
-        if: steps.scrape.outputs.failed != ''
+        if: ${{ !cancelled() }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
         run: |
-          echo "::error title=Stale datasets published::${{ steps.scrape.outputs.failed }} served from cache — the upstream endpoint is failing."
-          exit 1
+          if [ -n "${{ steps.scrape.outputs.failed }}" ]; then
+            echo "::error title=Stale datasets published::${{ steps.scrape.outputs.failed }} served from cache — the upstream endpoint is failing."
+            echo "Served from cache (no fresh data): ${{ steps.scrape.outputs.failed }}" > scrape_failed.txt
+            scripts/health_issue.sh open scrape "AA scrape failing: ${{ steps.scrape.outputs.failed }}" scrape_failed.txt
+          else
+            scripts/health_issue.sh close scrape
+          fi
+      - name: Report data-guard refusals
+        if: ${{ !cancelled() && steps.guard.outputs.changed == 'true' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          if [ "${{ steps.sanity.outcome }}" = "failure" ]; then
+            echo "::error title=Data guard refused the refresh::nothing was published; see data_guard.log below."
+            scripts/health_issue.sh open data-guard "Data guard refused the hourly refresh" data_guard.log
+          else
+            scripts/health_issue.sh close data-guard
+          fi
 
-      # After the AA report, and !cancelled() so a red AA report cannot hide it.
+      # After the AA report, and !cancelled() so a failed AA report cannot hide it.
       # data/carried/econ/fetch_state.json says which source and since when.
       - name: Report archive failures
-        if: ${{ !cancelled() && (steps.econ.outcome == 'failure' || steps.econ.outputs.failed == 'true') }}
+        if: ${{ !cancelled() }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
         run: |
-          echo "::error title=Economics archive failing::a source has failed for 24h or more (or the step crashed); see fetch_state.json below."
-          cat data/carried/econ/fetch_state.json || true
-          exit 1
+          if [ "${{ steps.econ.outcome }}" = "failure" ] || [ "${{ steps.econ.outputs.failed }}" = "true" ]; then
+            echo "::error title=Economics archive failing::a source has failed for 24h or more (or the step crashed); see fetch_state.json below."
+            cat data/carried/econ/fetch_state.json || true
+            scripts/health_issue.sh open econ "Economics archive source failing" data/carried/econ/fetch_state.json
+          else
+            scripts/health_issue.sh close econ
+          fi

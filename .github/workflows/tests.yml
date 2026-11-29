@@ -40,8 +40,12 @@ on:
 # Read-only. refresh.yml needs contents:write because it publishes; this job
 # only ever reports, and a test runner that cannot write cannot rewrite the
 # branch GitHub Pages serves.
+#
+# issues:write is the one exception: after a bot refresh, a failure is filed to
+# a rolling issue instead of failing the run (see the pytest step).
 permissions:
   contents: read
+  issues: write
 
 # The bot can push several data commits while a run is in flight. Only the tip
 # matters, so supersede rather than queue — but never cancel a PR mid-review.
@@ -79,5 +83,28 @@ jobs:
       # gets vendored into pycode.zip.
       - run: pip install --require-hashes -r requirements.lock
       - run: pip install --require-hashes -r requirements-dev.lock
+      # After a bot refresh a failure is upstream data, not anyone's commit, and
+      # it repeats every hour until fixed — one failure email per hour
+      # (2026-11-20..29: ~70). So for workflow_run the failure goes to one
+      # rolling issue (scripts/health_issue.sh) and the run stays green. A push
+      # or PR still fails red: that is a person's change and wants the email.
       - name: pytest
-        run: python -m pytest -q
+        id: pytest
+        continue-on-error: ${{ github.event_name == 'workflow_run' }}
+        run: |
+          set -o pipefail
+          python -m pytest -q -rfE 2>&1 | tee pytest.log
+      - name: Report failing tests to the health issue
+        if: github.event_name == 'workflow_run' && steps.pytest.outcome == 'failure'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          grep -E '^(FAILED|ERROR) ' pytest.log > failures.txt || tail -40 pytest.log > failures.txt
+          scripts/health_issue.sh open tests "Tests failing after the hourly data refresh" failures.txt
+      - name: Close the health issue once tests pass
+        if: github.event_name != 'pull_request' && steps.pytest.outcome == 'success'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: scripts/health_issue.sh close tests

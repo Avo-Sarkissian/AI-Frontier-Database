@@ -85,8 +85,39 @@ def test_scrape_failures_are_not_swallowed():
     steps = "\n".join(l for l in txt.splitlines() if not l.lstrip().startswith("#"))
     assert "::warning::" not in steps, "a scraper failure is being downgraded to a warning"
     assert 'echo "failed=${failed# }" >> "$GITHUB_OUTPUT"' in txt
-    assert "steps.scrape.outputs.failed != ''" in txt
-    assert "exit 1" in txt, "failed scrapes must fail the run"
+    # Loud without an hourly red run: a failure opens (or updates) one rolling
+    # issue, and only a clean run closes it.
+    report = _step_block(txt, "Report scrape failures")
+    assert '[ -n "${{ steps.scrape.outputs.failed }}" ]' in report
+    assert "scripts/health_issue.sh open scrape" in report, "failed scrapes must be reported"
+    assert "scripts/health_issue.sh close scrape" in report.split("else", 1)[1]
+    assert "GH_TOKEN: ${{ github.token }}" in report
+
+
+def test_failure_reporting_never_falls_silent():
+    """If filing the issue fails, the step must go red (the old email), not
+    pass quietly — that is how the image endpoint stayed dead for 29 days."""
+    script = "\n".join(l for l in (ROOT / "scripts" / "health_issue.sh").read_text().splitlines()
+                       if not l.lstrip().startswith("#"))
+    assert "set -euo pipefail" in script
+    assert "|| true" not in script and "::warning::" not in script
+    assert "issues: write" in WF.read_text()
+    tests_wf = (ROOT / ".github" / "workflows" / "tests.yml").read_text()
+    assert "issues: write" in tests_wf
+    # Only the bot's runs are softened; a person's push or PR still fails red.
+    assert "continue-on-error: ${{ github.event_name == 'workflow_run' }}" in tests_wf
+    assert "scripts/health_issue.sh open tests" in tests_wf
+
+
+def test_a_data_guard_refusal_still_blocks_the_publish():
+    txt = WF.read_text()
+    sanity = _step_block(txt, "Sanity check")
+    assert "id: sanity" in sanity and "continue-on-error: true" in sanity
+    assert "set -o pipefail" in sanity, "tee would swallow data_guard's exit code"
+    for step in ["Rebuild static site (data-only)", "Commit + push"]:
+        assert "steps.sanity.outcome != 'failure'" in _step_block(txt, step), (
+            f"{step!r} would publish data the guard refused")
+    assert "scripts/health_issue.sh open data-guard" in _step_block(txt, "Report data-guard refusals")
 
 
 def test_failure_is_reported_after_publishing():
@@ -419,9 +450,10 @@ def test_econ_archive_step_is_wired_and_cannot_block_publish():
     assert txt.index("git push") < txt.index("- name: Report archive failures")
     assert txt.index("- name: Report scrape failures") < txt.index("- name: Report archive failures")
     assert "!cancelled()" in report, "a red AA report would hide a dead archive source"
-    assert "steps.econ.outputs.failed == 'true'" in report
-    assert "steps.econ.outcome == 'failure'" in report
-    assert "exit 1" in report
+    assert '"${{ steps.econ.outputs.failed }}" = "true"' in report
+    assert '"${{ steps.econ.outcome }}" = "failure"' in report
+    assert "scripts/health_issue.sh open econ" in report
+    assert "scripts/health_issue.sh close econ" in report.split("else", 1)[1]
 
 
 def _econ_env(tmp_path, failing_hours: float) -> dict:
