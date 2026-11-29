@@ -11,7 +11,7 @@ import pytest
 
 from data.arch_scraper import _geometry
 from data.local_models import (
-    GPU_BY_NAME, GPUS, DEFAULT_CONTEXT_TOKENS, get_local_df, kv_cache_bytes,
+    GPU_BY_NAME, GPUS, DEFAULT_CONTEXT_TOKENS, get_local_df, kv_cache_bytes, memory_note,
     resolve_attention, usable_memory_gb, vram_breakdown,
 )
 
@@ -170,12 +170,28 @@ def test_preset_usable_memory(preset, usable):
 
 
 def test_every_unified_memory_preset_leaves_room_for_the_os():
+    # NVIDIA (DGX Spark, RTX Spark) and AMD (Ryzen AI Max) now ship unified-
+    # memory machines too, so `ram_gb` marks unified memory, not the vendor.
     for g in GPUS:
         if g["hw_type"] in ("apple", "qualcomm", "cpu"):
             assert "ram_gb" in g, g["name"]
+        if "ram_gb" in g:
             assert 0 < g["vram_gb"] < g["ram_gb"], g["name"]
+            assert g.get("gpu_max_gb") is None or g["vram_gb"] <= g["gpu_max_gb"], g["name"]
         else:
-            assert "ram_gb" not in g, g["name"]
+            assert "gpu_max_gb" not in g and "os_note" not in g, g["name"]
+
+
+def test_a_vendor_gpu_cap_binds_below_the_os_reserve():
+    """Ryzen AI Max+ 395: AMD lets the GPU address at most 96 GB of 128 GB, so
+    the preset must not hand a model the generic 124 GB."""
+    g = GPU_BY_NAME["AMD Ryzen AI Max+ 395 (128 GB)"]
+    assert g["vram_gb"] == 96
+    assert "96 GB" in memory_note(g["name"])["title"]
+
+
+def test_the_cancelled_arc_b770_is_not_offered():
+    assert not [g for g in GPUS if "B770" in g["name"]]
 
 
 def test_command_a_plus_does_not_fit_m4_max_128gb():

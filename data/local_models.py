@@ -741,6 +741,9 @@ GPUS: list[dict] = [
     {"name": "NVIDIA RTX 5060 Ti 16GB",  "vram_gb": 16,  "bandwidth_gbps": 448,  "si": "GB206", "hw_type": "nvidia", "category": "NVIDIA RTX 50"},
     {"name": "NVIDIA RTX 5060 Ti",       "vram_gb": 8,   "bandwidth_gbps": 448,  "hw_type": "nvidia", "category": "NVIDIA RTX 50"},
     {"name": "NVIDIA RTX 5060",          "vram_gb": 8,   "bandwidth_gbps": 448,  "hw_type": "nvidia", "category": "NVIDIA RTX 50"},
+    # RTX 5050 (Jul 2025): 8 GB; 320 GB/s is from launch press (wccftech) —
+    # NVIDIA's own page omits bandwidth.
+    {"name": "NVIDIA RTX 5050",          "vram_gb": 8,   "bandwidth_gbps": 320,  "hw_type": "nvidia", "category": "NVIDIA RTX 50"},
     # ── NVIDIA RTX 40 (Ada Lovelace, GDDR6X) ─────────────────────────────────
     {"name": "NVIDIA RTX 4090",          "vram_gb": 24,  "bandwidth_gbps": 1008, "hw_type": "nvidia", "category": "NVIDIA RTX 40"},
     {"name": "NVIDIA RTX 4080 Super",    "vram_gb": 16,  "bandwidth_gbps": 736,  "hw_type": "nvidia", "category": "NVIDIA RTX 40"},
@@ -816,6 +819,38 @@ GPUS: list[dict] = [
     {"name": "NVIDIA RTX 6000 Ada",      "vram_gb": 48,  "bandwidth_gbps": 960,  "hw_type": "nvidia", "category": "NVIDIA Professional"},
     {"name": "NVIDIA RTX 5000 Ada",      "vram_gb": 32,  "bandwidth_gbps": 576,  "hw_type": "nvidia", "category": "NVIDIA Professional"},
     {"name": "NVIDIA RTX A6000",             "vram_gb": 48,  "bandwidth_gbps": 768,  "hw_type": "nvidia", "category": "NVIDIA Professional"},
+    # ── NVIDIA RTX PRO Blackwell (workstation, 2025) ─────────────────────────
+    # Memory and bandwidth from NVIDIA's product pages and the RTX Blackwell
+    # PRO whitepaper v1.1 Table 4 (checked 2026-11-29):
+    # https://www.nvidia.com/content/dam/en-zz/Solutions/design-visualization/quadro-product-literature/pdf/NVIDIA-RTX-Blackwell-PRO-GPU-Architecture-v1_1.pdf
+    # PRO 6000 Workstation (600 W) and Max-Q (300 W) share the die and the
+    # 96 GB / 1,792 GB/s; only the clock (so the FLOPS) differs. The PRO 5000 is
+    # sold at 48 GB and, since 2025-12-18, 72 GB on the same 1,344 GB/s bus.
+    {"name": "NVIDIA RTX PRO 6000 Blackwell",       "vram_gb": 96, "bandwidth_gbps": 1792, "hw_type": "nvidia", "category": "NVIDIA Professional"},
+    {"name": "NVIDIA RTX PRO 6000 Blackwell Max-Q", "vram_gb": 96, "bandwidth_gbps": 1792, "hw_type": "nvidia", "category": "NVIDIA Professional"},
+    {"name": "NVIDIA RTX PRO 5000 Blackwell (72 GB)", "vram_gb": 72, "bandwidth_gbps": 1344, "hw_type": "nvidia", "category": "NVIDIA Professional"},
+    {"name": "NVIDIA RTX PRO 5000 Blackwell (48 GB)", "vram_gb": 48, "bandwidth_gbps": 1344, "hw_type": "nvidia", "category": "NVIDIA Professional"},
+    {"name": "NVIDIA RTX PRO 4500 Blackwell",       "vram_gb": 32, "bandwidth_gbps": 896,  "hw_type": "nvidia", "category": "NVIDIA Professional"},
+    {"name": "NVIDIA RTX PRO 4000 Blackwell",       "vram_gb": 24, "bandwidth_gbps": 672,  "hw_type": "nvidia", "category": "NVIDIA Professional"},
+    {"name": "NVIDIA RTX PRO 2000 Blackwell",       "vram_gb": 16, "bandwidth_gbps": 288,  "hw_type": "nvidia", "category": "NVIDIA Professional"},
+    # ── NVIDIA desktop AI systems (unified memory) ───────────────────────────
+    # DGX Spark (GB10): 128 GB LPDDR5X at 273 GB/s, shared by CPU and GPU
+    #   (docs.nvidia.com/dgx/dgx-spark/hardware.html); a 64 GB OEM-only version
+    #   started 2026-10-23. Runs DGX OS (Linux): the GPU allocates from the
+    #   whole pool, so the usable figure is the generic OS reserve, not a cap.
+    # RTX Spark N1X (Windows laptops 2026-10-16, desktops 2026-11-18): up to
+    #   128 GB. 300 GB/s comes from NVIDIA's RTX Spark porting guide, not a spec
+    #   table — docs.nvidia.com/rtx-spark/rtx-spark-porting-guide/0.1.0/overview.html
+    # DGX Station GB300: the GPU's 252 GB of HBM3e at 7.1 TB/s is what decode
+    #   streams from; the 496 GB of CPU LPDDR5X behind NVLink-C2C (396 GB/s) is
+    #   not modelled, so it is priced as a 252 GB card.
+    #   nvidia.com/en-us/products/workstations/dgx-station/
+    {"name": "NVIDIA DGX Spark (128 GB)",   "ram_gb": 128, "bandwidth_gbps": 273,  "hw_type": "nvidia", "category": "NVIDIA DGX / RTX Spark",
+     "os_note": "DGX OS keeps about 4 GB of the 128 GB; the GPU allocates from the rest of the shared pool."},
+    {"name": "NVIDIA DGX Spark (64 GB)",    "ram_gb": 64,  "bandwidth_gbps": 273,  "hw_type": "nvidia", "category": "NVIDIA DGX / RTX Spark",
+     "os_note": "The OS keeps about 4 GB of the 64 GB; the GPU allocates from the rest of the shared pool."},
+    {"name": "NVIDIA RTX Spark N1X (128 GB)", "ram_gb": 128, "bandwidth_gbps": 300, "hw_type": "nvidia", "category": "NVIDIA DGX / RTX Spark"},
+    {"name": "NVIDIA DGX Station GB300",    "vram_gb": 252, "bandwidth_gbps": 7100, "hw_type": "nvidia", "category": "NVIDIA DGX / RTX Spark"},
     # ── Apple Silicon ─────────────────────────────────────────────────────────
     # Unified memory: `ram_gb` is the tier Apple sells, and `vram_gb` is the
     # part of it Metal will let the GPU wire — see usable_memory_gb(). Bandwidth
@@ -920,14 +955,14 @@ GPUS: list[dict] = [
     # efficiency), 12-core GPU with a Neural Accelerator in every core, dual
     # 16-core Neural Engine, 170 GB/s. The GPU is a SINGLE non-configurable bin,
     # so all three memory tiers share one silicon row. Tiers: 16 / 24 / 32 GB.
-    # M6 has shipped only in the Mac mini — there is no M6 Pro/Max/Ultra yet.
+    # M6 also ships in the 14" MacBook Pro and iMac (2026-11-06). There is no
+    # M6 Pro/Max/Ultra: Bloomberg (2026-07) reports Apple is skipping them.
     # https://www.apple.com/newsroom/2026/08/apple-introduces-m6-and-m5-ultra-for-a-big-leap-in-performance-and-ai-compute/
     #   ("170GB/s of unified memory bandwidth — a 10 percent increase over M5
     #     and a 2.5x increase over M1"; 68 × 2.5 = 170 confirms both ends)
     {"name": "Apple M6 (16 GB)",         "ram_gb": 16,  "bandwidth_gbps": 153,  "hw_type": "apple",  "category": "Apple M6"},
     {"name": "Apple M6 (24 GB)",         "ram_gb": 24,  "bandwidth_gbps": 170,  "hw_type": "apple",  "category": "Apple M6"},
     {"name": "Apple M6 (32 GB)",         "ram_gb": 32,  "bandwidth_gbps": 170,  "hw_type": "apple",  "category": "Apple M6"},
-    # M5 Ultra: not yet announced (expected Mac Studio mid-2026)
     # ── Apple iPhone (on-device inference via llama.cpp Metal / Core ML) ────────
     # Named by chip, not device. `ram_gb` is the phone's RAM; usable is total
     # minus ~2 GB OS reservation (usable_memory_gb). A16 is priced at the 16e's
@@ -947,6 +982,24 @@ GPUS: list[dict] = [
     {"name": "AMD RX 9070",              "vram_gb": 16,  "bandwidth_gbps": 640,  "hw_type": "amd",    "category": "AMD RDNA 4"},
     {"name": "AMD RX 9060 XT (16 GB)",   "vram_gb": 16,  "bandwidth_gbps": 320,  "hw_type": "amd",    "category": "AMD RDNA 4"},
     {"name": "AMD RX 9060 XT (8 GB)",    "vram_gb": 8,   "bandwidth_gbps": 320,  "hw_type": "amd",    "category": "AMD RDNA 4"},
+    # RX 9070 GRE (global 2026-06-02): 12 GB, 432 GB/s, AMD spec page.
+    {"name": "AMD RX 9070 GRE",          "vram_gb": 12,  "bandwidth_gbps": 432,  "hw_type": "amd",    "category": "AMD RDNA 4"},
+    # Radeon AI PRO R9700 (retail 2025-10-27): 32 GB, 640 GB/s, AMD spec page.
+    # The R9700S / R9600D variants are listed by AMD with no retail date yet.
+    {"name": "AMD Radeon AI PRO R9700",  "vram_gb": 32,  "bandwidth_gbps": 640,  "hw_type": "amd",    "category": "AMD RDNA 4"},
+    # ── AMD Ryzen AI Max (Strix Halo / Gorgon Halo, unified memory) ──────────
+    # The GPU can address only part of the pool, and AMD states how much:
+    # up to 96 GB of a 128 GB Ryzen AI Max+ 395 (its "Variable Graphics
+    # Memory" maximum) and up to 160 GB of a 192 GB PRO 495. `gpu_max_gb`
+    # carries that vendor cap. Bandwidth: 256 GB/s for the 395 (AMD Ryzen AI
+    # Halo user manual, LPDDR5X-8000 x 256-bit), 273 GB/s for the 495
+    # (LPDDR5X-8533 x 256-bit).
+    # amd.com/en/products/processors/laptop/ryzen/ai-300-series/amd-ryzen-ai-max-plus-395.html
+    # amd.com/en/products/processors/desktops/ryzen/ryzen-ai-halo/ryzen-ai-max-plus-pro-495.html
+    {"name": "AMD Ryzen AI Max+ 395 (128 GB)",     "ram_gb": 128, "bandwidth_gbps": 256, "gpu_max_gb": 96,  "hw_type": "amd", "category": "AMD Ryzen AI Max (unified)",
+     "os_note": "AMD lets the GPU address at most 96 GB of the 128 GB (Variable Graphics Memory). On Linux a larger GTT can be configured; if you have, type your own figure."},
+    {"name": "AMD Ryzen AI Max+ PRO 495 (192 GB)", "ram_gb": 192, "bandwidth_gbps": 273, "gpu_max_gb": 160, "hw_type": "amd", "category": "AMD Ryzen AI Max (unified)",
+     "os_note": "AMD lets the GPU address at most 160 GB of the 192 GB."},
     # ── AMD RDNA 3 ────────────────────────────────────────────────────────────
     {"name": "AMD RX 7900 XTX",          "vram_gb": 24,  "bandwidth_gbps": 960,  "hw_type": "amd",    "category": "AMD RDNA 3"},
     {"name": "AMD RX 7900 XT",           "vram_gb": 20,  "bandwidth_gbps": 800,  "hw_type": "amd",    "category": "AMD RDNA 3"},
@@ -962,9 +1015,16 @@ GPUS: list[dict] = [
     {"name": "AMD RX 6700 XT",           "vram_gb": 12,  "bandwidth_gbps": 384,  "hw_type": "amd",    "category": "AMD RDNA 2"},
     # ── Intel Arc (Battlemage, 2024–2025) ─────────────────────────────────────
     # Arc B580: 12 GB GDDR6, 192-bit, 456 GB/s — best value AI card at launch
-    # Arc B770: 16 GB GDDR6, 256-bit, 608 GB/s — announced, ships Q2 2025
     # Arc A770: 16 GB GDDR6, 256-bit, 560 GB/s — Alchemist (2022), still relevant
-    {"name": "Intel Arc B770 (16 GB, unreleased)",   "vram_gb": 16,  "bandwidth_gbps": 608,  "si": "Intel Arc B770 (16 GB)", "hw_type": "intel",  "category": "Intel Arc"},
+    # The consumer Arc B770 was listed here as "unreleased" for a year; it was
+    # cancelled (XDA, PC Gamer, 2026-02) and its BMG-G31 die shipped as the
+    # Arc Pro B70 instead. Arc Pro specs from intel.com SKU pages / datasheets:
+    # B70 32 GB 608 GB/s (2026-03-25), B65 32 GB 608 GB/s (2026-04),
+    # B60 24 GB 456 GB/s, B50 16 GB 224 GB/s (2025).
+    {"name": "Intel Arc Pro B70",        "vram_gb": 32,  "bandwidth_gbps": 608,  "hw_type": "intel",  "category": "Intel Arc"},
+    {"name": "Intel Arc Pro B65",        "vram_gb": 32,  "bandwidth_gbps": 608,  "hw_type": "intel",  "category": "Intel Arc"},
+    {"name": "Intel Arc Pro B60",        "vram_gb": 24,  "bandwidth_gbps": 456,  "hw_type": "intel",  "category": "Intel Arc"},
+    {"name": "Intel Arc Pro B50",        "vram_gb": 16,  "bandwidth_gbps": 224,  "hw_type": "intel",  "category": "Intel Arc"},
     {"name": "Intel Arc B580 (12 GB)",   "vram_gb": 12,  "bandwidth_gbps": 456,  "hw_type": "intel",  "category": "Intel Arc"},
     {"name": "Intel Arc A770 (16 GB)",   "vram_gb": 16,  "bandwidth_gbps": 560,  "hw_type": "intel",  "category": "Intel Arc"},
     {"name": "Intel Arc A770 (8 GB)",    "vram_gb": 8,   "bandwidth_gbps": 512,  "hw_type": "intel",  "category": "Intel Arc"},
@@ -978,6 +1038,11 @@ GPUS: list[dict] = [
     {"name": "Snapdragon X Elite (32 GB)","ram_gb": 32, "bandwidth_gbps": 135,  "hw_type": "qualcomm","category": "Qualcomm Snapdragon X"},
     {"name": "Snapdragon X Plus (64 GB)", "ram_gb": 64, "bandwidth_gbps": 135,  "hw_type": "qualcomm","category": "Qualcomm Snapdragon X"},
     {"name": "Snapdragon X Plus (32 GB)", "ram_gb": 32, "bandwidth_gbps": 135,  "hw_type": "qualcomm","category": "Qualcomm Snapdragon X"},
+    # Snapdragon X2 (retail ~2026-04, HP OmniBook Ultra 14 G2, Asus Zenbook
+    # A14/A16). Qualcomm product brief: X2 Elite Extreme 192-bit LPDDR5X-9523
+    # = 228 GB/s (48 GB is the configuration shipped); X2 Elite 128-bit =
+    # 152 GB/s. qualcomm.com/.../Snapdragon-X2-Elite-Product-Brief.pdf
+    {"name": "Snapdragon X2 Elite Extreme (48 GB)", "ram_gb": 48, "bandwidth_gbps": 228, "hw_type": "qualcomm", "category": "Qualcomm Snapdragon X"},
     # ── CPU Only ─────────────────────────────────────────────────────────────
     # System RAM, less the same fixed OS reserve as Snapdragon.
     {"name": "CPU only — DDR5 laptop",     "ram_gb": 16,  "bandwidth_gbps": 89.6,  "hw_type": "cpu",    "category": "CPU Only"},
@@ -1032,6 +1097,10 @@ def usable_memory_gb(gpu: dict) -> float:
         usable = ram * frac
     else:
         usable = ram - DESKTOP_OS_RESERVE_GB
+    # A vendor-stated ceiling on what the GPU may address (Ryzen AI Max's
+    # Variable Graphics Memory maximum) binds below the OS reserve.
+    if gpu.get("gpu_max_gb") is not None:
+        usable = min(usable, gpu["gpu_max_gb"])
     # Whole GB, rounded DOWN: the VRAM box this lands in steps by 1, and
     # rounding up would hand back a fraction of a GB the OS has claimed.
     return max(int(usable + 1e-9), 0)
@@ -1066,7 +1135,9 @@ def memory_note(gpu_name, vram_value=None) -> dict | None:
         except (TypeError, ValueError):
             return None
     ram = g["ram_gb"]
-    if g.get("category") == "Apple — iPhone":
+    if g.get("os_note"):
+        why = g["os_note"]
+    elif g.get("category") == "Apple — iPhone":
         why = f"iOS keeps about {IPHONE_OS_RESERVE_GB} GB of the {ram:g} GB for itself."
     elif g.get("hw_type") == "apple":
         frac = "2/3" if ram <= MAC_WIRED_SMALL_MAX_GB else "3/4"
@@ -1131,6 +1202,9 @@ SILICON: dict[str, dict] = {
     "GB206":                               {"fp16_tflops":    47.4, "int8_tops":   189.8},
     "NVIDIA RTX 5060 Ti":                  {"fp16_tflops":    47.4, "int8_tops":   189.8},
     "NVIDIA RTX 5060":                     {"fp16_tflops":    38.4, "int8_tops":   153.5},
+    # RTX 5050: 421 sparse-FP4 AI TOPS / 8 = 52.6 FP16-accumulate, halved for
+    # the GeForce FP32-accumulate rate. Derived, not printed.
+    "NVIDIA RTX 5050":                     {"fp16_tflops":    26.3, "int8_tops":    None},
     # -- NVIDIA GeForce RTX 40 (Ada) — whitepaper v2.02 App. A Tbl 2 ---------------
     "NVIDIA RTX 4090":                     {"fp16_tflops":   165.2, "int8_tops":   660.6},
     "NVIDIA RTX 4080 Super":               {"fp16_tflops":   104.5, "int8_tops":     418},
@@ -1184,6 +1258,23 @@ SILICON: dict[str, dict] = {
     "NVIDIA RTX 6000 Ada":                 {"fp16_tflops":   364.2, "int8_tops":   728.5},
     "NVIDIA RTX 5000 Ada":                 {"fp16_tflops":   261.2, "int8_tops":   522.2},
     "NVIDIA RTX A6000":                    {"fp16_tflops":   154.8, "int8_tops":   309.7},
+    # -- NVIDIA RTX PRO Blackwell -------------------------------------------------
+    # 6000 / 6000 Max-Q: whitepaper v1.1 Table 4, dense FP16 with FP32 accumulate
+    # (professional parts run both accumulate modes at full rate). 5000 / 4500 /
+    # 4000: DERIVED as the product page's sparse-FP4 "AI TOPS" / 8, the ratio
+    # that reproduces the whitepaper's 503.8 from the 6000's 4,032. The PRO 2000
+    # page does not say its 545 TOPS is sparse, so it stays unsourced.
+    "NVIDIA RTX PRO 6000 Blackwell":       {"fp16_tflops":   503.8, "int8_tops":    None},
+    "NVIDIA RTX PRO 6000 Blackwell Max-Q": {"fp16_tflops":   438.9, "int8_tops":    None},
+    "NVIDIA RTX PRO 5000 Blackwell":       {"fp16_tflops":     258, "int8_tops":    None},
+    "NVIDIA RTX PRO 4500 Blackwell":       {"fp16_tflops":     202, "int8_tops":    None},
+    "NVIDIA RTX PRO 4000 Blackwell":       {"fp16_tflops":     161, "int8_tops":    None},
+    "NVIDIA RTX PRO 2000 Blackwell":       {"fp16_tflops":    None, "int8_tops":    None},
+    # -- NVIDIA DGX / RTX Spark — NVIDIA publishes only sparse-FP4 "PFLOP"
+    #    figures with no dense FP16 row, so the compute roof is unknown.
+    "NVIDIA DGX Spark":                    {"fp16_tflops":    None, "int8_tops":    None},
+    "NVIDIA RTX Spark N1X":                {"fp16_tflops":    None, "int8_tops":    None},
+    "NVIDIA DGX Station GB300":            {"fp16_tflops":    None, "int8_tops":    None},
     # -- Apple M1 — cores x 512 FP16 FLOPS/clk (128 FP32 ALUs, FP16 2x) ------------
     "Apple M1":                            {"fp16_tflops":     5.2, "int8_tops":    None},
     "Apple M1 Pro":                        {"fp16_tflops":    10.4, "int8_tops":    None},
@@ -1222,6 +1313,12 @@ SILICON: dict[str, dict] = {
     "AMD RX 9070 XT":                      {"fp16_tflops":     195, "int8_tops":     389},
     "AMD RX 9070":                         {"fp16_tflops":     145, "int8_tops":     289},
     "AMD RX 9060 XT":                      {"fp16_tflops":     103, "int8_tops":     205},
+    # AMD spec pages, "Peak Half Precision Matrix" dense (accumulate unstated).
+    "AMD RX 9070 GRE":                     {"fp16_tflops":     137, "int8_tops":    None},
+    "AMD Radeon AI PRO R9700":             {"fp16_tflops":     191, "int8_tops":    None},
+    # -- AMD Ryzen AI Max — Radeon 8060S-class iGPU, AMD's "FP16 AI Compute"
+    "AMD Ryzen AI Max+ 395":               {"fp16_tflops":      60, "int8_tops":    None},
+    "AMD Ryzen AI Max+ PRO 495":           {"fp16_tflops":      61, "int8_tops":    None},
     # -- AMD Radeon RDNA 3 — WMMA; AMD lists INT8 equal to FP16 here ---------------
     "AMD RX 7900 XTX":                     {"fp16_tflops":     123, "int8_tops":     123},
     "AMD RX 7900 XT":                      {"fp16_tflops":     103, "int8_tops":     103},
@@ -1236,13 +1333,18 @@ SILICON: dict[str, dict] = {
     "AMD RX 6800":                         {"fp16_tflops":   32.33, "int8_tops":    None},
     "AMD RX 6700 XT":                      {"fp16_tflops":   26.43, "int8_tops":    None},
     # -- Intel Arc (Xe / Xe2 XMX) --------------------------------------------------
-    "Intel Arc B770 (16 GB)":              {"fp16_tflops":   186.8, "int8_tops":   373.6},
+    # Arc Pro: dense INT8 XMX TOPS from Intel's SKU pages; FP16 is half.
+    "Intel Arc Pro B70":                   {"fp16_tflops":   183.5, "int8_tops":     367},
+    "Intel Arc Pro B65":                   {"fp16_tflops":    98.5, "int8_tops":     197},
+    "Intel Arc Pro B60":                   {"fp16_tflops":    98.5, "int8_tops":     197},
+    "Intel Arc Pro B50":                   {"fp16_tflops":      85, "int8_tops":     170},
     "Intel Arc B580":                      {"fp16_tflops":   116.5, "int8_tops":     233},
     "Intel Arc A770":                      {"fp16_tflops":   137.6, "int8_tops":   275.1},
     "Intel Arc A750":                      {"fp16_tflops":   117.4, "int8_tops":   234.9},
     # -- Qualcomm Snapdragon X — Adreno GPU ----------------------------------------
     "Snapdragon X Elite":                  {"fp16_tflops":     9.2, "int8_tops":    None},
     "Snapdragon X Plus":                   {"fp16_tflops":     7.6, "int8_tops":    None},
+    "Snapdragon X2 Elite Extreme":         {"fp16_tflops":    None, "int8_tops":    None},
     # -- x86 CPU — peak AVX-512/AMX; the LOWBIT roof is what actually binds --------
     "CPU only — DDR5 laptop":              {"fp16_tflops":    2.05, "int8_tops":     4.1},
     "CPU only — DDR5 desktop":             {"fp16_tflops":    9.01, "int8_tops":      18},
