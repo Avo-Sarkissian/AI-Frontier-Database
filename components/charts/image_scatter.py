@@ -1,7 +1,7 @@
 """
 Image generation charts.
 
-build_image_faceted  — 3-column rankings: Photorealistic / Artistic / Text & Type
+build_image_faceted  — 4-column rankings: Overall (live) / Photorealistic / Artistic / Text
 build_image_rankings — full ELO rankings bar (all models, secondary view)
 """
 import pandas as pd
@@ -20,7 +20,16 @@ from data.image_models import PROVIDER_COLORS, DEFAULT_COLOR
 #
 # Each column now names its successor first and keeps the retired column as a
 # fallback, so an older cached CSV (or an upstream revert) still renders.
+#
+# OVERALL comes first because it is the only column still live. AA stopped
+# publishing the per-category breakdown on 2026-09-07 (captions.py), so the
+# three style columns are frozen and every model released since carries none of
+# them. With only those columns on the tab, the arena's current top five
+# (GPT Image 2.6 Sunburst at 1266, MAI-Image-2.7, ...) appeared nowhere on it
+# (2026-11-29: 9 of the top 15 by overall ELO had no style score).
 _CATEGORIES = [
+    {"key": "overall",        "label": "Overall (live)",         "accent": "#e5e7eb",
+     "elo_cols": ["elo"]},
     {"key": "photorealistic", "label": "Photorealistic",         "accent": "#60a5fa",
      "elo_cols": ["elo_live_action_film", "elo_general_photorealistic"]},
     {"key": "artistic",       "label": "Illustration & Animation", "accent": "#c084fc",
@@ -158,9 +167,9 @@ def build_image_faceted(df: pd.DataFrame, full_df: pd.DataFrame | None = None) -
     any_open = False
 
     fig = make_subplots(
-        rows=1, cols=3,
+        rows=1, cols=len(_CATEGORIES),
         shared_yaxes=False,
-        horizontal_spacing=0.14,
+        horizontal_spacing=0.13,
         subplot_titles=[c["label"] for c in _CATEGORIES],
     )
 
@@ -243,9 +252,9 @@ def build_image_faceted(df: pd.DataFrame, full_df: pd.DataFrame | None = None) -
         plot_bgcolor=BG,
         font=dict(family=FONT, color="#999999", size=12),
         title=dict(
-            text=("Image Models by Style"
+            text=("Image Models: Overall and by Style"
                   "  <span style='font-size:12px;color:#777777;font-weight:400'>"
-                  f"  ·  arena ELO within each category, one shared scale"
+                  f"  ·  arena ELO, one shared scale  ·  style columns frozen 2026-09-07"
                   f"  ·  top {_TOP_N} per column"
                   + ("  ·  hollow = open weights" if any_open else "")
                   + "</span>"),
@@ -261,7 +270,7 @@ def build_image_faceted(df: pd.DataFrame, full_df: pd.DataFrame | None = None) -
         ),
     )
 
-    for i in range(1, 4):
+    for i in range(1, len(_CATEGORIES) + 1):
         xref = f"xaxis{i}" if i > 1 else "xaxis"
         yref = f"yaxis{i}" if i > 1 else "yaxis"
         fig.layout[xref].update(

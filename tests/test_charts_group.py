@@ -69,12 +69,28 @@ def _key(d) -> str:
     ("cost_calc", lambda i: build_cost_calc(i["hosted"], monthly_tokens_m=1.0)),
     ("provider_leaderboard", lambda i: build_provider_leaderboard(i["hosted"])),
     ("video_rankings", lambda i: build_video_rankings(i["video"], full_df=i["video"])),
-    ("image_faceted", lambda i: build_image_faceted(i["image"])),
     ("image_rankings", lambda i: build_image_rankings(i["image"])),
 ])
 def test_batched_annotations_match_the_per_row_capture_exactly(inputs, golden, name, build):
     """Same annotations, same order, same properties as the add_annotation loop."""
     assert _anns(build(inputs)) == golden[name]
+
+
+def test_image_faceted_labels_every_dot_on_its_own_facet(inputs):
+    """The golden capture predates the live Overall column (2026-11-29: AA froze
+    the style ELOs, so a fourth facet was added first), so the contract is
+    asserted directly: one subplot title per facet, then exactly one price
+    label per dot, on that dot's x and y, in that facet's axes."""
+    from components.charts.image_scatter import _CATEGORIES
+    fig = build_image_faceted(inputs["image"])
+    after = _anns(fig)
+    titles = [a for a in after if a.get("yref") == "paper"]
+    assert [a["text"] for a in titles] == [c["label"] for c in _CATEGORIES]
+    labels = [a for a in after if a.get("yref") != "paper"]
+    dots = [(t.xaxis or "x", t.yaxis or "y", x, y)
+            for t in fig.data for x, y in zip(t.x, t.y)]
+    assert [(a["xref"], a["yref"], a["x"], a["y"]) for a in labels] == dots
+    assert all(a["text"].endswith("/1k") or a["text"].endswith("n/a") for a in labels)
 
 
 @pytest.mark.parametrize("mode", ["single", "throughput"])

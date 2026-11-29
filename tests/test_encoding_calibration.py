@@ -172,8 +172,9 @@ def test_every_image_dot_falls_inside_its_axis():
     for provider in sorted(full["provider"].dropna().unique()):
         fig = json.loads(build_image_faceted(full[full["provider"] == provider],
                                              full_df=full).to_json())
+        from components.charts.image_scatter import _CATEGORIES
         axes = [fig["layout"].get(k, {}).get("range")
-                for k in ("xaxis", "xaxis2", "xaxis3")]
+                for k in ["xaxis"] + [f"xaxis{i}" for i in range(2, len(_CATEGORIES) + 1)]]
         for trace in fig["data"]:
             if not trace.get("x"):
                 continue
@@ -193,8 +194,22 @@ def test_image_facets_are_dots_on_one_shared_scale():
     full = get_image_df()
     fig = json.loads(build_image_faceted(full, full_df=full).to_json())
     assert not [t for t in fig["data"] if t.get("type") == "bar"], "ELO is still drawn as bars"
-    ranges = [fig["layout"][k]["range"] for k in ("xaxis", "xaxis2", "xaxis3")]
-    assert ranges[0] == ranges[1] == ranges[2], f"facets on different scales: {ranges}"
+    from components.charts.image_scatter import _CATEGORIES
+    keys = ["xaxis"] + [f"xaxis{i}" for i in range(2, len(_CATEGORIES) + 1)]
+    ranges = [fig["layout"][k]["range"] for k in keys]
+    assert all(r == ranges[0] for r in ranges), f"facets on different scales: {ranges}"
+
+
+def test_image_tab_shows_the_arena_leader():
+    """AA froze the per-style ELOs on 2026-09-07, so with only style columns
+    the arena's current #1 (and 9 of its top 15) appeared nowhere on the tab.
+    The live Overall column must carry the overall top models."""
+    full = get_image_df()
+    fig = json.loads(build_image_faceted(full, full_df=full).to_json())
+    first = fig["data"][0]
+    leader = full.sort_values("elo", ascending=False).iloc[0]
+    assert leader["model"] in [c[0] for c in first["customdata"]], (
+        f"{leader['model']} (ELO {leader['elo']:.0f}) is not on the Image Gen tab")
 
 
 def test_image_axis_range_is_filter_invariant():
@@ -204,13 +219,14 @@ def test_image_axis_range_is_filter_invariant():
     full = get_image_df()
     def ranges(frame):
         fig = json.loads(build_image_faceted(frame, full_df=full).to_json())
-        return [fig["layout"].get(k, {}).get("range")
-                for k in ("xaxis", "xaxis2", "xaxis3")]
+        from components.charts.image_scatter import _CATEGORIES
+        keys = ["xaxis"] + [f"xaxis{i}" for i in range(2, len(_CATEGORIES) + 1)]
+        return [fig["layout"].get(k, {}).get("range") for k in keys]
     base = ranges(full)
     top = full["provider"].value_counts().index[0]
     sub = full[full["provider"] == top]
     got = ranges(sub)
-    assert got[0] == got[1] == got[2]
+    assert all(g == got[0] for g in got)
     assert got[0][1] == base[0][1], "a filter moved the top of the scale"
     assert got[0][0] <= base[0][0], "a filter tightened the scale around its own models"
     # The leader's own models: every one already in the market's top 12 of

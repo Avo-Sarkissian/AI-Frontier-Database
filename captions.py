@@ -77,8 +77,8 @@ CAPTIONS: dict[str, str] = {
         "The bars below rank the models that fit by intelligence, with estimated speed."
     ),
     'image': (
-        "Image models by arena ELO in three styles, one dot per model on one shared "
-        "scale, so further right is preferred more often. "
+        "Image models by arena ELO, overall and in three styles, one dot per model "
+        "on one shared scale, so further right is preferred more often. "
         "Hollow = open weights; the label is price per 1,000 images."
     ),
     'video': (
@@ -164,9 +164,10 @@ METHODS: dict[str, list[str]] = {
         "throughput in tokens/second.",
         "Models within ±2 points of each other are effectively tied — small deltas "
         "are within measurement variance.",
-        "About half these scores are estimated by Artificial Analysis rather than "
-        "measured: since its 2026-09 rebuild it extrapolates the index for models it "
-        "has not yet run the full evaluation suite on. Click any model for which it is.",
+        "Every score here is one Artificial Analysis measured. From 2026-09 until its "
+        "index v5 (early 2026-11) AA extrapolated scores for models it had not fully "
+        "run; it now publishes none for them, so a model AA has not scored is left "
+        "out rather than shown with a guess.",
         "Outlined bars = open weights (Artificial Analysis's flag, or a name match "
         "to its open-weights list where a row has no flag; the hover says which), "
         "solid = closed.",
@@ -203,9 +204,10 @@ METHODS: dict[str, list[str]] = {
         "~1,500 pages. Chart sorts cheapest-first.",
     ],
     'table': [
-        "Score = AA Intelligence Index (composite benchmark, higher = better) — "
-        "about half are estimated by Artificial Analysis rather than measured, which "
-        "the ↓CSV export marks per row.",
+        "Score = AA Intelligence Index (composite benchmark, higher = better), as "
+        "measured by Artificial Analysis. Since its index v5 (early 2026-11) AA "
+        "publishes no estimated scores, so a model it has not scored is not listed; "
+        "the ↓CSV export still carries the per-row estimated flag.",
         "Value = Score ÷ Price (quality per dollar). Price = effective $/M tokens at "
         "the MIX setting; the column header names it (default: our 1:3 in:out "
         "blend, not AA's). Latency = time-to-first-token (TTFT) in seconds.",
@@ -264,11 +266,11 @@ METHODS: dict[str, list[str]] = {
     'image': [
         "ELO scores from the Artificial Analysis Image Arena — blind pairwise human "
         "votes, so they rank models against each other and have no meaningful zero.",
-        "Overall ELO and price refresh hourly. The per-style scores each column "
-        "ranks on do not: Artificial Analysis retired its public per-category "
+        "The Overall column and every price refresh hourly. The three style "
+        "columns do not: Artificial Analysis retired its public per-category "
         "breakdown on 2026-09-07 and now publishes it only to API-key holders, so "
         "those are the last published figures and a model released since then "
-        "carries none.",
+        "appears only under Overall.",
     ],
     'video': [
         "Scraped hourly from the Artificial Analysis Video Arena. Elo comes from "
@@ -412,9 +414,10 @@ METHODS: dict[str, list[str]] = {
         "STACK: each layer's dollars per year on one log axis, never added (one "
         "layer's revenue is the next one's cost): Nvidia's data-center revenue for "
         "the quarter to 26 Jul 2026 (10-Q, $89.0B) × 4; the four hyperscalers' 2026 "
-        "capex guidance, which is spend, not revenue (Alphabet $195–205B and "
-        "Microsoft ~$175B for calendar 2026 from their CFOs, Meta $135–145B from its "
-        "Q3 release, Amazon ~$220B company-wide cash capex from its CEO); the sum of "
+        "capex guidance, which is spend, not revenue, as of the Q3 2026 calls "
+        "(Alphabet $195–205B, reaffirmed, and Microsoft ~$170B for calendar 2026, "
+        "cut from ~$175B, from their CFOs; Meta $135–145B from its Q3 release; "
+        "Amazon ~$220B company-wide cash capex, reaffirmed); the sum of "
         "each lab's latest Epoch run-rate or ARR dated within a year of the newest "
         "(gross and net mixed, as above); and Cursor's reported >$4B ARR (early June "
         "2026), one app, so a floor. The dashed line reruns Sequoia's \"AI's $600B "

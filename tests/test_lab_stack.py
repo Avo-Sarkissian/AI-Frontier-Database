@@ -64,8 +64,8 @@ def test_nvidia_quarter_is_the_filed_10q_figure_annualised():
 def test_capex_layer_sums_the_four_guidance_rows():
     s = _stack()
     assert s.loc["capex", "n_parts"] == 4
-    assert s.loc["capex", "lo"] == (195 + 135 + 175 + 220) * 1e9
-    assert s.loc["capex", "hi"] == (205 + 145 + 175 + 220) * 1e9
+    assert s.loc["capex", "lo"] == (195 + 135 + 170 + 220) * 1e9
+    assert s.loc["capex", "hi"] == (205 + 145 + 170 + 220) * 1e9
     names = {p["name"] for p in s.loc["capex", "parts"]}
     assert names == {"Alphabet", "Meta", "Microsoft", "Amazon"}
     led = L.load_ledger().set_index("row_id")
@@ -123,7 +123,7 @@ def test_weakest_badge_and_range_format():
     led = L.load_ledger().set_index("row_id")
     assert L.fmt_value(led.loc["nvidia_dc_q2_fy27"]) == "$89.02B / quarter"
     assert L.fmt_value(led.loc["meta_capex_2026"]) == "$135–145B"
-    assert L.fmt_value(led.loc["microsoft_capex_cy2026"]) == "~$175B"
+    assert L.fmt_value(led.loc["microsoft_capex_cy2026"]) == "~$170B"
     assert L.fmt_value(led.loc["cursor_arr_2026_06"]) == ">$4B"
 
 
@@ -148,7 +148,7 @@ def test_stack_figure_layers_marks_and_references():
         r = s.loc[t.meta["layer"]]
         assert t.x[0] == pytest.approx(r["mid"])
         assert t.marker.symbol == C.badge_symbol(r["badge"])
-    assert marks[3].text[0] == "$356.1B" and marks[2].text[0] == "$725–745B"
+    assert marks[3].text[0] == "$356.1B" and marks[2].text[0] == "$720–740B"
     assert marks[0].text[0] == ">$4B"
     xs = sorted(sh.x0 for sh in fig.layout.shapes)
     assert xs == pytest.approx(sorted([s.loc["required_2024", "mid"],
