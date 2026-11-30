@@ -1,6 +1,6 @@
 {
-  "upstream_host_model_rows": 294,
-  "distinct_upstream_models": 294,
+  "upstream_host_model_rows": 296,
+  "distinct_upstream_models": 296,
   "kept": 110,
   "skipped_no_score": [
     "Agnes 2.5 Pro Beta",
@@ -80,6 +80,8 @@
     "Llama 4 Scout",
     "LongCat 2.0",
     "LongCat Flash Lite",
+    "MAI Code 2",
+    "MAI Code 2.1",
     "Magistral Medium 1.2",
     "Magistral Small 1.2",
     "Mercury 2.5",
