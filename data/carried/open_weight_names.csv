@@ -4,6 +4,7 @@ Agnes 2.5 Pro Alpha,1,aa_open_weights_catalogue,2026-08-27
 Agnes 2.5 Pro Alpha (based on Qwen3.5 397B A17B),1,aa_open_weights_catalogue,2026-09-23
 Agnes 2.5 Pro Beta,0,aa_isOpenWeights,2026-10-27
 Agnes 2.5 Pro Theta,0,aa_isOpenWeights,2026-11-16
+Amazon Ergo,1,aa_isOpenWeights,2026-12-01
 Apertus 70B Instruct,1,aa_open_weights_catalogue,2026-08-17
 Apertus 8B Instruct,1,aa_isOpenWeights,2026-08-17
 Apodex 1.1,0,aa_isOpenWeights,2026-10-27

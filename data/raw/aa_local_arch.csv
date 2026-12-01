@@ -190,3 +190,4 @@ Inkling 2 Mini,thinkingmachines/Inkling-2-Mini,gqa,24,,,8.0,128.0,,,26.389,2026-
 GLM-5.3-Flash (Max),zai-org/GLM-5.3-Flash,mla,45,512.0,0.0,,,,,321.323,2026-11-24,
 ERNIE 5.5 Flash Preview,baidu/ERNIE-5.5-Flash-Preview,mla,43,512.0,64.0,,,,,299.559,2026-11-27,
 Ling-3.2-air,inclusionAI/Ling-3.2-air,mla,42,512.0,64.0,,,,,127.921,2026-11-30,
+Amazon Ergo,Amazon-FMR/Ergo,gqa,64,,,8.0,128.0,,,1105.551,2026-12-01,

@@ -13,6 +13,13 @@
   "licenseName": "Apache 2.0",
   "parameters": 692.0
  },
+ "amazon-ergo": {
+  "inferenceParametersActiveBillions": 55.0,
+  "inputModalityImage": false,
+  "inputModalitySpeech": false,
+  "licenseName": "Amazon Ergo Open Weight License",
+  "parameters": 1100.0
+ },
  "apertus-70b-instruct": {
   "inferenceParametersActiveBillions": null,
   "inputModalityImage": false,
