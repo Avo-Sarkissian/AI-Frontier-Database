@@ -15,8 +15,8 @@ from components.charts.constants import (
     empty_figure,
     PROVIDER_COLORS, PROVIDER_SHAPES, DEFAULT_COLOR, DEFAULT_SHAPE,
     BG as _BG, GRID as _GRID, TICK as _TICK, AXIS as _AXIS, FONT as _FONT,
-    dedupe_to_best_variant, BUBBLE_PRICE_REF, BUBBLE_PRICE_FLOOR, bubble_size, safe_corr,
-    marker_outline, legend_below, CHART_MARGIN, spotlight_split, log_ticks,
+    dedupe_to_best_variant, base_model_name, BUBBLE_PRICE_REF, BUBBLE_PRICE_FLOOR, bubble_size, safe_corr,
+    marker_outline, legend_below, CHART_MARGIN, spotlight_split, log_ticks, distinct_shapes,
     place_point_labels, family_label, legend_reference, size_note, NOTE_MARGIN_T, empty_state_figure,
     weights_symbol, row_is_open,
 )
@@ -26,14 +26,16 @@ _ZONE = "rgba(255,255,255,0.02)"
 
 
 def _plottable(df: pd.DataFrame) -> pd.DataFrame:
-    """The rows this chart draws: measured speed, scored, one row per family."""
+    """The rows this chart draws: measured speed and scored. Every row, like
+    Overview's price view: EFFORT "All variants" draws each tier, any other
+    EFFORT has already chosen one per model upstream (pareto._plottable)."""
     sub = df[
         (df["speed"] > 0) &
         (df["quality"] > 0) &
         df["speed"].notna() &
         df["quality"].notna()
     ].copy()
-    return dedupe_to_best_variant(sub)
+    return sub
 
 
 def build_quadrant(df: pd.DataFrame, full_df: pd.DataFrame | None = None,
@@ -153,15 +155,21 @@ def build_quadrant(df: pd.DataFrame, full_df: pd.DataFrame | None = None,
     fig.add_hline(y=med_quality, line=dict(color="rgba(255,255,255,0.12)", width=1, dash="dot"))
     fig.add_vline(x=med_speed,   line=dict(color="rgba(255,255,255,0.12)", width=1, dash="dot"))
 
-    # Only spotlight providers get their own colour — the previous top-10-by-
-    # count rule put whichever providers happened to be dense on screen
-    # together, including pairs the palette validator never cleared.
-    plot_df, providers = spotlight_split(
-        plot_df, order_df=legend_reference(df if full_df is None else full_df))
+    # Every provider gets its own series, colour and shape, as on the price
+    # view (constants.spotlight_split, name_all). Shapes come from the
+    # unfiltered legend so a filter never changes a lab's shape.
+    ref_legend = legend_reference(df if full_df is None else full_df)
+    plot_df, providers = spotlight_split(plot_df, order_df=ref_legend, name_all=True)
+    shapes = distinct_shapes(spotlight_split(ref_legend, name_all=True)[1]
+                             if ref_legend is not None and not ref_legend.empty
+                             else providers)
     for provider in providers:
-        pdf = plot_df[plot_df["display_provider"] == provider]
+        # Name order, so the trace is the same whatever order the rows came in:
+        # the family dedupe used to impose one, and every tier is drawn now.
+        pdf = plot_df[plot_df["display_provider"] == provider].sort_values(
+            "model", kind="mergesort")
         color  = PROVIDER_COLORS.get(provider, DEFAULT_COLOR)
-        symbol = PROVIDER_SHAPES.get(provider, DEFAULT_SHAPE)
+        symbol = shapes.get(provider, DEFAULT_SHAPE)
 
         latency_str = pdf["latency"].apply(
             lambda l: f"{l:.2f}s" if pd.notna(l) and l > 0 else "N/A"
@@ -250,6 +258,10 @@ def build_quadrant(df: pd.DataFrame, full_df: pd.DataFrame | None = None,
     candidates = plot_df[
         (plot_df["speed"] > speed_p75) & (plot_df["quality"] > med_quality)
     ].sort_values(["quality", "model"], ascending=[False, True], kind="mergesort")
+    # One label per model: with every effort tier drawn, a family's tiers all
+    # cleared the bar and "Gemini 4 Hydrogen" was printed three times. The
+    # family's best-scoring tier above the bar carries its name.
+    candidates = candidates[~candidates["model"].map(family_label).duplicated()]
     markers = list(zip(plot_df["speed"], plot_df["quality"], plot_df["size"]))
     annotations += place_point_labels(
         [(r["speed"], r["quality"], family_label(r["model"]), r["size"])
@@ -264,7 +276,10 @@ def build_quadrant(df: pd.DataFrame, full_df: pd.DataFrame | None = None,
             text=(
                 "Speed vs. Intelligence  " + _sub
                 + fill_note(plot_df, basis)
-                + f"  ·  {len(plot_df)} of {len(df)} rows, one per model family"
+                + f"  ·  {len(plot_df)} of {len(df)} rows"
+                + (", one per model family"
+                   if plot_df["model"].map(base_model_name).is_unique else "")
+                + f" from {len(providers)} labs"
                 + (f"  ·  {_untimed} without a measured speed not shown" if _untimed else "")
                 + ("</span><br>" + _sub if _two_lines else "")
                 + _keys

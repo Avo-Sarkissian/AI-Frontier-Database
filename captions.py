@@ -19,21 +19,20 @@ import re
 
 CAPTIONS: dict[str, str] = {
     'overview_price': (
-        "One bubble per model family: price per 1M tokens at your MIX (log scale) "
-        "against the AA Intelligence Index, so up and to the left is better. "
-        "Bubble size = speed, hollow = open weights, and the dotted line joins the "
-        "families nothing beats on both price and score."
+        "Every model AA scores, from every lab: price per 1M tokens at your MIX "
+        "(log scale) against the AA Intelligence Index, so up and to the left is "
+        "better. Colour and shape = lab, bubble size = speed, hollow = open weights, "
+        "and the dotted line joins the models nothing beats on both price and score."
     ),
     'overview_speed': (
-        "One bubble per model family: output speed (tok/s) against the AA "
-        "Intelligence Index, so top-right is fast and smart. "
+        "Every model AA scores and has timed, from every lab: output speed (tok/s) "
+        "against the AA Intelligence Index, so top-right is fast and smart. "
         "Larger bubbles are cheaper; hollow = open weights."
     ),
     'overview_task': (
-        "One bubble per model family: what Artificial Analysis measured it costs to "
-        "run its Intelligence Index (log scale) against the score, so up and to the "
-        "left is better. MIX does not move this axis, and uncosted models are "
-        "counted in the title, never estimated."
+        "Every model AA has costed: what it measured it costs to run its "
+        "Intelligence Index (log scale) against the score, up and left is better. "
+        "MIX does not move this axis; uncosted models are counted, never estimated."
     ),
     'recommend': (
         "A suggested Claude Code model stack, one card per tier: Fast for "
@@ -114,9 +113,12 @@ CAPTIONS['overview_price_dyn'] = CAPTIONS['overview_price']
 
 METHODS: dict[str, list[str]] = {
     'overview_price': [
-        "Each bubble is one model FAMILY — the best-scoring variant, so five Claude "
-        "Opus 5 effort tiers collapse to one point rather than five near-duplicates "
-        "at the same price.",
+        "Each bubble is one model at one reasoning-effort tier, so a model AA "
+        "benchmarks at five efforts draws five bubbles, usually stacked at one "
+        "price. EFFORT = Best available (or a named tier) draws one per model. "
+        "Every lab has its own colour and shape; past the twelve largest labs the "
+        "colours are not validated for all-pairs separation, so the shape and the "
+        "hover carry identity where two hues sit close.",
         "X = price per 1M tokens at the MIX setting (log scale; default = our 1:3 "
         "in:out blend, not AA's), Y = AA Intelligence Index. Bubble size = "
         "throughput (tok/s). Hollow = open weights, filled = closed (Artificial "
@@ -124,14 +126,14 @@ METHODS: dict[str, list[str]] = {
         "recomputed for the mix. Click any bubble for full details.",
     ],
     'overview_speed': [
-        "Speed (tok/s) vs. AA Intelligence Index, one bubble per model family "
-        "(best-scoring variant). Top-right = fast and smart. Bubble size = "
+        "Speed (tok/s) vs. AA Intelligence Index, one bubble per model and effort "
+        "tier (EFFORT picks one per model). Top-right = fast and smart. Bubble size = "
         "affordability (larger = cheaper, log-scaled). Hollow = open weights. "
         "Click any bubble for full details.",
     ],
     'overview_task': [
-        "Each bubble is one model FAMILY — its best-scoring variant that Artificial "
-        "Analysis has costed (with EFFORT set, the nearest tier AA has costed).",
+        "Each bubble is one model at one effort tier that Artificial Analysis has "
+        "costed (with EFFORT set, one per model: the nearest tier AA has costed).",
         "X = AA's cost per Intelligence Index task (USD, log scale): the token "
         "counts the provider reported for the run (a canonical tokenizer where none "
         "were reported), reasoning included, with cache reads at AA's live "

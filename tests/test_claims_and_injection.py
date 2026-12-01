@@ -84,7 +84,9 @@ def test_the_overview_caption_does_not_say_one_bubble_per_model():
         assert "Each bubble is one model." not in text, (
             "a caption still claims one bubble per model"
         )
-    assert "family" in CAPTION_TEXT["overview_price"].lower()
+    # Since 2026-12-01 a bubble IS one model at one effort tier (all tiers drawn
+    # under EFFORT "All variants"); the disclosure must say so.
+    assert "effort tier" in CAPTION_TEXT["overview_price"].lower()
 
 
 def test_the_image_caption_does_not_promise_generation_time_it_has_none_of():

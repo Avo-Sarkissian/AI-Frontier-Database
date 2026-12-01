@@ -589,6 +589,52 @@ def _build_provider_shapes() -> dict[str, str]:
 
 PROVIDER_SHAPES: dict[str, str] = _build_provider_shapes()
 
+# Every Plotly base symbol that draws a FILLED area, so the hollow "-open"
+# variant can still say open weights. Left out: circle (the Other bucket's
+# marker), hexagon2 and star-triangle-up (read as hexagon / triangle-up at
+# bubble sizes, see _EXPLICIT_SHAPES), the line-only glyphs (asterisk, hash,
+# y-*, line-*, *-thin, arrow, arrow-wide), which have no fill to empty, and the
+# arrow-* heads, which at bubble size are the triangle pointing the same way
+# (Sapiens AI's arrow-left beside StepFun's triangle-left, both blue).
+_FILLED_SHAPES: tuple[str, ...] = (
+    "square", "diamond", "triangle-up", "cross", "star", "pentagon", "hexagon",
+    "triangle-down", "diamond-tall", "hourglass", "bowtie", "star-square",
+    "square-cross", "circle-cross", "hexagram", "triangle-left", "triangle-right",
+    "diamond-wide", "octagon", "star-diamond", "triangle-ne", "triangle-se",
+    "triangle-sw", "triangle-nw", "square-x", "diamond-cross", "diamond-x",
+    "circle-x", "star-triangle-down", "x",
+)
+
+
+def distinct_shapes(names) -> dict[str, str]:
+    """A filled base symbol per provider in `names`, no two the same.
+
+    PROVIDER_SHAPES is global and runs out: ~60 hand-picked and automatic
+    companies share 38 filled symbols, the pool falls back to "circle" (the
+    Other marker), and the "-open" pool entries are the same outline as their
+    filled base once a chart hollows open-weight models. That was invisible
+    while Overview named twelve labs; naming all of them (2026-12-01) put
+    Xiaomi, Upstage and Reflection on three circles and Tencent on SpaceXAI's
+    hexagon.
+
+    `names` in legend order. Each provider keeps its usual shape when that is
+    free; the rest take the first unused filled symbol, so a reshuffle reaches
+    only the providers that collided, never one that already had its own.
+    """
+    names = [n for n in names if n != "Other"]
+    out: dict[str, str] = {}
+    taken: set[str] = set()
+    for n in names:
+        base = PROVIDER_SHAPES.get(n, DEFAULT_SHAPE).removesuffix("-open")
+        if base != DEFAULT_SHAPE and base in _FILLED_SHAPES and base not in taken:
+            out[n] = base
+            taken.add(base)
+    spare = (s for s in _FILLED_SHAPES if s not in taken)
+    for n in names:
+        if n not in out:
+            out[n] = next(spare, DEFAULT_SHAPE)
+    return out
+
 # How many providers earn their own colour/shape/legend entry. Capped at the
 # size of the validated spotlight palette: past this the colours on screen would
 # no longer be a set the validator has cleared. The rest fold into "Other" — and
@@ -932,8 +978,15 @@ def log_ticks(lo: float, hi: float, fmt=None) -> tuple[list[float], list[str]]:
 
 
 def spotlight_split(df: _pd.DataFrame, provider_col: str = "provider",
-                    order_df: _pd.DataFrame | None = None):
+                    order_df: _pd.DataFrame | None = None, name_all: bool = False):
     """Split providers into their own series vs a shared "Other" bucket.
+
+    ``name_all`` gives EVERY provider its own series, colour and legend entry
+    and leaves no "Other". Overview uses it (2026-12-01, the owner's call):
+    folding all but twelve labs into grey hid the newest labs' models on the
+    one chart meant to show the whole market. Colours past the validated twelve
+    are not cleared for all-pairs separation, so shape (PROVIDER_SHAPES) and
+    the hover carry identity where two hues sit close.
 
     Returns ``(df, ordered_names)`` where df gains a ``display_provider``
     column. Only SPOTLIGHT_PROVIDERS get their own colour, which is what keeps
@@ -957,7 +1010,8 @@ def spotlight_split(df: _pd.DataFrame, provider_col: str = "provider",
     # worker's `ready` message triggers a re-render with no user action, legend
     # entries visibly swapped a few seconds after every page load.
     candidates = sorted(counts.index, key=lambda p: (-int(counts[p]), str(p)))
-    named = [p for p in candidates if p in SPOTLIGHT_PROVIDERS][:MAX_LEGEND_PROVIDERS]
+    named = (list(candidates) if name_all else
+             [p for p in candidates if p in SPOTLIGHT_PROVIDERS][:MAX_LEGEND_PROVIDERS])
     named_set = set(named)
     out["display_provider"] = out["_canon_provider"].apply(
         lambda p: p if p in named_set else "Other"
@@ -1104,12 +1158,14 @@ def place_point_labels(candidates, markers, x_range, y_range, x_log: bool = Fals
 
 def legend_reference(full_df: _pd.DataFrame) -> _pd.DataFrame:
     """The frame legend membership and order are decided on: every scored
-    family in the unfiltered catalogue. Shared by Overview's three X AXIS views
-    so a provider keeps its colour, its legend slot and its Other/own-entry
-    status whichever view (or filter) is on screen."""
+    row in the unfiltered catalogue. Shared by Overview's three X AXIS views
+    so a provider keeps its colour, shape and legend slot whichever view (or
+    filter) is on screen. Rows, not families, since Overview draws every
+    effort tier by default (2026-12-01): the legend leads with the labs that
+    put the most marks on the chart."""
     if full_df is None or full_df.empty or "quality" not in full_df.columns:
         return full_df
-    return dedupe_to_best_variant(full_df[full_df["quality"] > 0])
+    return full_df[full_df["quality"] > 0]
 
 
 # Top margin for charts carrying size_note(): the title line plus the note.

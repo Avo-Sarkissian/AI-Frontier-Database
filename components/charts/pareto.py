@@ -18,7 +18,7 @@ from components.charts.constants import (
     PROVIDER_COLORS, PROVIDER_SHAPES, DEFAULT_COLOR, DEFAULT_SHAPE,
     BG, GRID, TICK, AXIS, FONT, dedupe_to_best_variant, base_model_name,
     BUBBLE_SPEED_REF, bubble_size, safe_corr, marker_outline,
-    legend_below, CHART_MARGIN, spotlight_split, log_ticks,
+    legend_below, CHART_MARGIN, spotlight_split, log_ticks, distinct_shapes,
     weights_symbol, row_is_open, UNTIMED_RIM,
     place_point_labels, family_label, legend_reference, size_note, NOTE_MARGIN_T, empty_state_figure,
 )
@@ -73,13 +73,17 @@ def _pareto_frontier(df: pd.DataFrame, xcol: str = "price") -> pd.DataFrame:
 
 
 def _plottable(df: pd.DataFrame, xcol: str = "price") -> pd.DataFrame:
-    """The rows this chart draws: priced, scored, one row per model family.
+    """The rows this chart draws: priced and scored.
 
-    On the task axis a row also needs AA's cost per task, and the filter runs
-    BEFORE the family dedupe, so a family is drawn by its best-scoring variant
-    that AA has costed rather than dropped because its top tier was not. With
-    EFFORT set the tier is chosen upstream, so the callers select from costed
-    rows only (static_helpers.task_axis_frames) for the same guarantee."""
+    EVERY row, not one per family. EFFORT decides: "All variants" (the
+    default) draws each effort tier AA benchmarks, and any other choice has
+    already reduced the frame to one row per model upstream
+    (static_helpers.apply_filters -> select_effort). This used to collapse to
+    the best variant regardless, so the default "All variants" showed 52 of
+    109 rows and a new tier of an existing model never appeared (2026-12-01).
+
+    On the task axis a row also needs AA's cost per task; with EFFORT set the
+    callers select from costed rows only (static_helpers.task_axis_frames)."""
     sub = df[
         (df["price"] > 0) &
         (df["quality"] > 0) &
@@ -89,7 +93,7 @@ def _plottable(df: pd.DataFrame, xcol: str = "price") -> pd.DataFrame:
     if xcol == "cost_per_task":
         sub["cost_per_task"] = task_costs(sub)
         sub = sub[sub["cost_per_task"].notna()]
-    return dedupe_to_best_variant(sub)
+    return sub
 
 
 # Unmeasured-speed markers draw at the median of BUBBLE_MIN_PX..BUBBLE_MAX_PX
@@ -156,8 +160,12 @@ def build_pareto_scatter(df: pd.DataFrame, full_df: pd.DataFrame | None = None,
 
     fig = go.Figure()
 
-    plot_df, providers = spotlight_split(
-        plot_df, order_df=legend_reference(df if full_df is None else full_df))
+    ref_legend = legend_reference(df if full_df is None else full_df)
+    plot_df, providers = spotlight_split(plot_df, order_df=ref_legend, name_all=True)
+    # Shapes from the UNFILTERED legend, so a filter never changes a lab's shape.
+    shapes = distinct_shapes(spotlight_split(ref_legend, name_all=True)[1]
+                             if ref_legend is not None and not ref_legend.empty
+                             else providers)
     for provider in providers:
         pdf = plot_df[plot_df["display_provider"] == provider]
         # Draw the biggest bubbles first so small ones land on top and stay
@@ -167,7 +175,7 @@ def build_pareto_scatter(df: pd.DataFrame, full_df: pd.DataFrame | None = None,
         pdf = pdf.sort_values(["size", "model"], ascending=[False, True],
                               kind="mergesort")
         color = PROVIDER_COLORS.get(provider, DEFAULT_COLOR)
-        symbol = PROVIDER_SHAPES.get(provider, DEFAULT_SHAPE)
+        symbol = shapes.get(provider, DEFAULT_SHAPE)
 
         hover = (
             "<b>%{customdata[0]}</b><br>"
@@ -314,9 +322,14 @@ def build_pareto_scatter(df: pd.DataFrame, full_df: pd.DataFrame | None = None,
         markers = list(zip(plot_df[xcol], plot_df["quality"],
                            [s if _ok else UNMEASURED_PX for s, _ok in
                             zip(plot_df["size"], _speed_measured(plot_df))]))
+        # One label per model: with every effort tier drawn, two tiers of one
+        # family can both sit on the frontier (cost/task separates them). The
+        # stronger tier, last in price order, carries the name.
+        labelled = pareto_df[~pareto_df["model"].map(family_label)
+                             .duplicated(keep="last")]
         cands = [(r[xcol], r["quality"], family_label(r["model"]),
                   dict(zip(plot_df["model"], [m[2] for m in markers])).get(r["model"], 12))
-                 for _, r in pareto_df.iterrows()]
+                 for _, r in labelled.iterrows()]
         annotations = place_point_labels(cands, markers, x_range, y_range, x_log=True,
                                          color="rgba(0,212,255,0.85)")
 
@@ -365,12 +378,13 @@ def build_pareto_scatter(df: pd.DataFrame, full_df: pd.DataFrame | None = None,
         # tier failed, so "N of M" never goes negative.
         fams = set(_plottable(df if count_df is None else count_df)["model"]
                    .map(base_model_name))
-        n_fam = len(fams | set(plot_df["model"].map(base_model_name)))
+        costed = set(plot_df["model"].map(base_model_name))
+        n_fam, n_costed = len(fams | costed), len(costed)
         title_text = (
             "Cost per Task vs. Intelligence"
             "  <span style='font-size:12px;color:#777777;font-weight:400'>"
-            f"{len(plot_df)} of {n_fam} model families have an AA cost per task"
-            f" ({n_fam - len(plot_df)} lack one; not imputed)"
+            f"{n_costed} of {n_fam} model families have an AA cost per task"
+            f" ({n_fam - n_costed} lack one; not imputed)"
             "  ·  shape = provider"
             + hollow + "</span>"
         )
@@ -389,7 +403,10 @@ def build_pareto_scatter(df: pd.DataFrame, full_df: pd.DataFrame | None = None,
             # The fill note leads: Plotly titles do not wrap, and at 1300 px
             # the tail of this subtitle ran off the card.
             + fill_note(plot_df, basis)
-            + f"  ·  {len(plot_df)} of {len(df)} rows, one per model family"
+            + f"  ·  {len(plot_df)} of {len(df)} rows"
+            + (", one per model family"
+               if plot_df["model"].map(base_model_name).is_unique else "")
+            + f" from {len(providers)} labs"
             + "  ·  shape = provider"
             + hollow
             + "</span>"

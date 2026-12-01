@@ -12,7 +12,7 @@ import pytest
 
 from components.charts.constants import (
     PROVIDER_COLORS, PROVIDER_SHAPES, DEFAULT_SHAPE, MAX_LEGEND_PROVIDERS, UNTIMED_RIM,
-    SPOTLIGHT_PROVIDERS,
+    SPOTLIGHT_PROVIDERS, canonical_provider,
 )
 
 
@@ -103,10 +103,11 @@ def test_xaxis_ticks_span_the_data(fig, real_df):
 
 # --- legend ------------------------------------------------------------------
 
-def test_legend_is_small_enough_not_to_clip(fig):
-    """A 25-entry vertical legend is ~487px tall against a ~300px plot area,
-    so Plotly clips it and hides the major labs behind a scrollbar."""
-    assert len(_legend_traces(fig)) <= MAX_LEGEND_PROVIDERS + 2  # + Other + Pareto
+def test_legend_is_horizontal_so_every_lab_fits(fig):
+    """A 25-entry VERTICAL legend is ~487px tall against a ~300px plot area,
+    so Plotly clipped it behind a scrollbar. Overview names every lab now
+    (2026-12-01), so the legend must be the horizontal one that wraps."""
+    assert fig.layout.legend.orientation == "h"
 
 
 def test_major_providers_appear_in_legend(fig, real_df):
@@ -121,6 +122,7 @@ def test_legend_is_ordered_by_model_count_not_alphabetically(fig):
     """Alphabetical order buried the majors; densest provider must lead."""
     named = [s for s in _series(fig) if s[0] != "Other"]
     sizes = [s[1] for s in named]
+    # The fixture draws the whole catalogue, every tier, so drawn = reference.
     assert sizes == sorted(sizes, reverse=True), (
         f"legend not count-ordered: {[(s[0], s[1]) for s in named]}"
     )
@@ -200,12 +202,24 @@ def test_spotlight_palette_clears_the_normal_vision_floor():
     )
 
 
-def test_only_spotlight_providers_get_their_own_series(fig):
-    for t in _marker_traces(fig):
-        assert t.name == "Other" or t.name in SPOTLIGHT_PROVIDERS, (
-            f"{t.name} is charted as its own series but is not in the "
-            f"validated spotlight palette"
-        )
+def test_every_lab_gets_its_own_series_and_every_tier_is_drawn(fig, real_df):
+    """Overview showed 12 labs and folded the rest into grey "Other", and drew
+    one variant per family even with EFFORT on "All variants": 52 of 109 rows.
+    The owner asked for the whole market (2026-12-01)."""
+    names = {t.name for t in _marker_traces(fig)}
+    assert "Other" not in names
+    plotted = real_df[(real_df["price"] > 0) & (real_df["quality"] > 0)]
+    assert names == set(plotted["provider"].map(canonical_provider))
+    assert sum(len(t.x) for t in _marker_traces(fig)) == len(plotted)
+
+
+def test_shapes_are_stable_under_a_provider_filter(real_df):
+    full = build_pareto_scatter(real_df, full_df=real_df)
+    want = {t.name: str(t.marker.symbol).split("-open")[0] for t in _marker_traces(full)}
+    top = real_df["provider"].value_counts().index[-1]
+    sub = build_pareto_scatter(real_df[real_df["provider"] == top], full_df=real_df)
+    for t in _marker_traces(sub):
+        assert str(t.marker.symbol).split("-open")[0] == want[t.name]
 
 
 # --- bubble sizing -----------------------------------------------------------

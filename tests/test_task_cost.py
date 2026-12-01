@@ -268,7 +268,8 @@ def test_real_task_axis_counts_and_never_imputes():
     priced = DF[(DF["price"] > 0) & (DF["quality"] > 0)]
     n_fam = priced["model"].map(base_model_name).nunique()
     n_cost = priced[priced["model"].isin(costed["model"])]["model"].map(base_model_name).nunique()
-    assert len(drawn) == n_cost
+    # Every costed tier is drawn under EFFORT "All variants" (2026-12-01).
+    assert drawn == set(priced["model"]) & set(costed["model"])
     assert (f"{n_cost} of {n_fam} model families have an AA cost per task "
             f"({n_fam - n_cost} lack one; not imputed)") in fig["layout"]["title"]["text"]
     xs = [x for t in fig["data"] if t.get("mode") == "markers" for x in t["x"]]

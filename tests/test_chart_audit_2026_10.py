@@ -143,7 +143,7 @@ def test_overview_legend_order_is_the_same_in_every_x_axis_view():
     common = set.intersection(*(set(v) for v in providers.values()))
     trimmed = {x: [n for n in v if n in common] for x, v in providers.items()}
     assert trimmed["price"] == trimmed["speed"] == trimmed["task"]
-    assert providers["price"][-1] == "Other"
+    assert "Other" not in providers["price"]
 
 
 def test_the_frontier_leads_the_legend_instead_of_trailing_other():

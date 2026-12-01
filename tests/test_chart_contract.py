@@ -76,12 +76,11 @@ def test_markers_have_a_visible_separating_outline(build, real_df):
 # --- palette integrity -------------------------------------------------------
 
 @pytest.mark.parametrize("build", BUILDERS)
-def test_only_spotlight_providers_get_their_own_colour(build, real_df):
+def test_every_lab_is_named_and_coloured(build, real_df):
+    """Overview's views name every lab (2026-12-01); none falls to grey."""
     for t in _marker_traces(build(real_df)):
-        assert t.name == "Other" or t.name in SPOTLIGHT_PROVIDERS, (
-            f"{t.name} is charted as its own series but is outside the "
-            f"validated spotlight palette"
-        )
+        assert t.name != "Other"
+        assert t.name in PROVIDER_COLORS, f"{t.name} has no colour of its own"
 
 
 @pytest.mark.parametrize("build", BUILDERS)
