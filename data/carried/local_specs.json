@@ -1945,6 +1945,20 @@
   "licenseName": "OpenMDW-1.1",
   "parameters": 8.0
  },
+ "nemotron-3-5-bolt-e4b-q4km": {
+  "inferenceParametersActiveBillions": 4.0,
+  "inputModalityImage": false,
+  "inputModalitySpeech": false,
+  "licenseName": "OpenMDW-1.1",
+  "parameters": 8.0
+ },
+ "nemotron-3-5-bolt-e4b-q4km-64k": {
+  "inferenceParametersActiveBillions": 4.0,
+  "inputModalityImage": false,
+  "inputModalitySpeech": false,
+  "licenseName": "OpenMDW-1.1",
+  "parameters": 8.0
+ },
  "nemotron-3-5-lightning": {
   "inferenceParametersActiveBillions": 3.6,
   "inputModalityImage": false,
