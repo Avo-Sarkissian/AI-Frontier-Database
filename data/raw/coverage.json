@@ -1,7 +1,7 @@
 {
   "upstream_host_model_rows": 295,
   "distinct_upstream_models": 295,
-  "kept": 109,
+  "kept": 110,
   "skipped_no_score": [
     "Agnes 2.5 Pro Beta",
     "Apertus 70B Instruct",
@@ -172,7 +172,6 @@
   ],
   "skipped_no_price": [
     "A.X-K2",
-    "Amazon Ergo",
     "Command A+",
     "Gemma 4 31B (Reasoning)",
     "Gemma 4 E4B (Reasoning)",
@@ -195,18 +194,18 @@
   "skipped_deprecated": [],
   "held_deprecated": [],
   "field_coverage": {
-    "rows": 109,
-    "cost_per_task": 109,
-    "cache_hit_price": 109,
-    "cache_write_price": 52,
-    "is_open_weights": 109,
-    "is_reasoning": 109,
-    "release_date": 109,
-    "aa_slug": 109
+    "rows": 110,
+    "cost_per_task": 110,
+    "cache_hit_price": 110,
+    "cache_write_price": 53,
+    "is_open_weights": 110,
+    "is_reasoning": 110,
+    "release_date": 110,
+    "aa_slug": 110
   },
   "release_date_join": {
     "record": 0,
-    "slug": 109,
+    "slug": 110,
     "name": 0,
     "effort_slug": 0,
     "paren_name": 0,

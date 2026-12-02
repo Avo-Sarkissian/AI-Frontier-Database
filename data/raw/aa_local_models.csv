@@ -1,6 +1,6 @@
 name,family,params_b,active_b,context_k,quality,license,tags,moe,quality_estimated,coding,agentic,omniscience
 Kimi K3.1 Pro,Kimi,2800.0,104.0,1000,46.55,Kimi K3.1-Pro Licence,"vision,reasoning",True,False,,,29.87
-Amazon Ergo,Amazon,1100.0,55.0,1000,37.91,Amazon Ergo Open Weight License,reasoning,True,False,,,19.07
+Amazon Ergo,Amazon,1100.0,55.0,1000,38.02,Amazon Ergo Open Weight License,reasoning,True,False,,,19.07
 Tencent Hy4,Tencent,774.0,50.2,1049,34.57,Tencent Hy License,"vision,reasoning",True,False,,,5.4
 DeepSeek V4.1 Flash 1017 (Max),DeepSeek,552.0,16.0,1000,32.4,MIT,"vision,reasoning",True,False,,,0.9
 GLM-5.3 (Max),Z AI,753.0,40.0,1000,31.55,GLM-5.3 License,reasoning,True,False,,,6.03
