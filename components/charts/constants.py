@@ -1185,6 +1185,12 @@ def legend_reference(full_df: _pd.DataFrame) -> _pd.DataFrame:
 NOTE_MARGIN_T = 70
 
 
+def rows_note(shown: int, total: int) -> str:
+    """The Overview subtitle's row count, with its leading separator. "N of M"
+    only when something is held back: "110 of 110 rows" repeated a number."""
+    return f"  ·  {shown} rows" if shown == total else f"  ·  {shown} of {total} rows"
+
+
 def size_note(size_key: str, extras=()) -> dict:
     """The one-line key above an Overview plot, right-aligned: what bubble
     size means first, then `extras` (the correlation, ...). One builder so all

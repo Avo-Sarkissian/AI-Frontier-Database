@@ -19,7 +19,7 @@ from components.charts.constants import (
     BG, GRID, TICK, AXIS, FONT, dedupe_to_best_variant, base_model_name,
     BUBBLE_SPEED_REF, bubble_size, safe_corr, marker_outline,
     legend_below, CHART_MARGIN, spotlight_split, log_ticks, distinct_shapes,
-    weights_symbol, row_is_open, UNTIMED_RIM,
+    weights_symbol, row_is_open, UNTIMED_RIM, rows_note,
     place_point_labels, family_label, legend_reference, size_note, NOTE_MARGIN_T, empty_state_figure,
 )
 from data.open_weights import weights_labels
@@ -375,8 +375,8 @@ def build_pareto_scatter(df: pd.DataFrame, full_df: pd.DataFrame | None = None,
         # computed on that price is 23%, not 18%.
         flips = rank_flip_share(plot_df)
         if flips is not None:
-            parts.append(f"{flips[0]:.0%} of {flips[1]:,} pairs cheaper per token but "
-                         f"dearer per task (list price, {list_blend_short()})")
+            parts.append(f"{flips[0]:.0%} of {flips[1]:,} pairs cheaper per token are "
+                         f"dearer per task at list price, {list_blend_short()}")
     annotations.append(size_note("size = speed (tok/s)", parts))
 
     # Each key appears only when its encoding is on screen. Terse on purpose:
@@ -402,9 +402,15 @@ def build_pareto_scatter(df: pd.DataFrame, full_df: pd.DataFrame | None = None,
             # Rows first, like the Price view: under EFFORT "All variants"
             # this draws every tier, and "53 of 53 model families" alone read
             # as 53 marks over 110.
-            f"{len(plot_df)} rows  ·  {n_costed} of {n_fam} model families have an AA cost per task"
-            f" ({n_fam - n_costed} lack one; not imputed)"
-            "  ·  shape = provider"
+            f"{len(plot_df)} rows  ·  "
+            # "53 of 53 model families have an AA cost per task (0 lack one;
+            # not imputed)" was the whole subtitle's longest clause and said
+            # nothing; the gap is spelled out only when there is one.
+            + (f"all {n_fam} model families have an AA cost per task"
+               if n_costed == n_fam and n_fam > 1 else
+               f"{n_costed} of {n_fam} model families have an AA cost per task"
+               f" ({n_fam - n_costed} lack one; not imputed)")
+            + "  ·  shape = provider"
             + hollow + "</span>"
         )
         # Two lines: on one it overflowed a 390 px plot at both ends.
@@ -424,7 +430,7 @@ def build_pareto_scatter(df: pd.DataFrame, full_df: pd.DataFrame | None = None,
             # with a separator, so the first one's is dropped: the subtitle
             # opened "·  110 of 110 rows" at the default MIX.
             + (fill_note(plot_df, basis)
-               + f"  ·  {len(plot_df)} of {len(df)} rows"
+               + rows_note(len(plot_df), len(df))
                + (", one per model family"
                   if plot_df["model"].map(base_model_name).is_unique else "")
                + f" from {len(providers)} labs"

@@ -182,7 +182,7 @@ def test_task_axis_is_labelled_as_aa_measured_and_mix_free(frame):
     assert fig.layout.xaxis.type == "log"
     assert fig.layout.title.text.startswith("Cost per Task vs. Intelligence")
     ann = next(a.text for a in fig.layout.annotations if a.name == "note")
-    assert "log cost/task vs quality" in ann and "cheaper per token but dearer per task" in ann
+    assert "log cost/task vs quality" in ann and "cheaper per token are dearer per task" in ann
 
 
 @pytest.mark.parametrize("mix", ["agentic", "chat", ["custom", 20, 50]])
@@ -270,8 +270,11 @@ def test_real_task_axis_counts_and_never_imputes():
     n_cost = priced[priced["model"].isin(costed["model"])]["model"].map(base_model_name).nunique()
     # Every costed tier is drawn under EFFORT "All variants" (2026-12-01).
     assert drawn == set(priced["model"]) & set(costed["model"])
-    assert (f"{n_cost} of {n_fam} model families have an AA cost per task "
-            f"({n_fam - n_cost} lack one; not imputed)") in fig["layout"]["title"]["text"]
+    # The gap is spelled out only when there is one ("53 of 53 ... (0 lack
+    # one; not imputed)" said nothing).
+    assert (f"all {n_fam} model families have an AA cost per task" if n_cost == n_fam
+            else f"{n_cost} of {n_fam} model families have an AA cost per task "
+                 f"({n_fam - n_cost} lack one; not imputed)") in fig["layout"]["title"]["text"]
     xs = [x for t in fig["data"] if t.get("mode") == "markers" for x in t["x"]]
     by_model = dict(zip(DF["model"], DF["cost_per_task"]))
     for t in fig["data"]:
@@ -415,12 +418,11 @@ def test_effort_picks_the_nearest_costed_tier(effort, monkeypatch):
     costed, every = task_axis_frames(df, [], 0, "", effort)
     fig = build_pareto_scatter(costed, full_df=df, x="task", count_df=every)
     assert _marker_models(fig) == {"Tiered (high)", "Solo"}
-    assert "2 of 2 model families have an AA cost per task (0 lack one" \
-        in fig.layout.title.text
+    assert "all 2 model families have an AA cost per task" in fig.layout.title.text
     # The same through static_api, which both renderings mirror.
     monkeypatch.setattr(api, "_DF", df)
     spec = json.loads(api.update_overview([], 0, "", "task", effort, None))
-    assert "2 of 2 model families" in spec["layout"]["title"]["text"]
+    assert "all 2 model families" in spec["layout"]["title"]["text"]
 
 
 def test_a_costed_tier_that_passes_min_score_is_counted_on_screen():
@@ -449,9 +451,13 @@ def test_real_no_family_with_a_costed_tier_is_reported_missing(effort):
                     .map(base_model_name))
     priced_costed = set(_plottable(DF, "cost_per_task")["model"].map(base_model_name))
     assert (on_screen & priced_costed) <= drawn_fams
-    m = re.search(r"(\d+) of (\d+) model families .*?\((\d+) lack one",
-                  spec["layout"]["title"]["text"])
-    n, tot, lack = map(int, m.groups())
+    title = spec["layout"]["title"]["text"]
+    m = re.search(r"(\d+) of (\d+) model families .*?\((\d+) lack one", title)
+    if m:
+        n, tot, lack = map(int, m.groups())
+    else:
+        n = tot = int(re.search(r"all (\d+) model families", title).group(1))
+        lack = 0
     assert n == len(drawn_fams) and tot - n == lack >= 0
     assert costed_fams  # sanity: the data has costs at all
 

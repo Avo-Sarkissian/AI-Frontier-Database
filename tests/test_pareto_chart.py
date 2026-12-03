@@ -369,3 +369,33 @@ def test_speed_quadrant_says_how_many_untimed_families_it_omits():
     df = _two_models_at_one_point()
     assert "1 without a measured speed not shown" in str(build_quadrant(df).layout.title.text)
     assert "without a measured speed" not in str(build_quadrant(df.iloc[:1]).layout.title.text)
+
+
+def _speed_market():
+    rows = [("Smart", 60.0, 50.0), ("Middle", 45.0, 150.0), ("Fast", 20.0, 400.0),
+            ("Dominated", 40.0, 120.0), ("Slow twin", 59.0, 50.0)]
+    return pd.DataFrame([dict(model=m, provider="OpenAI", price=2.0, quality=q, speed=s,
+                              latency=1.0, context="1m") for m, q, s in rows])
+
+
+def test_speed_view_draws_the_speed_quality_frontier():
+    """All three X AXIS views carry the page's headline line. On Speed it joins
+    the models nothing beats on both speed and score; a dominated model or a
+    slower twin with a lower score never sits on it."""
+    from components.charts.quadrant import build_quadrant
+    fig = build_quadrant(_speed_market())
+    line = next(t for t in fig.data if t.name == "Pareto Frontier")
+    assert list(line.x) == [50.0, 150.0, 400.0]
+    assert list(line.y) == [60.0, 45.0, 20.0]
+    labels = {a.text for a in fig.layout.annotations}
+    assert {"Smart", "Middle", "Fast"} <= labels and "Dominated" not in labels
+
+
+def test_speed_frontier_is_market_wide_and_a_filter_only_hides_points():
+    from components.charts.quadrant import build_quadrant
+    full = _speed_market()
+    fig = build_quadrant(full[full["model"] != "Fast"], full_df=full)
+    line = next(t for t in fig.data if t.name == "Pareto Frontier")
+    # "Dominated" is beaten by Middle in the market, so hiding Fast never
+    # promotes it onto the line.
+    assert list(line.y) == [60.0, 45.0]

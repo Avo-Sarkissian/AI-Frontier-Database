@@ -27,7 +27,8 @@ CAPTIONS: dict[str, str] = {
     'overview_speed': (
         "Every model AA scores and has timed, from every lab: output speed (tok/s) "
         "against the AA Intelligence Index, so top-right is fast and smart. "
-        "Larger bubbles are cheaper; hollow = open weights."
+        "Larger bubbles are cheaper, hollow = open weights, and the dotted line "
+        "joins the models nothing beats on both speed and score."
     ),
     'overview_task': (
         "Every model AA has costed: what it measured it costs to run its "
@@ -129,7 +130,8 @@ METHODS: dict[str, list[str]] = {
         "Speed (tok/s) vs. AA Intelligence Index, one bubble per model and effort "
         "tier (EFFORT picks one per model). Top-right = fast and smart. Bubble size = "
         "affordability (larger = cheaper, log-scaled). Hollow = open weights. "
-        "Click any bubble for full details.",
+        "The dotted Pareto frontier joins the models no other model beats on both "
+        "speed and score. Click any bubble for full details.",
     ],
     'overview_task': [
         "Each bubble is one model at one effort tier that Artificial Analysis has "

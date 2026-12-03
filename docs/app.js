@@ -432,6 +432,10 @@ function showTabControls(id) {
       id === "budget" && budgetAnswer.hasChildNodes() ? "block" : "none";
   }
 
+  // Overview's X AXIS lives in the global bar (index.html), not a row of its own.
+  const xaxisFg = document.getElementById("overview-xaxis-fg");
+  if (xaxisFg) xaxisFg.style.display = id === "overview" ? "" : "none";
+
   // Show controls for the active tab
   const ctrl = document.getElementById("tab-controls-" + id);
   if (ctrl) ctrl.style.display = "flex";

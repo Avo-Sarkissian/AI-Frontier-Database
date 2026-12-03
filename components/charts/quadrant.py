@@ -18,7 +18,7 @@ from components.charts.constants import (
     dedupe_to_best_variant, base_model_name, BUBBLE_PRICE_REF, BUBBLE_PRICE_FLOOR, bubble_size, safe_corr,
     marker_outline, legend_below, CHART_MARGIN, spotlight_split, log_ticks, distinct_shapes,
     place_point_labels, family_label, legend_reference, size_note, NOTE_MARGIN_T, empty_state_figure,
-    weights_symbol, row_is_open,
+    weights_symbol, row_is_open, rows_note,
 )
 from data.open_weights import weights_labels
 
@@ -38,8 +38,23 @@ def _plottable(df: pd.DataFrame) -> pd.DataFrame:
     return sub
 
 
+def _speed_frontier(df: pd.DataFrame) -> pd.DataFrame:
+    """The models nothing beats on both speed and score: walk from the fastest
+    down, keeping a row only if it scores above every faster one. Quality
+    descends within a speed tie so a dominated twin can never be kept
+    (pareto._pareto_frontier, same rule mirrored)."""
+    sub = _plottable(df).sort_values(["speed", "quality"], ascending=[False, False],
+                                     kind="stable")
+    keep, max_q = [], 0.0
+    for idx, q in zip(sub.index, sub["quality"]):
+        if q > max_q:
+            keep.append(idx)
+            max_q = float(q)
+    return sub.loc[keep]
+
+
 def build_quadrant(df: pd.DataFrame, full_df: pd.DataFrame | None = None,
-                   basis=None) -> go.Figure:
+                   basis=None, frontier_df: pd.DataFrame | None = None) -> go.Figure:
     """Speed vs Quality quadrant.
 
     ``full_df`` is the unfiltered catalogue. "Fast · Smart" reads as an absolute
@@ -53,6 +68,10 @@ def build_quadrant(df: pd.DataFrame, full_df: pd.DataFrame | None = None,
     affordability bubbles keep their FIXED price reference whatever the mix, so
     at an agentic mix most bubbles sit near the large end — honest, and a moving
     reference would make size mean different things on different settings.
+
+    ``frontier_df`` is the catalogue the speed frontier is computed on, at the
+    effort tier on screen (static_helpers.frontier_reference). None = ``full_df``.
+    Like the price view, a filter may hide a frontier point, never invent one.
     """
     basis = resolve_mix(basis)
     plot_df = _plottable(df)
@@ -224,6 +243,21 @@ def build_quadrant(df: pd.DataFrame, full_df: pd.DataFrame | None = None,
             ))
             shown = True
 
+    # The frontier, as on Price and Cost / task: the page's headline line,
+    # here running from the smartest model down to the fastest. Membership
+    # comes from the whole market at the tier on screen, then is intersected
+    # with what is drawn.
+    front = _speed_frontier(ref_df if frontier_df is None else frontier_df)
+    pareto_df = plot_df[plot_df["model"].isin(set(front["model"]))].sort_values(
+        ["speed", "quality"], ascending=[True, False], kind="stable")
+    if not pareto_df.empty:
+        fig.add_trace(go.Scatter(
+            x=pareto_df["speed"], y=pareto_df["quality"], mode="lines",
+            name="Pareto Frontier",
+            line=dict(color="rgba(0,212,255,0.85)", width=1.8, dash="dot"),
+            hoverinfo="skip", showlegend=True, legendrank=1,
+        ))
+
     # Zone captions pinned to the outer corner of each quadrant. Centring them
     # put "Slow · Smart" and "Slow · Weak" straight through the dense low-speed
     # cluster and over the y-axis title.
@@ -251,22 +285,19 @@ def build_quadrant(df: pd.DataFrame, full_df: pd.DataFrame | None = None,
         "size = affordability (larger = cheaper, log)",
         [f"r = {_corr_r:.2f}  (log speed vs quality)" if _corr_r is not None else ""]))
 
-    # Label top-right quadrant outliers (Fast · Smart): the best models above
-    # the 75th-percentile speed, placed as offset plates that never cover a
-    # mark or another label (constants.place_point_labels), at most five.
-    speed_p75 = ref_df["speed"].quantile(0.75)
-    candidates = plot_df[
-        (plot_df["speed"] > speed_p75) & (plot_df["quality"] > med_quality)
-    ].sort_values(["quality", "model"], ascending=[False, True], kind="mergesort")
-    # One label per model: with every effort tier drawn, a family's tiers all
-    # cleared the bar and "Gemini 4 Hydrogen" was printed three times. The
-    # family's best-scoring tier above the bar carries its name.
+    # Label the frontier, as the price view does: cyan offset plates that never
+    # cover a mark or another label (constants.place_point_labels), placed
+    # best-first so the top of the market is never the one dropped. One label
+    # per family: with every effort tier drawn, two tiers can both qualify.
+    candidates = pareto_df.sort_values(["quality", "model"], ascending=[False, True],
+                                       kind="mergesort")
     candidates = candidates[~candidates["model"].map(family_label).duplicated()]
     markers = list(zip(plot_df["speed"], plot_df["quality"], plot_df["size"]))
     annotations += place_point_labels(
         [(r["speed"], r["quality"], family_label(r["model"]), r["size"])
          for _, r in candidates.iterrows()],
-        markers, (lx0, lx1), (0, y_max), x_log=True, max_labels=5)
+        markers, (lx0, lx1), (0, y_max), x_log=True,
+        color="rgba(0,212,255,0.95)", max_labels=max(8, len(candidates)))
 
     fig.update_layout(
         paper_bgcolor=_BG,
@@ -276,7 +307,7 @@ def build_quadrant(df: pd.DataFrame, full_df: pd.DataFrame | None = None,
             text=(
                 "Speed vs. Intelligence  " + _sub
                 + (fill_note(plot_df, basis)
-                   + f"  ·  {len(plot_df)} of {len(df)} rows"
+                   + rows_note(len(plot_df), len(df))
                    + (", one per model family"
                       if plot_df["model"].map(base_model_name).is_unique else "")
                    + f" from {len(providers)} labs"

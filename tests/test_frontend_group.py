@@ -269,7 +269,7 @@ APP_PY = (ROOT / "app.py").read_text()
 
 def test_the_export_button_is_in_the_global_bar_that_gets_hidden():
     bar = HTML[HTML.index('<div class="filters" id="global-filters">'):]
-    bar = bar[:bar.index('<div id="tab-controls-overview"')]
+    bar = bar[:bar.index('<div id="tab-controls-rankings"')]
     assert 'id="btn-export"' in bar and 'class="export-btn"' in bar
 
 

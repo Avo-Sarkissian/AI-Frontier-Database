@@ -321,7 +321,8 @@ def test_the_overview_charts_state_how_many_rows_they_collapse():
     for build in (lambda: build_pareto_scatter(DF, full_df=DF),
                   lambda: build_quadrant(DF, full_df=DF)):
         title = _json.loads(build().to_json())["layout"]["title"]["text"]
-        assert re.search(r"\d+ of \d+ rows", title), (
+        # "N of M rows" when rows are held back, "N rows" when none are.
+        assert re.search(r"\d+ (of \d+ )?rows", title), (
             f"subtitle does not quantify the family collapse: {title!r}"
         )
 

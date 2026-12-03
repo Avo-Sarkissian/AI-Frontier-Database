@@ -1689,7 +1689,8 @@ def update_overview(providers, min_quality, effort, search, xaxis, _v,
         # `base` is the unfiltered catalogue at this mix: the median crosshairs
         # that decide "Fast · Smart" and the frontier are market-wide claims,
         # so they must not move when the user narrows the frame.
-        return build_quadrant(filtered, full_df=base, basis=basis), desc
+        return build_quadrant(filtered, full_df=base, basis=basis,
+                              frontier_df=frontier_reference(base, effort)), desc
     if xaxis == "task":
         # AA's cost per task: MIX reaches only the hover's price line. EFFORT
         # chooses among the tiers AA has costed (static_helpers.task_axis_frames).

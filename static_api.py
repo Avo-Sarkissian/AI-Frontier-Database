@@ -329,7 +329,8 @@ def update_overview(providers, min_quality, search, xaxis, effort=None, mix=None
                                     ).to_json()
     f = apply_filters(base, providers, min_quality, search or "", effort, weights)
     if xaxis == "speed":
-        fig = build_quadrant(f, full_df=base, basis=basis)
+        fig = build_quadrant(f, full_df=base, basis=basis,
+                             frontier_df=frontier_reference(base, effort))
     else:
         fig = build_pareto_scatter(f, full_df=base, basis=basis,
                                    frontier_df=frontier_reference(base, effort))

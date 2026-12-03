@@ -124,6 +124,21 @@
       <span class="filter-label">SEARCH</span>
       <input id="model-search" class="search-input" type="text" placeholder="model or provider…" />
     </span>
+    <!-- Overview's X AXIS rides the global bar (shown on Overview only, by
+         showTabControls): as its own row it sat 8 px under the wrapped
+         buttons and the page read as three stacked control strips. -->
+    <span class="fg" id="overview-xaxis-fg" style="display:none;">
+    <span class="filter-label">X AXIS</span>
+    <label style="display:flex;align-items:center;gap:6px;cursor:pointer;font-size:12px;color:#aaa;">
+      <input type="radio" name="overview-xaxis" value="price" checked /> Price
+    </label>
+    <label style="display:flex;align-items:center;gap:6px;cursor:pointer;font-size:12px;color:#aaa;">
+      <input type="radio" name="overview-xaxis" value="speed" /> Speed
+    </label>
+    <label style="display:flex;align-items:center;gap:6px;cursor:pointer;font-size:12px;color:#aaa;">
+      <input type="radio" name="overview-xaxis" value="task" /> Cost / task
+    </label>
+    </span>
     <!-- Spacer BEFORE ↓CSV: when the bar wraps (it does at 1440 px) the export
          joins the presets on the right instead of stranding alone at left. -->
     <div class="filters-spacer"></div>
@@ -136,22 +151,6 @@
   </div>
 
   <!-- Per-tab control rows: injected here between tabs and panels -->
-  <!-- Overview tab controls -->
-  <div id="tab-controls-overview" class="filters" style="border-top:none;padding-top:0;display:none;">
-    <span class="fg">
-    <span class="filter-label">X AXIS</span>
-    <label style="display:flex;align-items:center;gap:6px;cursor:pointer;font-size:12px;color:#aaa;">
-      <input type="radio" name="overview-xaxis" value="price" checked /> Price
-    </label>
-    <label style="display:flex;align-items:center;gap:6px;cursor:pointer;font-size:12px;color:#aaa;">
-      <input type="radio" name="overview-xaxis" value="speed" /> Speed
-    </label>
-    <label style="display:flex;align-items:center;gap:6px;cursor:pointer;font-size:12px;color:#aaa;">
-      <input type="radio" name="overview-xaxis" value="task" /> Cost / task
-    </label>
-    </span>
-  </div>
-
   <!-- Rankings tab controls -->
   <div id="tab-controls-rankings" class="filters" style="border-top:none;padding-top:0;display:none;">
     <span class="fg">
