@@ -2834,6 +2834,13 @@
   "licenseName": "Tencent Hy License",
   "parameters": 774.0
  },
+ "tencent-hy4-flash": {
+  "inferenceParametersActiveBillions": 12.0,
+  "inputModalityImage": true,
+  "inputModalitySpeech": false,
+  "licenseName": "Tencent Hy License",
+  "parameters": 220.0
+ },
  "tiny-aya-global": {
   "inferenceParametersActiveBillions": null,
   "inputModalityImage": false,
