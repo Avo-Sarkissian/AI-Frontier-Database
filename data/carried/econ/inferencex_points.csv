@@ -1395,14 +1395,18 @@ point_id,model,sequence,x_field,hw_key,gpu,framework,spec_method,deployment,kv_o
 446948,DeepSeek-V4.1-Flash,agentic-traces,p90_intvty,gb300,GB300 NVL72,dynamo-sglang,mtp,mixed,true,fp4,1,4,4,1,943.396,8254.71,51.5963,8203.11,2026-10-30,40989481011,2026-11-02,4,,
 447437,DeepSeek-V4.1-Flash,agentic-traces,p90_intvty,gb300,GB300 NVL72,dynamo-sglang,mtp,mixed,true,fp4,1,4,4,1,934.579,8244.31,51.5687,8192.74,2026-11-06,41581664540,2026-11-08,4,,
 448091,DeepSeek-V4.1-Flash,agentic-traces,p90_intvty,gb300,GB300 NVL72,dynamo-sglang,mtp,mixed,true,fp4,1,4,4,1,934.579,8246.35,51.5814,8194.76,2026-11-13,43029773811,2026-11-15,4,,
+448719,DeepSeek-V4.1-Flash,agentic-traces,p90_intvty,gb300,GB300 NVL72,dynamo-sglang,mtp,mixed,true,fp4,1,4,4,1,961.538,8315.19,52.148,8263.04,2026-12-01,46147871534,2026-12-03,4,,
 446530,DeepSeek-V4.1-Flash,agentic-traces,p90_intvty,gb300,GB300 NVL72,dynamo-sglang,mtp,mixed,true,fp4,4,4,4,1,571.429,10460.9,71.1338,10389.8,2026-10-26,40153045152,2026-10-27,4,,
 446949,DeepSeek-V4.1-Flash,agentic-traces,p90_intvty,gb300,GB300 NVL72,dynamo-sglang,mtp,mixed,true,fp4,4,4,4,1,546.448,10530.1,70.7359,10459.4,2026-10-30,40989481011,2026-11-02,4,,
 447438,DeepSeek-V4.1-Flash,agentic-traces,p90_intvty,gb300,GB300 NVL72,dynamo-sglang,mtp,mixed,true,fp4,4,4,4,1,531.915,10371.4,70.4567,10300.9,2026-11-06,41581664540,2026-11-08,4,,
 448092,DeepSeek-V4.1-Flash,agentic-traces,p90_intvty,gb300,GB300 NVL72,dynamo-sglang,mtp,mixed,true,fp4,4,4,4,1,558.659,10319.4,69.8193,10249.6,2026-11-13,43029773811,2026-11-15,4,,
+448721,DeepSeek-V4.1-Flash,agentic-traces,p90_intvty,gb300,GB300 NVL72,dynamo-sglang,mtp,mixed,true,fp4,4,4,4,1,806.452,10600.9,71.7569,10529.1,2026-12-01,46147871534,2026-12-03,4,,
+448722,DeepSeek-V4.1-Flash,agentic-traces,p90_intvty,gb300,GB300 NVL72,dynamo-sglang,mtp,mixed,true,fp4,8,4,4,1,769.231,18190,121.777,18068.2,2026-12-01,46147871534,2026-12-03,4,,
 446528,DeepSeek-V4.1-Flash,agentic-traces,p90_intvty,gb300,GB300 NVL72,dynamo-sglang,mtp,mixed,true,fp4,16,4,4,1,454.545,29352.6,190.664,29161.9,2026-10-26,40153045152,2026-10-27,4,,
 446947,DeepSeek-V4.1-Flash,agentic-traces,p90_intvty,gb300,GB300 NVL72,dynamo-sglang,mtp,mixed,true,fp4,16,4,4,1,436.681,29427.8,191.038,29236.7,2026-10-30,40989481011,2026-11-02,4,,
 447436,DeepSeek-V4.1-Flash,agentic-traces,p90_intvty,gb300,GB300 NVL72,dynamo-sglang,mtp,mixed,true,fp4,16,4,4,1,416.667,29352.9,189.478,29163.4,2026-11-06,41581664540,2026-11-08,4,,
 448090,DeepSeek-V4.1-Flash,agentic-traces,p90_intvty,gb300,GB300 NVL72,dynamo-sglang,mtp,mixed,true,fp4,16,4,4,1,421.941,29254.1,188.298,29065.8,2026-11-13,43029773811,2026-11-15,4,,
+448720,DeepSeek-V4.1-Flash,agentic-traces,p90_intvty,gb300,GB300 NVL72,dynamo-sglang,mtp,mixed,true,fp4,32,4,4,1,431.034,63382.2,373.896,63008.3,2026-12-01,46147871534,2026-12-03,4,,
 447440,DeepSeek-V4.1-Flash,agentic-traces,p90_intvty,gb300,GB300 NVL72,dynamo-sglang,mtp,mixed,true,fp4,700,22,16,16,303.951,226225,1545.22,224680,2026-11-06,41581664540,2026-11-08,22,6,16
 446531,DeepSeek-V4.1-Flash,agentic-traces,p90_intvty,gb300,GB300 NVL72,dynamo-sglang,mtp,mixed,true,fp4,1228,22,16,16,258.398,367046,2565.57,364480,2026-10-26,40153045152,2026-10-27,22,6,16
 446954,DeepSeek-V4.1-Flash,agentic-traces,p90_intvty,gb300,GB300 NVL72,dynamo-sglang,mtp,mixed,true,fp4,1228,22,16,16,283.286,383313,2649.94,380663,2026-10-30,41081085818,2026-11-02,22,6,16
@@ -1412,12 +1416,16 @@ point_id,model,sequence,x_field,hw_key,gpu,framework,spec_method,deployment,kv_o
 447442,DeepSeek-V4.1-Flash,agentic-traces,p90_intvty,gb300,GB300 NVL72,dynamo-sglang,mtp,mixed,true,fp4,2884,26,16,16,230.947,715623,5020.79,710602,2026-11-06,41581664540,2026-11-08,26,10,16
 447455,DeepSeek-V4.1-Flash,agentic-traces,p90_intvty,gb300,GB300 NVL72,dynamo-sglang,mtp,mixed,true,fp4,5540,30,16,16,156.25,1.01436e+06,7337.29,1.00703e+06,2026-11-06,41581664540,2026-11-08,30,14,16
 448094,DeepSeek-V4.1-Flash,agentic-traces,p90_intvty,gb300,GB300 NVL72,dynamo-sglang,mtp,mixed,true,fp4,5540,30,16,16,161.812,992956,7205.48,985750,2026-11-13,43029773811,2026-11-15,30,14,16
+448724,DeepSeek-V4.1-Flash,agentic-traces,p90_intvty,gb300,GB300 NVL72,dynamo-sglang,mtp,mixed,true,fp4,6600,30,16,16,145.349,1.22998e+06,8827.34,1.22115e+06,2026-12-01,46147871534,2026-12-03,30,14,16
 446533,DeepSeek-V4.1-Flash,agentic-traces,p90_intvty,gb300,GB300 NVL72,dynamo-sglang,mtp,mixed,true,fp4,4096,32,16,16,146.199,654247,4781.13,649466,2026-10-26,40153045152,2026-10-27,32,16,16
 446951,DeepSeek-V4.1-Flash,agentic-traces,p90_intvty,gb300,GB300 NVL72,dynamo-sglang,mtp,mixed,true,fp4,4096,32,16,16,191.205,803198,5645.25,797553,2026-10-30,40989481011,2026-11-02,32,16,16
+448725,DeepSeek-V4.1-Flash,agentic-traces,p90_intvty,gb300,GB300 NVL72,dynamo-sglang,mtp,mixed,true,fp4,7600,32,16,16,121.507,1.24616e+06,9023.27,1.23714e+06,2026-12-01,46147871534,2026-12-03,32,16,16
 446952,DeepSeek-V4.1-Flash,agentic-traces,p90_intvty,gb300,GB300 NVL72,dynamo-sglang,mtp,mixed,true,fp4,7480,34,16,16,105.485,1.09435e+06,7982.19,1.08636e+06,2026-10-30,40989481011,2026-11-02,34,18,16
 447464,DeepSeek-V4.1-Flash,agentic-traces,p90_intvty,gb300,GB300 NVL72,dynamo-sglang,mtp,mixed,true,fp4,7480,34,16,16,98.7167,1.11338e+06,8093.86,1.10529e+06,2026-11-06,41581664540,2026-11-08,34,18,16
 448095,DeepSeek-V4.1-Flash,agentic-traces,p90_intvty,gb300,GB300 NVL72,dynamo-sglang,mtp,mixed,true,fp4,7480,34,16,16,105.597,1.07194e+06,7852.37,1.06409e+06,2026-11-13,43029773811,2026-11-15,34,18,16
 448093,DeepSeek-V4.1-Flash,agentic-traces,p90_intvty,gb300,GB300 NVL72,dynamo-sglang,mtp,mixed,true,fp4,3018,44,32,32,321.543,474138,3267.95,470870,2026-11-13,43029773811,2026-11-15,44,12,32
+448723,DeepSeek-V4.1-Flash,agentic-traces,p90_intvty,gb300,GB300 NVL72,dynamo-sglang,mtp,mixed,true,fp4,4000,44,32,32,323.625,621974,4314.3,617660,2026-12-01,46147871534,2026-12-03,44,12,32
+448718,DeepSeek-V4.1-Flash,agentic-traces,p90_intvty,gb300,GB300 NVL72,dynamo-sglang,mtp,mixed,true,fp4,10288,56,32,32,208.333,1.10905e+06,7856.77,1.10119e+06,2026-12-01,46147871534,2026-12-03,56,24,32
 445570,DeepSeek-V4.1-Flash,agentic-traces,p90_intvty,gb300,GB300 NVL72,dynamo-vllm,mtp,mixed,true,fp4,1,4,4,1,653.595,7855.32,47.1702,7808.15,2026-10-20,39382568249,2026-10-27,4,,
 448280,DeepSeek-V4.1-Flash,agentic-traces,p90_intvty,gb300,GB300 NVL72,dynamo-vllm,mtp,mixed,true,fp4,1,4,4,1,877.193,8177.29,50.7005,8126.59,2026-11-20,43089248484,2026-11-21,4,,
 448281,DeepSeek-V4.1-Flash,agentic-traces,p90_intvty,gb300,GB300 NVL72,dynamo-vllm,mtp,mixed,true,fp4,4,4,4,1,757.576,10903.9,74.0352,10829.8,2026-11-20,43089248484,2026-11-21,4,,
@@ -1744,47 +1752,63 @@ point_id,model,sequence,x_field,hw_key,gpu,framework,spec_method,deployment,kv_o
 447080,DeepSeek-V4.1-Flash,agentic-traces,p90_intvty,mi355x,MI355X,vllm,mtp,single-node,false,fp4,1,2,2,1,487.805,13561.1,85.8958,13475.3,2026-11-03,41394320841,2026-11-08,2,,
 447798,DeepSeek-V4.1-Flash,agentic-traces,p90_intvty,mi355x,MI355X,vllm,mtp,single-node,false,fp4,1,2,2,1,452.489,13135.7,84.9479,13050.8,2026-11-09,42335637576,2026-11-15,2,,
 448418,DeepSeek-V4.1-Flash,agentic-traces,p90_intvty,mi355x,MI355X,vllm,mtp,single-node,true,fp4,1,2,2,1,591.716,15285.7,91.3039,15194.4,2026-11-21,44689368479,2026-11-27,2,,
+448789,DeepSeek-V4.1-Flash,agentic-traces,p90_intvty,mi355x,MI355X,vllm,mtp,single-node,true,fp4,1,2,2,1,591.716,15021.8,91.1107,14930.7,2026-12-03,45218564620,2026-12-03,2,,
 446695,DeepSeek-V4.1-Flash,agentic-traces,p90_intvty,mi355x,MI355X,vllm,mtp,single-node,false,fp4,2,2,2,1,483.092,13194.4,100.805,13093.6,2026-10-27,40161856449,2026-10-27,2,,
 447081,DeepSeek-V4.1-Flash,agentic-traces,p90_intvty,mi355x,MI355X,vllm,mtp,single-node,false,fp4,2,2,2,1,485.437,13942.3,102.371,13840,2026-11-03,41394320841,2026-11-08,2,,
 447799,DeepSeek-V4.1-Flash,agentic-traces,p90_intvty,mi355x,MI355X,vllm,mtp,single-node,false,fp4,2,2,2,1,574.713,14768.2,104.894,14663.3,2026-11-09,42335637576,2026-11-15,2,,
 448420,DeepSeek-V4.1-Flash,agentic-traces,p90_intvty,mi355x,MI355X,vllm,mtp,single-node,true,fp4,2,2,2,1,588.235,15555.3,109.742,15445.6,2026-11-21,44689368479,2026-11-27,2,,
+448791,DeepSeek-V4.1-Flash,agentic-traces,p90_intvty,mi355x,MI355X,vllm,mtp,single-node,true,fp4,2,2,2,1,591.716,15068.9,108.246,14960.6,2026-12-03,45218564620,2026-12-03,2,,
 446697,DeepSeek-V4.1-Flash,agentic-traces,p90_intvty,mi355x,MI355X,vllm,mtp,single-node,false,fp4,4,2,2,1,483.092,18315.8,125.121,18190.7,2026-10-27,40161856449,2026-10-27,2,,
 447083,DeepSeek-V4.1-Flash,agentic-traces,p90_intvty,mi355x,MI355X,vllm,mtp,single-node,false,fp4,4,2,2,1,483.092,17638.5,122.924,17515.6,2026-11-03,41394320841,2026-11-08,2,,
 447801,DeepSeek-V4.1-Flash,agentic-traces,p90_intvty,mi355x,MI355X,vllm,mtp,single-node,false,fp4,4,2,2,1,578.035,18619.1,130.209,18488.9,2026-11-09,42335637576,2026-11-15,2,,
 448423,DeepSeek-V4.1-Flash,agentic-traces,p90_intvty,mi355x,MI355X,vllm,mtp,single-node,true,fp4,4,2,2,1,584.795,19440.7,133.12,19307.6,2026-11-21,44689368479,2026-11-27,2,,
+448794,DeepSeek-V4.1-Flash,agentic-traces,p90_intvty,mi355x,MI355X,vllm,mtp,single-node,true,fp4,4,2,2,1,588.235,20008.3,133.858,19874.5,2026-12-03,45218564620,2026-12-03,2,,
 446699,DeepSeek-V4.1-Flash,agentic-traces,p90_intvty,mi355x,MI355X,vllm,mtp,single-node,false,fp4,8,2,2,1,404.858,31601,225.077,31375.9,2026-10-27,40161856449,2026-10-27,2,,
 447085,DeepSeek-V4.1-Flash,agentic-traces,p90_intvty,mi355x,MI355X,vllm,mtp,single-node,false,fp4,8,2,2,1,400,31416.5,223.811,31192.7,2026-11-03,41394320841,2026-11-08,2,,
 447803,DeepSeek-V4.1-Flash,agentic-traces,p90_intvty,mi355x,MI355X,vllm,mtp,single-node,false,fp4,8,2,2,1,452.489,32274.2,227.961,32046.3,2026-11-09,42335637576,2026-11-15,2,,
 448425,DeepSeek-V4.1-Flash,agentic-traces,p90_intvty,mi355x,MI355X,vllm,mtp,single-node,true,fp4,8,2,2,1,456.621,32115.8,227.063,31888.8,2026-11-21,44689368479,2026-11-27,2,,
+448796,DeepSeek-V4.1-Flash,agentic-traces,p90_intvty,mi355x,MI355X,vllm,mtp,single-node,true,fp4,8,2,2,1,458.716,32662.9,228.882,32434,2026-12-03,45218564620,2026-12-03,2,,
 446693,DeepSeek-V4.1-Flash,agentic-traces,p90_intvty,mi355x,MI355X,vllm,mtp,single-node,false,fp4,16,2,2,1,276.243,57244.4,364.201,56880.2,2026-10-27,40161856449,2026-10-27,2,,
 447079,DeepSeek-V4.1-Flash,agentic-traces,p90_intvty,mi355x,MI355X,vllm,mtp,single-node,false,fp4,16,2,2,1,268.817,56886.7,360.846,56525.9,2026-11-03,41394320841,2026-11-08,2,,
 447797,DeepSeek-V4.1-Flash,agentic-traces,p90_intvty,mi355x,MI355X,vllm,mtp,single-node,false,fp4,16,2,2,1,302.115,58279.4,370.949,57908.4,2026-11-09,42335637576,2026-11-15,2,,
 448417,DeepSeek-V4.1-Flash,agentic-traces,p90_intvty,mi355x,MI355X,vllm,mtp,single-node,true,fp4,16,2,2,1,308.642,58264.2,373.707,57890.5,2026-11-21,44689368479,2026-11-27,2,,
+448788,DeepSeek-V4.1-Flash,agentic-traces,p90_intvty,mi355x,MI355X,vllm,mtp,single-node,true,fp4,16,2,2,1,310.559,57912.9,371.88,57541,2026-12-03,45218564620,2026-12-03,2,,
 446696,DeepSeek-V4.1-Flash,agentic-traces,p90_intvty,mi355x,MI355X,vllm,mtp,single-node,false,fp4,32,2,2,1,178.571,110462,635.848,109826,2026-10-27,40161856449,2026-10-27,2,,
 447082,DeepSeek-V4.1-Flash,agentic-traces,p90_intvty,mi355x,MI355X,vllm,mtp,single-node,false,fp4,32,2,2,1,168.919,109429,630.788,108798,2026-11-03,41394320841,2026-11-08,2,,
 447800,DeepSeek-V4.1-Flash,agentic-traces,p90_intvty,mi355x,MI355X,vllm,mtp,single-node,false,fp4,32,2,2,1,186.916,112238,645.735,111592,2026-11-09,42335637576,2026-11-15,2,,
 448421,DeepSeek-V4.1-Flash,agentic-traces,p90_intvty,mi355x,MI355X,vllm,mtp,single-node,true,fp4,32,2,2,1,193.798,113181,651.371,112530,2026-11-21,44689368479,2026-11-27,2,,
+448792,DeepSeek-V4.1-Flash,agentic-traces,p90_intvty,mi355x,MI355X,vllm,mtp,single-node,true,fp4,32,2,2,1,192.678,112868,650.586,112217,2026-12-03,45218564620,2026-12-03,2,,
 446698,DeepSeek-V4.1-Flash,agentic-traces,p90_intvty,mi355x,MI355X,vllm,mtp,single-node,false,fp4,64,2,2,1,66.8449,186280,1350.73,184930,2026-10-27,40161856449,2026-10-27,2,,
 447084,DeepSeek-V4.1-Flash,agentic-traces,p90_intvty,mi355x,MI355X,vllm,mtp,single-node,false,fp4,64,2,2,1,56.5611,175605,1269.89,174335,2026-11-03,41394320841,2026-11-08,2,,
 447802,DeepSeek-V4.1-Flash,agentic-traces,p90_intvty,mi355x,MI355X,vllm,mtp,single-node,false,fp4,64,2,2,1,62.6959,186109,1349.5,184759,2026-11-09,42335637576,2026-11-15,2,,
 448424,DeepSeek-V4.1-Flash,agentic-traces,p90_intvty,mi355x,MI355X,vllm,mtp,single-node,true,fp4,64,2,2,1,70.8717,193085,1399.48,191685,2026-11-21,44689368479,2026-11-27,2,,
+448795,DeepSeek-V4.1-Flash,agentic-traces,p90_intvty,mi355x,MI355X,vllm,mtp,single-node,true,fp4,64,2,2,1,70.373,193353,1402.75,191951,2026-12-03,45218564620,2026-12-03,2,,
 448240,DeepSeek-V4.1-Flash,agentic-traces,p90_intvty,mi355x,MI355X,vllm,mtp,single-node,true,fp4,128,2,2,1,45.1467,271329,2233.36,269096,2026-11-18,43861172833,2026-11-21,2,,
 448416,DeepSeek-V4.1-Flash,agentic-traces,p90_intvty,mi355x,MI355X,vllm,mtp,single-node,true,fp4,128,2,2,1,45.0857,271579,2234.27,269345,2026-11-21,44689368479,2026-11-27,2,,
+448787,DeepSeek-V4.1-Flash,agentic-traces,p90_intvty,mi355x,MI355X,vllm,mtp,single-node,true,fp4,128,2,2,1,44.3459,266589,2191.1,264398,2026-12-03,45218564620,2026-12-03,2,,
 448241,DeepSeek-V4.1-Flash,agentic-traces,p90_intvty,mi355x,MI355X,vllm,mtp,single-node,true,fp4,256,2,2,1,23.7473,401896,2956.16,398940,2026-11-18,43861172833,2026-11-21,2,,
 448419,DeepSeek-V4.1-Flash,agentic-traces,p90_intvty,mi355x,MI355X,vllm,mtp,single-node,true,fp4,256,2,2,1,24.5881,408873,2998.42,405875,2026-11-21,44689368479,2026-11-27,2,,
+448790,DeepSeek-V4.1-Flash,agentic-traces,p90_intvty,mi355x,MI355X,vllm,mtp,single-node,true,fp4,256,2,2,1,24.4738,407378,2985.85,404392,2026-12-03,45218564620,2026-12-03,2,,
 448242,DeepSeek-V4.1-Flash,agentic-traces,p90_intvty,mi355x,MI355X,vllm,mtp,single-node,true,fp4,384,2,2,1,15.8028,427451,3377.87,424074,2026-11-18,43861172833,2026-11-21,2,,
 448422,DeepSeek-V4.1-Flash,agentic-traces,p90_intvty,mi355x,MI355X,vllm,mtp,single-node,true,fp4,384,2,2,1,15.7903,427794,3374.76,424419,2026-11-21,44689368479,2026-11-27,2,,
+448793,DeepSeek-V4.1-Flash,agentic-traces,p90_intvty,mi355x,MI355X,vllm,mtp,single-node,true,fp4,384,2,2,1,15.4536,421803,3319.66,418483,2026-12-03,45218564620,2026-12-03,2,,
 446700,DeepSeek-V4.1-Flash,agentic-traces,p90_intvty,mi355x,MI355X,vllm,mtp,single-node,false,fp4,1,4,4,1,584.795,7398.85,45.1245,7353.72,2026-10-27,40161856449,2026-10-27,4,,
 447086,DeepSeek-V4.1-Flash,agentic-traces,p90_intvty,mi355x,MI355X,vllm,mtp,single-node,false,fp4,1,4,4,1,584.795,7493.61,45.4507,7448.16,2026-11-03,41394320841,2026-11-08,4,,
 447804,DeepSeek-V4.1-Flash,agentic-traces,p90_intvty,mi355x,MI355X,vllm,mtp,single-node,false,fp4,1,4,4,1,675.676,7917.05,47.4226,7869.63,2026-11-09,42335637576,2026-11-15,4,,
 448426,DeepSeek-V4.1-Flash,agentic-traces,p90_intvty,mi355x,MI355X,vllm,mtp,single-node,true,fp4,1,4,4,1,740.741,8085.9,49.1728,8036.72,2026-11-21,44689368479,2026-11-27,4,,
+448797,DeepSeek-V4.1-Flash,agentic-traces,p90_intvty,mi355x,MI355X,vllm,mtp,single-node,true,fp4,1,4,4,1,746.269,8052.71,48.5962,8004.12,2026-12-03,45218564620,2026-12-03,4,,
 446701,DeepSeek-V4.1-Flash,agentic-traces,p90_intvty,mi355x,MI355X,vllm,mtp,single-node,false,fp4,2,4,4,1,574.713,7216.13,51.4138,7164.72,2026-10-27,40161856449,2026-10-27,4,,
 447087,DeepSeek-V4.1-Flash,agentic-traces,p90_intvty,mi355x,MI355X,vllm,mtp,single-node,false,fp4,2,4,4,1,578.035,7518.28,53.7678,7464.51,2026-11-03,41394320841,2026-11-08,4,,
 447805,DeepSeek-V4.1-Flash,agentic-traces,p90_intvty,mi355x,MI355X,vllm,mtp,single-node,false,fp4,2,4,4,1,666.667,7966.51,53.3739,7913.13,2026-11-09,42335637576,2026-11-15,4,,
 448427,DeepSeek-V4.1-Flash,agentic-traces,p90_intvty,mi355x,MI355X,vllm,mtp,single-node,true,fp4,2,4,4,1,740.741,8409.5,57.6716,8351.83,2026-11-21,44689368479,2026-11-27,4,,
+448798,DeepSeek-V4.1-Flash,agentic-traces,p90_intvty,mi355x,MI355X,vllm,mtp,single-node,true,fp4,2,4,4,1,735.294,8391.06,57.8316,8333.22,2026-12-03,45218564620,2026-12-03,4,,
 447088,DeepSeek-V4.1-Flash,agentic-traces,p90_intvty,mi355x,MI355X,vllm,mtp,single-node,false,fp4,1,8,8,1,684.932,3941.7,23.6541,3918.05,2026-11-03,41394320841,2026-11-08,8,,
 447806,DeepSeek-V4.1-Flash,agentic-traces,p90_intvty,mi355x,MI355X,vllm,mtp,single-node,false,fp4,1,8,8,1,704.225,4016.12,24.0054,3992.12,2026-11-09,42335637576,2026-11-15,8,,
 448428,DeepSeek-V4.1-Flash,agentic-traces,p90_intvty,mi355x,MI355X,vllm,mtp,single-node,true,fp4,1,8,8,1,781.25,4051.09,24.8558,4026.23,2026-11-21,44689368479,2026-11-27,8,,
+448800,DeepSeek-V4.1-Flash,agentic-traces,p90_intvty,mi355x,MI355X,vllm,mtp,single-node,true,fp4,1,8,8,1,787.402,4049.78,24.8504,4024.93,2026-12-03,45218564620,2026-12-03,8,,
+448801,DeepSeek-V4.1-Flash,agentic-traces,p90_intvty,mi355x,MI355X,vllm,mtp,single-node,true,fp4,256,8,8,8,200,206961,1422.55,205538,2026-12-03,45218564620,2026-12-03,8,,
+448802,DeepSeek-V4.1-Flash,agentic-traces,p90_intvty,mi355x,MI355X,vllm,mtp,single-node,true,fp4,512,8,8,8,101.729,353736,2597.56,351139,2026-12-03,45218564620,2026-12-03,8,,
+448799,DeepSeek-V4.1-Flash,agentic-traces,p90_intvty,mi355x,MI355X,vllm,mtp,single-node,true,fp4,1024,8,8,8,32.6797,515633,3829.1,511804,2026-12-03,45218564620,2026-12-03,8,,
 448146,DeepSeek-V4.1-Flash,agentic-traces,p90_intvty,vr200,Vera Rubin NVL72,dynamo-vllm,mtp,mixed,true,fp4,1,8,8,1,1724.14,4511.47,29.5583,4481.91,2026-11-13,,2026-11-21,8,,
 448144,DeepSeek-V4.1-Flash,agentic-traces,p90_intvty,vr200,Vera Rubin NVL72,dynamo-vllm,mtp,mixed,true,fp4,310,14,4,1,840.336,167331,1140.62,166190,2026-11-13,,2026-11-21,14,2,12
 448145,DeepSeek-V4.1-Flash,agentic-traces,p90_intvty,vr200,Vera Rubin NVL72,dynamo-vllm,mtp,mixed,true,fp4,260,18,4,1,1030.93,112598,749.552,111849,2026-11-13,,2026-11-21,18,2,16
@@ -2139,13 +2163,22 @@ point_id,model,sequence,x_field,hw_key,gpu,framework,spec_method,deployment,kv_o
 446251,GLM-5.2,agentic-traces,p90_intvty,gb200,GB200 NVL72,dynamo-sglang,mtp,mixed,true,fp4,336,40,16,16,94.697,42272.4,312.159,41960.3,2026-10-23,39765601214,2026-10-27,40,24,16
 447358,GLM-5.2,agentic-traces,p90_intvty,gb200,GB200 NVL72,dynamo-sglang,mtp,mixed,true,fp4,336,40,16,16,91.5751,41520.1,307.325,41212.8,2026-11-05,41812471632,2026-11-08,40,24,16
 445402,GLM-5.2,agentic-traces,p90_intvty,gb300,GB300 NVL72,dynamo-sglang,mtp,mixed,true,fp4,1,4,4,1,283.286,5180.6,37.2471,5143.35,2026-10-20,39187209967,2026-10-27,4,,
+448746,GLM-5.2,agentic-traces,p90_intvty,gb300,GB300 NVL72,dynamo-sglang,mtp,mixed,true,fp4,4,4,4,1,254.453,8352.81,57.2916,8295.52,2026-12-01,45930462471,2026-12-03,4,,
 445403,GLM-5.2,agentic-traces,p90_intvty,gb300,GB300 NVL72,dynamo-sglang,mtp,mixed,true,fp4,1,8,8,1,342.466,2859.64,19.3928,2840.25,2026-10-20,39187209967,2026-10-27,8,,
+448747,GLM-5.2,agentic-traces,p90_intvty,gb300,GB300 NVL72,dynamo-sglang,mtp,mixed,true,fp4,1,8,8,1,540.541,3550.89,21.8419,3529.04,2026-12-01,45930462471,2026-12-03,8,,
+448748,GLM-5.2,agentic-traces,p90_intvty,gb300,GB300 NVL72,dynamo-sglang,mtp,mixed,true,fp4,4,8,8,1,408.163,4861.93,32.6979,4829.24,2026-12-01,45930462471,2026-12-03,8,,
 445399,GLM-5.2,agentic-traces,p90_intvty,gb300,GB300 NVL72,dynamo-sglang,mtp,mixed,true,fp4,56,12,8,8,131.752,28406.5,202.525,28204,2026-10-20,39187209967,2026-10-27,12,4,8
+448743,GLM-5.2,agentic-traces,p90_intvty,gb300,GB300 NVL72,dynamo-sglang,mtp,mixed,true,fp4,56,12,8,8,136.799,28785.9,204.322,28581.6,2026-12-01,45930462471,2026-12-03,12,4,8
 445400,GLM-5.2,agentic-traces,p90_intvty,gb300,GB300 NVL72,dynamo-sglang,mtp,mixed,true,fp4,40,16,4,1,184.843,16924.2,109.051,16815.2,2026-10-20,39187209967,2026-10-27,16,4,12
+448744,GLM-5.2,agentic-traces,p90_intvty,gb300,GB300 NVL72,dynamo-sglang,mtp,mixed,true,fp4,40,16,4,1,197.239,17338.1,111.303,17226.8,2026-12-01,45930462471,2026-12-03,16,4,12
 445404,GLM-5.2,agentic-traces,p90_intvty,gb300,GB300 NVL72,dynamo-sglang,mtp,mixed,true,fp4,216,20,8,8,94.697,55487.9,392.995,55094.9,2026-10-20,39187209967,2026-10-27,20,12,8
+448749,GLM-5.2,agentic-traces,p90_intvty,gb300,GB300 NVL72,dynamo-sglang,mtp,mixed,true,fp4,216,20,8,8,108.108,58788.3,413.786,58374.5,2026-12-01,45930462471,2026-12-03,20,12,8
 445405,GLM-5.2,agentic-traces,p90_intvty,gb300,GB300 NVL72,dynamo-sglang,mtp,mixed,true,fp4,264,20,8,8,89.4454,63647.2,458.151,63189.1,2026-10-20,39187209967,2026-10-27,20,12,8
+448750,GLM-5.2,agentic-traces,p90_intvty,gb300,GB300 NVL72,dynamo-sglang,mtp,mixed,true,fp4,264,20,8,8,104.932,66397.7,476.266,65921.4,2026-12-01,45930462471,2026-12-03,20,12,8
 445401,GLM-5.2,agentic-traces,p90_intvty,gb300,GB300 NVL72,dynamo-sglang,mtp,mixed,true,fp4,30,24,4,1,246.305,8942.33,54.1697,8888.16,2026-10-20,39187209967,2026-10-27,24,4,20
+448745,GLM-5.2,agentic-traces,p90_intvty,gb300,GB300 NVL72,dynamo-sglang,mtp,mixed,true,fp4,30,24,4,1,277.778,9136.09,55.0069,9081.08,2026-12-01,45930462471,2026-12-03,24,4,20
 445406,GLM-5.2,agentic-traces,p90_intvty,gb300,GB300 NVL72,dynamo-sglang,mtp,mixed,true,fp4,256,32,16,16,114.286,44452.7,313.821,44138.8,2026-10-20,39187209967,2026-10-27,32,16,16
+448751,GLM-5.2,agentic-traces,p90_intvty,gb300,GB300 NVL72,dynamo-sglang,mtp,mixed,true,fp4,256,32,16,16,136.054,47095.9,330.604,46765.3,2026-12-01,45930462471,2026-12-03,32,16,16
 444602,GLM-5.2,agentic-traces,p90_intvty,gb300,GB300 NVL72,dynamo-trt,mtp,disagg,true,fp4,1,12,8,1,326.797,1674.06,12.2503,1661.81,2026-10-12,38198820297,2026-10-27,12,4,8
 447993,GLM-5.2,agentic-traces,p90_intvty,gb300,GB300 NVL72,dynamo-trt,mtp,disagg,true,fp4,1,12,8,1,334.448,1723.88,12.3943,1711.48,2026-11-11,40793806073,2026-11-15,12,4,8
 444607,GLM-5.2,agentic-traces,p90_intvty,gb300,GB300 NVL72,dynamo-trt,mtp,disagg,true,fp4,20,12,8,8,202.02,10613,71.3397,10541.7,2026-10-12,38198820297,2026-10-27,12,4,8
@@ -2265,15 +2298,22 @@ point_id,model,sequence,x_field,hw_key,gpu,framework,spec_method,deployment,kv_o
 448218,GLM-5.2,agentic-traces,p90_intvty,mi355x,MI355X,sglang,mtp,single-node,true,fp4,4,8,8,1,218.818,3718.82,26.0968,3692.72,2026-11-18,43742834521,2026-11-21,8,,
 442726,GLM-5.2,agentic-traces,p90_intvty,mi355x,MI355X,sglang,mtp,single-node,true,fp8,1,8,8,1,162.338,2799.42,8.29627,2791.13,2026-09-19,35403089860,2026-10-27,8,,
 447760,GLM-5.2,agentic-traces,p90_intvty,mi355x,MI355X,sglang,mtp,single-node,true,fp8,1,8,8,1,321.543,2834.08,19.4196,2814.66,2026-11-08,42308722810,2026-11-08,8,,
+448770,GLM-5.2,agentic-traces,p90_intvty,mi355x,MI355X,sglang,mtp,single-node,true,fp8,1,8,8,1,386.1,3166.64,20.8202,3145.82,2026-12-01,45896778660,2026-12-03,8,,
 442728,GLM-5.2,agentic-traces,p90_intvty,mi355x,MI355X,sglang,mtp,single-node,true,fp8,2,8,8,1,132.45,2784.99,10.7752,2774.21,2026-09-19,35403089860,2026-10-27,8,,
 447761,GLM-5.2,agentic-traces,p90_intvty,mi355x,MI355X,sglang,mtp,single-node,true,fp8,2,8,8,1,280.112,3224.62,24.9755,3199.65,2026-11-08,42308722810,2026-11-08,8,,
+448772,GLM-5.2,agentic-traces,p90_intvty,mi355x,MI355X,sglang,mtp,single-node,true,fp8,2,8,8,1,305.81,3263.12,23.816,3239.3,2026-12-01,45896778660,2026-12-03,8,,
 442722,GLM-5.2,agentic-traces,p90_intvty,mi355x,MI355X,sglang,mtp,single-node,true,fp8,4,8,8,1,125,4012.14,14.5733,3997.57,2026-09-19,35403089860,2026-10-27,8,,
 447762,GLM-5.2,agentic-traces,p90_intvty,mi355x,MI355X,sglang,mtp,single-node,true,fp8,4,8,8,1,214.133,4315.08,28.9826,4286.1,2026-11-08,42308722810,2026-11-08,8,,
+448773,GLM-5.2,agentic-traces,p90_intvty,mi355x,MI355X,sglang,mtp,single-node,true,fp8,4,8,8,1,186.567,4463.94,31.2725,4432.66,2026-12-01,45896778660,2026-12-03,8,,
 442729,GLM-5.2,agentic-traces,p90_intvty,mi355x,MI355X,sglang,mtp,single-node,true,fp8,8,8,8,1,79.6813,7042.11,26.7797,7015.33,2026-09-19,35403089860,2026-10-27,8,,
+448774,GLM-5.2,agentic-traces,p90_intvty,mi355x,MI355X,sglang,mtp,single-node,true,fp8,8,8,8,1,113.507,5779.21,44.1011,5735.11,2026-12-01,45896778660,2026-12-03,8,,
 442731,GLM-5.2,agentic-traces,p90_intvty,mi355x,MI355X,sglang,mtp,single-node,true,fp8,10,8,8,1,84.1751,8172.44,33.1927,8139.24,2026-09-19,35403089860,2026-10-27,8,,
 447759,GLM-5.2,agentic-traces,p90_intvty,mi355x,MI355X,sglang,mtp,single-node,true,fp8,10,8,8,1,75.0188,6857.75,52.1183,6805.64,2026-11-08,42308722810,2026-11-08,8,,
+448768,GLM-5.2,agentic-traces,p90_intvty,mi355x,MI355X,sglang,mtp,single-node,true,fp8,10,8,8,1,98.912,7193.39,54.3379,7139.06,2026-12-01,45896778660,2026-12-03,8,,
 442733,GLM-5.2,agentic-traces,p90_intvty,mi355x,MI355X,sglang,mtp,single-node,true,fp8,12,8,8,1,61.8429,7710.19,32.2472,7677.94,2026-09-19,35403089860,2026-10-27,8,,
 442730,GLM-5.2,agentic-traces,p90_intvty,mi355x,MI355X,sglang,mtp,single-node,true,fp8,16,8,8,1,26.5675,9244.63,36.4813,9208.15,2026-09-19,35403089860,2026-10-27,8,,
+448769,GLM-5.2,agentic-traces,p90_intvty,mi355x,MI355X,sglang,mtp,single-node,true,fp8,16,8,8,1,62.5,9414.57,68.7066,9345.86,2026-12-01,45896778660,2026-12-03,8,,
+448771,GLM-5.2,agentic-traces,p90_intvty,mi355x,MI355X,sglang,mtp,single-node,true,fp8,24,8,8,1,40.6009,13477.7,95.1132,13382.6,2026-12-01,45896778660,2026-12-03,8,,
 444205,GLM-5.2,agentic-traces,p90_intvty,mi355x,MI355X,tilert,mtp,disagg,false,fp8,1,16,8,1,462.963,1533.93,10.0203,1523.91,2026-10-07,37176931565,2026-10-27,16,8,8
 447313,GLM-5.2,agentic-traces,p90_intvty,tpuv7,TPU7x,vllm,mtp,single-node,true,fp8,1,8,16,1,308.642,2665.24,18.8,2646.44,2026-11-02,,2026-11-08,8,,
 447316,GLM-5.2,agentic-traces,p90_intvty,tpuv7,TPU7x,vllm,mtp,single-node,true,fp8,4,8,16,1,213.675,4009.25,27.7561,3981.49,2026-11-02,,2026-11-08,8,,
@@ -2429,6 +2469,11 @@ point_id,model,sequence,x_field,hw_key,gpu,framework,spec_method,deployment,kv_o
 447561,GLM-5.3-Flash,agentic-traces,p90_intvty,mi355x,MI355X,sglang,mtp,single-node,true,fp8,32,4,4,4,61.7284,43117.3,273.266,42844,2026-11-06,42074044563,2026-11-08,4,,
 447562,GLM-5.3-Flash,agentic-traces,p90_intvty,mi355x,MI355X,sglang,mtp,single-node,true,fp8,40,4,4,4,60.3865,49552.6,344.136,49208.4,2026-11-06,42074044563,2026-11-08,4,,
 447563,GLM-5.3-Flash,agentic-traces,p90_intvty,mi355x,MI355X,sglang,mtp,single-node,true,fp8,48,4,4,4,49.6771,56564.8,384.793,56180,2026-11-06,42074044563,2026-11-08,4,,
+448753,GLM-5.3-Flash,agentic-traces,p90_intvty,tpuv7,TPU7x,sglang,mtp,single-node,true,fp8,1,4,8,1,403.226,6445.22,42.0911,6403.13,2026-11-25,45520940549,2026-12-03,4,,
+448755,GLM-5.3-Flash,agentic-traces,p90_intvty,tpuv7,TPU7x,sglang,mtp,single-node,true,fp8,4,4,8,1,305.81,9075.38,63.2498,9012.13,2026-11-25,45520940549,2026-12-03,4,,
+448756,GLM-5.3-Flash,agentic-traces,p90_intvty,tpuv7,TPU7x,sglang,mtp,single-node,true,fp8,8,4,8,1,206.186,14943.1,108.406,14834.6,2026-11-25,45520940549,2026-12-03,4,,
+448752,GLM-5.3-Flash,agentic-traces,p90_intvty,tpuv7,TPU7x,sglang,mtp,single-node,true,fp8,16,4,8,1,118.343,26190.1,169.245,26020.9,2026-11-25,45520940549,2026-12-03,4,,
+448754,GLM-5.3-Flash,agentic-traces,p90_intvty,tpuv7,TPU7x,sglang,mtp,single-node,true,fp8,32,4,8,1,55.2181,44190.2,278.898,43911.3,2026-11-25,45520940549,2026-12-03,4,,
 436521,Kimi-K2.5,8k/1k,median_intvty,b200,B200,dynamo-trt,none,disagg,false,fp4,308,12,8,8,48.6941,8970.12,996.084,7974.03,2026-07-22,29528755773,2026-10-27,12,4,8
 436518,Kimi-K2.5,8k/1k,median_intvty,b200,B200,dynamo-trt,none,disagg,false,fp4,615,16,8,8,40.2021,11192.7,1243.89,9948.8,2026-07-22,29528755773,2026-10-27,16,8,8
 436515,Kimi-K2.5,8k/1k,median_intvty,b200,B200,dynamo-trt,none,disagg,false,fp4,1127,20,8,8,32.3692,14368.2,1597.39,12770.8,2026-07-22,29528755773,2026-10-27,20,12,8
@@ -4361,10 +4406,13 @@ point_id,model,sequence,x_field,hw_key,gpu,framework,spec_method,deployment,kv_o
 448525,MiniMax-M3.1-Flash,agentic-traces,p90_intvty,gb200,GB200 NVL72,dynamo-sglang,mtp,mixed,true,fp4,480,32,16,16,247.525,97697,698.127,96998.9,2026-11-25,45490780339,2026-11-27,32,16,16
 447013,MiniMax-M3.1-Flash,agentic-traces,p90_intvty,gb200,GB200 NVL72,dynamo-vllm,mtp,mixed,true,fp4,1,4,4,1,510.204,7127.48,44.1381,7083.34,2026-11-01,41084082993,2026-11-02,4,,
 448598,MiniMax-M3.1-Flash,agentic-traces,p90_intvty,gb200,GB200 NVL72,dynamo-vllm,mtp,mixed,true,fp4,1,4,4,1,505.051,7121.75,44.1025,7077.65,2026-11-26,45486967864,2026-11-27,4,,
+448681,MiniMax-M3.1-Flash,agentic-traces,p90_intvty,gb200,GB200 NVL72,dynamo-vllm,mtp,mixed,true,fp4,1,4,4,1,709.22,8021.66,49.1326,7972.52,2026-11-28,45929452347,2026-12-03,4,,
 447016,MiniMax-M3.1-Flash,agentic-traces,p90_intvty,gb200,GB200 NVL72,dynamo-vllm,mtp,mixed,true,fp4,4,4,4,1,436.681,9202.78,64.3791,9138.4,2026-11-01,41084082993,2026-11-02,4,,
 448601,MiniMax-M3.1-Flash,agentic-traces,p90_intvty,gb200,GB200 NVL72,dynamo-vllm,mtp,mixed,true,fp4,4,4,4,1,432.9,9531.33,66.0765,9465.25,2026-11-26,45486967864,2026-11-27,4,,
 447017,MiniMax-M3.1-Flash,agentic-traces,p90_intvty,gb200,GB200 NVL72,dynamo-vllm,mtp,mixed,true,fp4,8,4,4,1,374.532,16251.2,114.19,16137,2026-11-01,41084082993,2026-11-02,4,,
 448602,MiniMax-M3.1-Flash,agentic-traces,p90_intvty,gb200,GB200 NVL72,dynamo-vllm,mtp,mixed,true,fp4,8,4,4,1,375.94,16293.8,114.261,16179.6,2026-11-26,45486967864,2026-11-27,4,,
+448682,MiniMax-M3.1-Flash,agentic-traces,p90_intvty,gb200,GB200 NVL72,dynamo-vllm,mtp,mixed,true,fp4,8,4,4,1,602.41,17145.4,117.737,17027.7,2026-11-28,45929452347,2026-12-03,4,,
+448680,MiniMax-M3.1-Flash,agentic-traces,p90_intvty,gb200,GB200 NVL72,dynamo-vllm,mtp,mixed,true,fp4,15,4,4,1,588.235,25001.8,185.346,24816.4,2026-11-28,45929452347,2026-12-03,4,,
 447012,MiniMax-M3.1-Flash,agentic-traces,p90_intvty,gb200,GB200 NVL72,dynamo-vllm,mtp,mixed,true,fp4,16,4,4,1,285.714,29268.3,188.748,29079.6,2026-11-01,41084082993,2026-11-02,4,,
 448597,MiniMax-M3.1-Flash,agentic-traces,p90_intvty,gb200,GB200 NVL72,dynamo-vllm,mtp,mixed,true,fp4,16,4,4,1,286.533,29287.1,188.879,29098.3,2026-11-26,45486967864,2026-11-27,4,,
 447014,MiniMax-M3.1-Flash,agentic-traces,p90_intvty,gb200,GB200 NVL72,dynamo-vllm,mtp,mixed,true,fp4,32,4,4,1,122.399,56174.2,326.833,55847.4,2026-11-01,41084082993,2026-11-02,4,,
@@ -4387,6 +4435,9 @@ point_id,model,sequence,x_field,hw_key,gpu,framework,spec_method,deployment,kv_o
 448607,MiniMax-M3.1-Flash,agentic-traces,p90_intvty,gb200,GB200 NVL72,dynamo-vllm,mtp,mixed,true,fp4,360,28,16,16,256.41,85449.7,598.147,84851.5,2026-11-26,45486967864,2026-11-27,28,12,16
 447025,MiniMax-M3.1-Flash,agentic-traces,p90_intvty,gb200,GB200 NVL72,dynamo-vllm,mtp,mixed,true,fp4,352,32,16,16,257.069,74483.5,519.518,73964,2026-11-01,41084082993,2026-11-02,32,16,16
 448610,MiniMax-M3.1-Flash,agentic-traces,p90_intvty,gb200,GB200 NVL72,dynamo-vllm,mtp,mixed,true,fp4,352,32,16,16,257.069,74304.7,518.571,73786.1,2026-11-26,45486967864,2026-11-27,32,16,16
+448683,MiniMax-M3.1-Flash,agentic-traces,p90_intvty,gb200,GB200 NVL72,dynamo-vllm,mtp,mixed,true,fp4,800,32,16,16,295.858,110855,849.693,110005,2026-11-28,45929452347,2026-12-03,32,16,16
+448685,MiniMax-M3.1-Flash,agentic-traces,p90_intvty,gb200,GB200 NVL72,dynamo-vllm,mtp,mixed,true,fp4,460,40,32,32,401.606,75759.4,545.543,75213.9,2026-11-28,45902317853,2026-12-03,40,8,32
+448684,MiniMax-M3.1-Flash,agentic-traces,p90_intvty,gb200,GB200 NVL72,dynamo-vllm,mtp,mixed,true,fp4,940,48,32,32,343.643,122190,870.232,121320,2026-11-28,45929452347,2026-12-03,48,16,32
 446504,MiniMax-M3.1-Flash,agentic-traces,p90_intvty,gb200,GB200 NVL72,sglang,mtp,single-node,true,fp4,1,4,4,1,578.035,7025.79,43.7323,6982.06,2026-10-26,40252912814,2026-10-27,4,,
 446888,MiniMax-M3.1-Flash,agentic-traces,p90_intvty,gb200,GB200 NVL72,sglang,mtp,single-node,true,fp4,1,4,4,1,649.351,7525.91,45.4821,7480.42,2026-10-29,40739138596,2026-11-02,4,,
 446889,MiniMax-M3.1-Flash,agentic-traces,p90_intvty,gb200,GB200 NVL72,sglang,mtp,single-node,true,fp4,1,4,4,1,578.035,7125.07,44.1229,7080.95,2026-10-29,40739138596,2026-11-02,4,,
@@ -4424,9 +4475,13 @@ point_id,model,sequence,x_field,hw_key,gpu,framework,spec_method,deployment,kv_o
 447048,MiniMax-M3.1-Flash,agentic-traces,p90_intvty,gb300,GB300 NVL72,dynamo-sglang,mtp,mixed,true,fp4,44,2,2,1,79.6178,126970,849.201,126121,2026-11-02,41271829525,2026-11-02,2,,
 447050,MiniMax-M3.1-Flash,agentic-traces,p90_intvty,gb300,GB300 NVL72,dynamo-sglang,mtp,mixed,true,fp4,1,4,4,1,558.659,7751.61,46.3907,7705.22,2026-11-02,41271829525,2026-11-02,4,,
 447095,MiniMax-M3.1-Flash,agentic-traces,p90_intvty,gb300,GB300 NVL72,dynamo-sglang,mtp,mixed,true,fp4,1,4,4,1,645.161,8063.55,48.4314,8015.12,2026-11-03,41528865560,2026-11-08,4,,
+448737,MiniMax-M3.1-Flash,agentic-traces,p90_intvty,gb300,GB300 NVL72,dynamo-sglang,mtp,mixed,true,fp4,1,4,4,1,636.943,8040.62,48.2935,7992.33,2026-12-01,45552885843,2026-12-03,4,,
 447052,MiniMax-M3.1-Flash,agentic-traces,p90_intvty,gb300,GB300 NVL72,dynamo-sglang,mtp,mixed,true,fp4,4,4,4,1,469.484,9903.57,68.4472,9835.12,2026-11-02,41271829525,2026-11-02,4,,
+448738,MiniMax-M3.1-Flash,agentic-traces,p90_intvty,gb300,GB300 NVL72,dynamo-sglang,mtp,mixed,true,fp4,4,4,4,1,476.19,9634.26,66.8287,9567.43,2026-12-01,45552885843,2026-12-03,4,,
 447053,MiniMax-M3.1-Flash,agentic-traces,p90_intvty,gb300,GB300 NVL72,dynamo-sglang,mtp,mixed,true,fp4,8,4,4,1,392.157,17037.5,117.251,16920.2,2026-11-02,41271829525,2026-11-02,4,,
+448739,MiniMax-M3.1-Flash,agentic-traces,p90_intvty,gb300,GB300 NVL72,dynamo-sglang,mtp,mixed,true,fp4,8,4,4,1,409.836,16868.5,116.427,16752.1,2026-12-01,45552885843,2026-12-03,4,,
 447049,MiniMax-M3.1-Flash,agentic-traces,p90_intvty,gb300,GB300 NVL72,dynamo-sglang,mtp,mixed,true,fp4,16,4,4,1,301.205,29423.1,189.493,29233.6,2026-11-02,41271829525,2026-11-02,4,,
+448736,MiniMax-M3.1-Flash,agentic-traces,p90_intvty,gb300,GB300 NVL72,dynamo-sglang,mtp,mixed,true,fp4,16,4,4,1,297.619,29448.1,190.484,29257.7,2026-12-01,45552885843,2026-12-03,4,,
 447051,MiniMax-M3.1-Flash,agentic-traces,p90_intvty,gb300,GB300 NVL72,dynamo-sglang,mtp,mixed,true,fp4,24,4,4,1,273.973,47265,277.573,46987.4,2026-11-02,41271829525,2026-11-02,4,,
 447054,MiniMax-M3.1-Flash,agentic-traces,p90_intvty,gb300,GB300 NVL72,dynamo-sglang,mtp,mixed,true,fp4,224,16,8,8,218.341,94617.5,637.65,93979.9,2026-11-02,41271829525,2026-11-02,16,8,8
 447055,MiniMax-M3.1-Flash,agentic-traces,p90_intvty,gb300,GB300 NVL72,dynamo-sglang,mtp,mixed,true,fp4,256,16,8,8,215.983,104499,716.088,103783,2026-11-02,41271829525,2026-11-02,16,8,8
@@ -4443,6 +4498,9 @@ point_id,model,sequence,x_field,hw_key,gpu,framework,spec_method,deployment,kv_o
 447056,MiniMax-M3.1-Flash,agentic-traces,p90_intvty,gb300,GB300 NVL72,dynamo-sglang,mtp,mixed,true,fp4,300,28,16,16,269.542,74677.1,513.424,74163.7,2026-11-02,41271829525,2026-11-02,28,12,16
 447057,MiniMax-M3.1-Flash,agentic-traces,p90_intvty,gb300,GB300 NVL72,dynamo-sglang,mtp,mixed,true,fp4,360,28,16,16,259.067,84035.5,590.222,83445.2,2026-11-02,41271829525,2026-11-02,28,12,16
 447058,MiniMax-M3.1-Flash,agentic-traces,p90_intvty,gb300,GB300 NVL72,dynamo-sglang,mtp,mixed,true,fp4,400,28,16,16,251.889,90665.5,643.259,90022.3,2026-11-02,41271829525,2026-11-02,28,12,16
+448740,MiniMax-M3.1-Flash,agentic-traces,p90_intvty,gb300,GB300 NVL72,dynamo-sglang,mtp,mixed,true,fp4,500,28,16,16,260.417,112598,808.399,111789,2026-12-01,45552885843,2026-12-03,28,12,16
+448741,MiniMax-M3.1-Flash,agentic-traces,p90_intvty,gb300,GB300 NVL72,dynamo-sglang,mtp,mixed,true,fp4,680,32,16,16,239.234,125677,901.116,124776,2026-12-01,45552885843,2026-12-03,32,16,16
+448742,MiniMax-M3.1-Flash,agentic-traces,p90_intvty,gb300,GB300 NVL72,dynamo-sglang,mtp,mixed,true,fp4,900,40,16,16,210.084,131325,943.452,130382,2026-12-01,45552885843,2026-12-03,40,24,16
 446999,MiniMax-M3.1-Flash,agentic-traces,p90_intvty,gb300,GB300 NVL72,dynamo-vllm,mtp,mixed,true,fp4,1,4,4,1,543.478,7348.35,45.1799,7303.17,2026-11-01,41103476412,2026-11-02,4,,
 448047,MiniMax-M3.1-Flash,agentic-traces,p90_intvty,gb300,GB300 NVL72,dynamo-vllm,mtp,mixed,true,fp4,1,4,4,1,549.451,7352.12,45.2032,7306.91,2026-11-12,42955087162,2026-11-15,4,,
 447003,MiniMax-M3.1-Flash,agentic-traces,p90_intvty,gb300,GB300 NVL72,dynamo-vllm,mtp,mixed,true,fp4,4,4,4,1,460.829,9465.6,66.7809,9398.82,2026-11-01,41103476412,2026-11-02,4,,
@@ -4782,12 +4840,19 @@ point_id,model,sequence,x_field,hw_key,gpu,framework,spec_method,deployment,kv_o
 446240,Muse-Spark-Open,agentic-traces,p90_intvty,gb300,GB300 NVL72,sglang,draft_model,single-node,true,fp4,48,4,4,4,72.9395,55725.5,383.597,55341.9,2026-10-23,39794121900,2026-10-27,4,,
 447188,Muse-Spark-Open,agentic-traces,p90_intvty,gb300,GB300 NVL72,sglang,draft_model,single-node,true,fp4,48,4,4,4,73.8552,56118,385.127,55732.8,2026-11-04,41327192200,2026-11-08,4,,
 446727,Muse-Spark-Open,agentic-traces,p90_intvty,gb300,GB300 NVL72,trt,draft_model,multi-node,true,fp4,1,4,4,4,429.185,5978.8,39.685,5939.11,2026-10-27,40436635803,2026-10-27,4,,
+448686,Muse-Spark-Open,agentic-traces,p90_intvty,gb300,GB300 NVL72,trt,draft_model,multi-node,true,fp4,1,4,4,4,432.9,5983.05,39.7134,5943.33,2026-11-28,46090524272,2026-12-03,4,,
 446731,Muse-Spark-Open,agentic-traces,p90_intvty,gb300,GB300 NVL72,trt,draft_model,multi-node,true,fp4,4,4,4,4,332.226,8752.44,59.7779,8692.66,2026-10-27,40436635803,2026-10-27,4,,
+448690,Muse-Spark-Open,agentic-traces,p90_intvty,gb300,GB300 NVL72,trt,draft_model,multi-node,true,fp4,4,4,4,4,327.869,8699.43,60.1715,8639.26,2026-11-28,46090524272,2026-12-03,4,,
 446732,Muse-Spark-Open,agentic-traces,p90_intvty,gb300,GB300 NVL72,trt,draft_model,multi-node,true,fp4,8,4,4,4,270.27,14896.1,107.741,14788.4,2026-10-27,40436635803,2026-10-27,4,,
+448691,Muse-Spark-Open,agentic-traces,p90_intvty,gb300,GB300 NVL72,trt,draft_model,multi-node,true,fp4,8,4,4,4,269.542,14958.8,107.925,14850.9,2026-11-28,46090524272,2026-12-03,4,,
 446728,Muse-Spark-Open,agentic-traces,p90_intvty,gb300,GB300 NVL72,trt,draft_model,multi-node,true,fp4,20,4,4,4,184.843,34281.7,224.272,34057.4,2026-10-27,40436635803,2026-10-27,4,,
+448687,Muse-Spark-Open,agentic-traces,p90_intvty,gb300,GB300 NVL72,trt,draft_model,multi-node,true,fp4,20,4,4,4,182.482,34207.7,223.941,33983.7,2026-11-28,46090524272,2026-12-03,4,,
 446729,Muse-Spark-Open,agentic-traces,p90_intvty,gb300,GB300 NVL72,trt,draft_model,multi-node,true,fp4,32,4,4,4,126.263,49447.9,299.21,49148.7,2026-10-27,40436635803,2026-10-27,4,,
+448688,Muse-Spark-Open,agentic-traces,p90_intvty,gb300,GB300 NVL72,trt,draft_model,multi-node,true,fp4,32,4,4,4,126.263,49519,300.236,49218.7,2026-11-28,46090524272,2026-12-03,4,,
 446730,Muse-Spark-Open,agentic-traces,p90_intvty,gb300,GB300 NVL72,trt,draft_model,multi-node,true,fp4,48,4,4,4,90.8265,64194.1,429.527,63764.5,2026-10-27,40436635803,2026-10-27,4,,
+448689,Muse-Spark-Open,agentic-traces,p90_intvty,gb300,GB300 NVL72,trt,draft_model,multi-node,true,fp4,48,4,4,4,87.7193,62664.1,420.583,62243.5,2026-11-28,46090524272,2026-12-03,4,,
 446733,Muse-Spark-Open,agentic-traces,p90_intvty,gb300,GB300 NVL72,trt,draft_model,multi-node,true,fp4,1,8,8,8,714.286,3841.65,22.9388,3818.71,2026-10-27,40436635803,2026-10-27,8,,
+448692,Muse-Spark-Open,agentic-traces,p90_intvty,gb300,GB300 NVL72,trt,draft_model,multi-node,true,fp4,1,8,8,8,714.286,3798.33,22.7468,3775.58,2026-11-28,46090524272,2026-12-03,8,,
 445286,Muse-Spark-Open,agentic-traces,p90_intvty,h200,H200,sglang,draft_model,single-node,true,fp4,1,8,8,8,188.679,1936.16,14.6901,1921.47,2026-10-19,39180248743,2026-10-27,8,,
 445288,Muse-Spark-Open,agentic-traces,p90_intvty,h200,H200,sglang,draft_model,single-node,true,fp4,2,8,8,8,159.236,2097.3,18.1293,2079.18,2026-10-19,39180248743,2026-10-27,8,,
 445290,Muse-Spark-Open,agentic-traces,p90_intvty,h200,H200,sglang,draft_model,single-node,true,fp4,4,8,8,8,144.928,3088.14,23.331,3064.8,2026-10-19,39180248743,2026-10-27,8,,
@@ -4838,11 +4903,17 @@ point_id,model,sequence,x_field,hw_key,gpu,framework,spec_method,deployment,kv_o
 448530,Muse-Spark-Open,agentic-traces,p90_intvty,mi355x,MI355X,tokenspeed,draft_model,single-node,true,fp4,16,8,8,1,440.529,12475.1,81.8645,12393.2,2026-11-25,45482286727,2026-11-27,8,,
 448532,Muse-Spark-Open,agentic-traces,p90_intvty,mi355x,MI355X,tokenspeed,draft_model,single-node,true,fp4,28,8,8,1,225.225,22372.7,139.536,22233.2,2026-11-25,45482286727,2026-11-27,8,,
 447307,Muse-Spark-Open,agentic-traces,p90_intvty,tpuv7,TPU7x,sglang,draft_model,single-node,true,fp4,1,4,8,1,432.9,6100.96,39.9802,6060.98,2026-11-02,,2026-11-08,4,,
+448776,Muse-Spark-Open,agentic-traces,p90_intvty,tpuv7,TPU7x,sglang,draft_model,single-node,true,fp4,1,4,8,1,534.759,6888.38,43.2109,6845.17,2026-12-02,46826917509,2026-12-03,4,,
+448779,Muse-Spark-Open,agentic-traces,p90_intvty,tpuv7,TPU7x,sglang,draft_model,single-node,true,fp4,4,4,8,1,518.135,8844.03,61.4798,8782.55,2026-12-02,46826917509,2026-12-03,4,,
 447309,Muse-Spark-Open,agentic-traces,p90_intvty,tpuv7,TPU7x,sglang,draft_model,single-node,true,fp4,7,4,8,1,302.115,11462.1,82.9657,11379.1,2026-11-02,,2026-11-08,4,,
+448780,Muse-Spark-Open,agentic-traces,p90_intvty,tpuv7,TPU7x,sglang,draft_model,single-node,true,fp4,8,4,8,1,425.532,14837.4,106.797,14730.6,2026-12-02,46826917509,2026-12-03,4,,
 447310,Muse-Spark-Open,agentic-traces,p90_intvty,tpuv7,TPU7x,sglang,draft_model,single-node,true,fp4,9,4,8,1,248.756,15052.1,106.17,14946,2026-11-02,,2026-11-08,4,,
 447305,Muse-Spark-Open,agentic-traces,p90_intvty,tpuv7,TPU7x,sglang,draft_model,single-node,true,fp4,10,4,8,1,199.203,16555.2,123.205,16432,2026-11-02,,2026-11-08,4,,
 447306,Muse-Spark-Open,agentic-traces,p90_intvty,tpuv7,TPU7x,sglang,draft_model,single-node,true,fp4,16,4,8,1,139.082,20949.1,147.028,20802.1,2026-11-02,,2026-11-08,4,,
+448775,Muse-Spark-Open,agentic-traces,p90_intvty,tpuv7,TPU7x,sglang,draft_model,single-node,true,fp4,16,4,8,1,259.74,26011.4,167.392,25844,2026-12-02,46826917509,2026-12-03,4,,
 447308,Muse-Spark-Open,agentic-traces,p90_intvty,tpuv7,TPU7x,sglang,draft_model,single-node,true,fp4,22,4,8,1,94.697,25905.6,179.13,25726.5,2026-11-02,,2026-11-08,4,,
+448777,Muse-Spark-Open,agentic-traces,p90_intvty,tpuv7,TPU7x,sglang,draft_model,single-node,true,fp4,22,4,8,1,138.122,35748.8,225.186,35523.6,2026-12-02,46826917509,2026-12-03,4,,
+448778,Muse-Spark-Open,agentic-traces,p90_intvty,tpuv7,TPU7x,sglang,draft_model,single-node,true,fp4,32,4,8,1,107.875,42364,260.536,42103.5,2026-12-02,46826917509,2026-12-03,4,,
 447191,Muse-Spark-Open,agentic-traces,p90_intvty,vr200,Vera Rubin NVL72,dynamo-trt,draft_model,mixed,true,fp4,24,4,4,4,390.625,44363.6,267.147,44096.5,2026-11-03,41736850512,2026-11-08,4,,
 447192,Muse-Spark-Open,agentic-traces,p90_intvty,vr200,Vera Rubin NVL72,dynamo-trt,draft_model,mixed,true,fp4,48,4,4,4,193.05,85016.9,554.849,84462,2026-11-03,41736850512,2026-11-08,4,,
 447193,Muse-Spark-Open,agentic-traces,p90_intvty,vr200,Vera Rubin NVL72,dynamo-trt,draft_model,mixed,true,fp4,96,4,4,4,106.838,137647,1057.61,136590,2026-11-03,41736850512,2026-11-08,4,,
@@ -5454,16 +5525,27 @@ point_id,model,sequence,x_field,hw_key,gpu,framework,spec_method,deployment,kv_o
 438951,Qwen-3.5-397B-A17B,agentic-traces,p90_intvty,b300,B300,sglang,mtp,single-node,true,fp8,68,4,4,1,16.0436,40130.1,428.863,39701.2,2026-08-07,31152055079,2026-10-27,4,,
 438969,Qwen-3.5-397B-A17B,agentic-traces,p90_intvty,b300,B300,sglang,mtp,single-node,true,fp8,72,4,4,1,13.6036,36861.2,402.371,36458.8,2026-08-07,31152055079,2026-10-27,4,,
 445895,Qwen-3.5-397B-A17B,agentic-traces,p90_intvty,gb200,GB200 NVL72,dynamo-sglang,mtp,multi-node,true,fp4,22,2,2,2,142.045,64037.5,527.487,63510,2026-10-22,39145685012,2026-10-27,2,,
+448669,Qwen-3.5-397B-A17B,agentic-traces,p90_intvty,gb200,GB200 NVL72,dynamo-sglang,mtp,multi-node,true,fp4,22,2,2,2,139.47,64053.6,527.318,63526.3,2026-11-28,42278003106,2026-12-03,2,,
 445896,Qwen-3.5-397B-A17B,agentic-traces,p90_intvty,gb200,GB200 NVL72,dynamo-sglang,mtp,multi-node,true,fp4,32,2,2,2,81.6327,76270,674.624,75595.4,2026-10-22,39145685012,2026-10-27,2,,
+448670,Qwen-3.5-397B-A17B,agentic-traces,p90_intvty,gb200,GB200 NVL72,dynamo-sglang,mtp,multi-node,true,fp4,32,2,2,2,82.3045,76477.5,676.629,75800.8,2026-11-28,42278003106,2026-12-03,2,,
 445897,Qwen-3.5-397B-A17B,agentic-traces,p90_intvty,gb200,GB200 NVL72,dynamo-sglang,mtp,multi-node,true,fp4,40,2,2,2,72.5163,86620.2,823.152,85797,2026-10-22,39145685012,2026-10-27,2,,
+448671,Qwen-3.5-397B-A17B,agentic-traces,p90_intvty,gb200,GB200 NVL72,dynamo-sglang,mtp,multi-node,true,fp4,40,2,2,2,72.2543,86460.9,819.921,85640.9,2026-11-28,42278003106,2026-12-03,2,,
 445898,Qwen-3.5-397B-A17B,agentic-traces,p90_intvty,gb200,GB200 NVL72,dynamo-sglang,mtp,multi-node,true,fp4,48,2,2,2,50,91451.6,910.378,90541.2,2026-10-22,39145685012,2026-10-27,2,,
+448672,Qwen-3.5-397B-A17B,agentic-traces,p90_intvty,gb200,GB200 NVL72,dynamo-sglang,mtp,multi-node,true,fp4,48,2,2,2,49.1159,91186.4,906.673,90279.7,2026-11-28,42278003106,2026-12-03,2,,
 445900,Qwen-3.5-397B-A17B,agentic-traces,p90_intvty,gb200,GB200 NVL72,dynamo-sglang,mtp,multi-node,true,fp4,1,4,4,1,523.56,5612.48,56.163,5556.32,2026-10-22,39145685012,2026-10-27,4,,
+448674,Qwen-3.5-397B-A17B,agentic-traces,p90_intvty,gb200,GB200 NVL72,dynamo-sglang,mtp,multi-node,true,fp4,1,4,4,1,502.513,5700.26,56.4221,5643.84,2026-11-28,42278003106,2026-12-03,4,,
 445903,Qwen-3.5-397B-A17B,agentic-traces,p90_intvty,gb200,GB200 NVL72,dynamo-sglang,mtp,multi-node,true,fp4,2,4,4,1,523.56,5739.59,59.6447,5679.94,2026-10-22,39145685012,2026-10-27,4,,
+448677,Qwen-3.5-397B-A17B,agentic-traces,p90_intvty,gb200,GB200 NVL72,dynamo-sglang,mtp,multi-node,true,fp4,2,4,4,1,502.513,5746.62,62.025,5684.59,2026-11-28,42278003106,2026-12-03,4,,
 445904,Qwen-3.5-397B-A17B,agentic-traces,p90_intvty,gb200,GB200 NVL72,dynamo-sglang,mtp,multi-node,true,fp4,4,4,4,1,427.35,7496.31,78.108,7418.2,2026-10-22,39145685012,2026-10-27,4,,
+448678,Qwen-3.5-397B-A17B,agentic-traces,p90_intvty,gb200,GB200 NVL72,dynamo-sglang,mtp,multi-node,true,fp4,4,4,4,1,434.783,7606.07,78.9029,7527.17,2026-11-28,42278003106,2026-12-03,4,,
 445905,Qwen-3.5-397B-A17B,agentic-traces,p90_intvty,gb200,GB200 NVL72,dynamo-sglang,mtp,multi-node,true,fp4,8,4,4,1,380.228,12026.4,121.828,11904.6,2026-10-22,39145685012,2026-10-27,4,,
+448679,Qwen-3.5-397B-A17B,agentic-traces,p90_intvty,gb200,GB200 NVL72,dynamo-sglang,mtp,multi-node,true,fp4,8,4,4,1,367.647,12051.9,122.766,11929.1,2026-11-28,42278003106,2026-12-03,4,,
 445899,Qwen-3.5-397B-A17B,agentic-traces,p90_intvty,gb200,GB200 NVL72,dynamo-sglang,mtp,multi-node,true,fp4,12,4,4,1,316.456,20607.2,179.614,20427.6,2026-10-22,39145685012,2026-10-27,4,,
+448673,Qwen-3.5-397B-A17B,agentic-traces,p90_intvty,gb200,GB200 NVL72,dynamo-sglang,mtp,multi-node,true,fp4,12,4,4,1,314.465,20528.1,179.169,20348.9,2026-11-28,42278003106,2026-12-03,4,,
 445901,Qwen-3.5-397B-A17B,agentic-traces,p90_intvty,gb200,GB200 NVL72,dynamo-sglang,mtp,multi-node,true,fp4,20,4,4,1,239.808,30504.2,254.025,30250.2,2026-10-22,39145685012,2026-10-27,4,,
+448675,Qwen-3.5-397B-A17B,agentic-traces,p90_intvty,gb200,GB200 NVL72,dynamo-sglang,mtp,multi-node,true,fp4,20,4,4,1,239.808,30388.4,252.624,30135.8,2026-11-28,42278003106,2026-12-03,4,,
 445902,Qwen-3.5-397B-A17B,agentic-traces,p90_intvty,gb200,GB200 NVL72,dynamo-sglang,mtp,multi-node,true,fp4,24,4,4,1,207.469,35567.1,299.375,35267.7,2026-10-22,39145685012,2026-10-27,4,,
+448676,Qwen-3.5-397B-A17B,agentic-traces,p90_intvty,gb200,GB200 NVL72,dynamo-sglang,mtp,multi-node,true,fp4,24,4,4,1,205.339,35730.7,300.928,35429.8,2026-11-28,42278003106,2026-12-03,4,,
 441351,Qwen-3.5-397B-A17B,agentic-traces,p90_intvty,gb300,GB300 NVL72,dynamo-sglang,mtp,mixed,true,fp4,44,2,2,1,442.478,25227.5,225.113,25002.3,2026-09-09,34345050756,2026-10-27,2,,
 441353,Qwen-3.5-397B-A17B,agentic-traces,p90_intvty,gb300,GB300 NVL72,dynamo-sglang,mtp,mixed,true,fp4,44,2,2,1,270.27,37527.7,361.413,37166.3,2026-09-09,34345050756,2026-10-27,2,,
 441360,Qwen-3.5-397B-A17B,agentic-traces,p90_intvty,gb300,GB300 NVL72,dynamo-sglang,mtp,mixed,true,fp4,7,8,8,1,518.135,4459.86,43.3917,4416.46,2026-09-09,34345050756,2026-10-27,8,,
@@ -5755,6 +5837,15 @@ point_id,model,sequence,x_field,hw_key,gpu,framework,spec_method,deployment,kv_o
 447673,Qwen3.8-Flash-Next,agentic-traces,p90_intvty,b200,B200,sglang,mtp,single-node,true,fp4,24,1,1,1,74.184,117819,976.249,116843,2026-11-07,42148845210,2026-11-08,1,,
 447674,Qwen3.8-Flash-Next,agentic-traces,p90_intvty,b200,B200,sglang,mtp,single-node,true,fp4,32,1,1,1,50,133043,1160.65,131882,2026-11-07,42148845210,2026-11-08,1,,
 447676,Qwen3.8-Flash-Next,agentic-traces,p90_intvty,b200,B200,sglang,mtp,single-node,true,fp4,8,2,2,1,227.273,20542.4,204.29,20338.1,2026-11-07,42148845210,2026-11-08,2,,
+448694,Qwen3.8-Flash-Next,agentic-traces,p90_intvty,b200,B200,sglang,mtp,single-node,true,fp8,1,2,2,2,269.542,7482.31,84.6792,7397.63,2026-11-29,46227481371,2026-12-03,2,,
+448698,Qwen3.8-Flash-Next,agentic-traces,p90_intvty,b200,B200,sglang,mtp,single-node,true,fp8,4,2,2,2,192.678,12187.4,134.315,12053.1,2026-11-29,46227481371,2026-12-03,2,,
+448699,Qwen3.8-Flash-Next,agentic-traces,p90_intvty,b200,B200,sglang,mtp,single-node,true,fp8,8,2,2,2,194.175,20417.3,199.481,20217.9,2026-11-29,46227481371,2026-12-03,2,,
+448693,Qwen3.8-Flash-Next,agentic-traces,p90_intvty,b200,B200,sglang,mtp,single-node,true,fp8,16,2,2,2,108.814,42300.1,370.217,41929.9,2026-11-29,46227481371,2026-12-03,2,,
+448695,Qwen3.8-Flash-Next,agentic-traces,p90_intvty,b200,B200,sglang,mtp,single-node,true,fp8,24,2,2,2,88.4173,61925.2,516.341,61408.9,2026-11-29,46227481371,2026-12-03,2,,
+448696,Qwen3.8-Flash-Next,agentic-traces,p90_intvty,b200,B200,sglang,mtp,single-node,true,fp8,32,2,2,2,68.1663,71330.4,622.894,70707.5,2026-11-29,46227481371,2026-12-03,2,,
+448697,Qwen3.8-Flash-Next,agentic-traces,p90_intvty,b200,B200,sglang,mtp,single-node,true,fp8,48,2,2,2,52.5486,87670.9,874.804,86796.1,2026-11-29,46227481371,2026-12-03,2,,
+448700,Qwen3.8-Flash-Next,agentic-traces,p90_intvty,b200,B200,sglang,mtp,single-node,true,fp8,1,4,4,4,306.748,4020.68,44.6936,3975.98,2026-11-29,46227481371,2026-12-03,4,,
+448701,Qwen3.8-Flash-Next,agentic-traces,p90_intvty,b200,B200,sglang,mtp,single-node,true,fp8,2,4,4,4,292.398,5027.6,52.0687,4975.53,2026-11-29,46227481371,2026-12-03,4,,
 445793,Qwen3.8-Flash-Next,agentic-traces,p90_intvty,b300,B300,sglang,mtp,single-node,false,fp4,1,1,1,1,18.4877,8025.07,86.5087,7938.56,2026-10-21,38635046800,2026-10-27,1,,
 447135,Qwen3.8-Flash-Next,agentic-traces,p90_intvty,b300,B300,sglang,mtp,single-node,true,fp4,1,1,1,1,280.112,15687.1,175.769,15511.3,2026-11-03,41117066222,2026-11-08,1,,
 447137,Qwen3.8-Flash-Next,agentic-traces,p90_intvty,b300,B300,sglang,mtp,single-node,true,fp4,2,1,1,1,128.866,12288,152.1,12135.9,2026-11-03,41117066222,2026-11-08,1,,
@@ -5768,6 +5859,14 @@ point_id,model,sequence,x_field,hw_key,gpu,framework,spec_method,deployment,kv_o
 447139,Qwen3.8-Flash-Next,agentic-traces,p90_intvty,b300,B300,sglang,mtp,single-node,true,fp4,80,1,1,1,24.7709,218678,2413.49,216264,2026-11-03,41117066222,2026-11-08,1,,
 447140,Qwen3.8-Flash-Next,agentic-traces,p90_intvty,b300,B300,sglang,mtp,single-node,true,fp4,1,4,4,4,367.647,4454.24,48.6064,4405.63,2026-11-03,41117066222,2026-11-08,4,,
 447141,Qwen3.8-Flash-Next,agentic-traces,p90_intvty,b300,B300,sglang,mtp,single-node,true,fp4,2,4,4,4,349.65,5155.04,53.5218,5101.52,2026-11-03,41117066222,2026-11-08,4,,
+448703,Qwen3.8-Flash-Next,agentic-traces,p90_intvty,b300,B300,sglang,mtp,single-node,true,fp8,1,1,1,1,239.234,14588.9,160.146,14428.7,2026-11-29,46227483873,2026-12-03,1,,
+448705,Qwen3.8-Flash-Next,agentic-traces,p90_intvty,b300,B300,sglang,mtp,single-node,true,fp8,2,1,1,1,221.729,17703.2,194.079,17509.1,2026-11-29,46227483873,2026-12-03,1,,
+448707,Qwen3.8-Flash-Next,agentic-traces,p90_intvty,b300,B300,sglang,mtp,single-node,true,fp8,8,1,1,1,147.929,39399.2,375.297,39023.9,2026-11-29,46227483873,2026-12-03,1,,
+448702,Qwen3.8-Flash-Next,agentic-traces,p90_intvty,b300,B300,sglang,mtp,single-node,true,fp8,16,1,1,1,60.9756,73599.2,650.111,72949,2026-11-29,46227483873,2026-12-03,1,,
+448704,Qwen3.8-Flash-Next,agentic-traces,p90_intvty,b300,B300,sglang,mtp,single-node,true,fp8,24,1,1,1,61.1621,114085,933.504,113151,2026-11-29,46227483873,2026-12-03,1,,
+448706,Qwen3.8-Flash-Next,agentic-traces,p90_intvty,b300,B300,sglang,mtp,single-node,true,fp8,48,1,1,1,35.9324,145575,1373.98,144202,2026-11-29,46227483873,2026-12-03,1,,
+448708,Qwen3.8-Flash-Next,agentic-traces,p90_intvty,b300,B300,sglang,mtp,single-node,true,fp8,1,2,2,2,273.224,7544.78,85.1826,7459.6,2026-11-29,46227483873,2026-12-03,2,,
+448709,Qwen3.8-Flash-Next,agentic-traces,p90_intvty,b300,B300,sglang,mtp,single-node,true,fp8,2,2,2,2,250,9243.06,99.5058,9143.56,2026-11-29,46227483873,2026-12-03,2,,
 448259,Qwen3.8-Flash-Next,agentic-traces,p90_intvty,b300,B300,tokenspeed,mtp,single-node,true,fp4,1,1,1,1,362.319,19757.7,203.987,19553.7,2026-11-20,44521842373,2026-11-21,1,,
 448261,Qwen3.8-Flash-Next,agentic-traces,p90_intvty,b300,B300,tokenspeed,mtp,single-node,true,fp4,2,1,1,1,347.222,21507.4,221.959,21285.4,2026-11-20,44521842373,2026-11-21,1,,
 448263,Qwen3.8-Flash-Next,agentic-traces,p90_intvty,b300,B300,tokenspeed,mtp,single-node,true,fp4,4,1,1,1,278.552,26923.7,297.813,26625.9,2026-11-20,44521842373,2026-11-21,1,,
@@ -5815,18 +5914,28 @@ point_id,model,sequence,x_field,hw_key,gpu,framework,spec_method,deployment,kv_o
 440457,Qwen3.8-Flash-Next,agentic-traces,p90_intvty,h100,H100,sglang,mtp,single-node,false,fp8,16,8,8,8,14.3823,8013.1,72.1999,7940.9,2026-08-27,33039903416,2026-10-27,64,,
 445357,Qwen3.8-Flash-Next,agentic-traces,p90_intvty,h200,H200,sglang,mtp,single-node,false,fp8,1,2,2,2,197.239,6747.46,70.0358,6677.43,2026-10-19,39109720946,2026-10-27,2,,
 447793,Qwen3.8-Flash-Next,agentic-traces,p90_intvty,h200,H200,sglang,mtp,single-node,false,fp8,1,2,2,2,189.394,6685.08,69.7079,6615.37,2026-11-09,42376325676,2026-11-15,2,,
+448730,Qwen3.8-Flash-Next,agentic-traces,p90_intvty,h200,H200,sglang,mtp,single-node,true,fp8,1,2,2,2,190.84,6658.63,69.6091,6589.02,2026-12-01,46344375092,2026-12-03,2,,
 445358,Qwen3.8-Flash-Next,agentic-traces,p90_intvty,h200,H200,sglang,mtp,single-node,false,fp8,8,2,2,2,127.714,19181.1,181.553,18999.5,2026-10-19,39109720946,2026-10-27,2,,
 447794,Qwen3.8-Flash-Next,agentic-traces,p90_intvty,h200,H200,sglang,mtp,single-node,false,fp8,8,2,2,2,125.786,19112.3,175.748,18936.5,2026-11-09,42376325676,2026-11-15,2,,
+448733,Qwen3.8-Flash-Next,agentic-traces,p90_intvty,h200,H200,sglang,mtp,single-node,true,fp8,8,2,2,2,127.714,19065,179.537,18885.5,2026-12-01,46344375092,2026-12-03,2,,
 445354,Qwen3.8-Flash-Next,agentic-traces,p90_intvty,h200,H200,sglang,mtp,single-node,false,fp8,12,2,2,2,84.246,27573,253.818,27319.2,2026-10-19,39109720946,2026-10-27,2,,
 447790,Qwen3.8-Flash-Next,agentic-traces,p90_intvty,h200,H200,sglang,mtp,single-node,false,fp8,12,2,2,2,89.3655,27802.5,258.881,27543.6,2026-11-09,42376325676,2026-11-15,2,,
+448726,Qwen3.8-Flash-Next,agentic-traces,p90_intvty,h200,H200,sglang,mtp,single-node,true,fp8,12,2,2,2,90.0901,27952.6,259.949,27692.6,2026-12-01,46344375092,2026-12-03,2,,
 445355,Qwen3.8-Flash-Next,agentic-traces,p90_intvty,h200,H200,sglang,mtp,single-node,false,fp8,14,2,2,2,67.3401,30857.9,282.287,30575.7,2026-10-19,39109720946,2026-10-27,2,,
 447791,Qwen3.8-Flash-Next,agentic-traces,p90_intvty,h200,H200,sglang,mtp,single-node,false,fp8,14,2,2,2,70.0771,30916.1,283.658,30632.4,2026-11-09,42376325676,2026-11-15,2,,
+448727,Qwen3.8-Flash-Next,agentic-traces,p90_intvty,h200,H200,sglang,mtp,single-node,true,fp8,14,2,2,2,69.979,31168.6,285.12,30883.5,2026-12-01,46344375092,2026-12-03,2,,
 445356,Qwen3.8-Flash-Next,agentic-traces,p90_intvty,h200,H200,sglang,mtp,single-node,false,fp8,16,2,2,2,51.1247,32942.2,297.335,32644.9,2026-10-19,39109720946,2026-10-27,2,,
 447792,Qwen3.8-Flash-Next,agentic-traces,p90_intvty,h200,H200,sglang,mtp,single-node,false,fp8,16,2,2,2,55.0055,34070.2,304.176,33766,2026-11-09,42376325676,2026-11-15,2,,
+448728,Qwen3.8-Flash-Next,agentic-traces,p90_intvty,h200,H200,sglang,mtp,single-node,true,fp8,16,2,2,2,72.4113,37951.9,334.15,37617.7,2026-12-01,46344375092,2026-12-03,2,,
+448729,Qwen3.8-Flash-Next,agentic-traces,p90_intvty,h200,H200,sglang,mtp,single-node,true,fp8,16,2,2,2,54.7046,33733.1,302.538,33430.6,2026-12-01,46344375092,2026-12-03,2,,
+448731,Qwen3.8-Flash-Next,agentic-traces,p90_intvty,h200,H200,sglang,mtp,single-node,true,fp8,20,2,2,2,69.4444,45499.4,390.296,45109.1,2026-12-01,46344375092,2026-12-03,2,,
+448732,Qwen3.8-Flash-Next,agentic-traces,p90_intvty,h200,H200,sglang,mtp,single-node,true,fp8,24,2,2,2,54.8546,54267.8,440.656,53827.2,2026-12-01,46344375092,2026-12-03,2,,
 445359,Qwen3.8-Flash-Next,agentic-traces,p90_intvty,h200,H200,sglang,mtp,single-node,false,fp8,1,4,4,4,230.415,3582.7,37.2066,3545.49,2026-10-19,39109720946,2026-10-27,4,,
 447795,Qwen3.8-Flash-Next,agentic-traces,p90_intvty,h200,H200,sglang,mtp,single-node,false,fp8,1,4,4,4,225.734,3546.96,36.8592,3510.1,2026-11-09,42376325676,2026-11-15,4,,
+448734,Qwen3.8-Flash-Next,agentic-traces,p90_intvty,h200,H200,sglang,mtp,single-node,true,fp8,1,4,4,4,227.79,3554.11,36.9132,3517.19,2026-12-01,46344375092,2026-12-03,4,,
 445360,Qwen3.8-Flash-Next,agentic-traces,p90_intvty,h200,H200,sglang,mtp,single-node,false,fp8,8,4,4,4,159.49,9799.96,93.7362,9706.22,2026-10-19,39109720946,2026-10-27,4,,
 447796,Qwen3.8-Flash-Next,agentic-traces,p90_intvty,h200,H200,sglang,mtp,single-node,false,fp8,8,4,4,4,157.729,9797.77,93.3196,9704.46,2026-11-09,42376325676,2026-11-15,4,,
+448735,Qwen3.8-Flash-Next,agentic-traces,p90_intvty,h200,H200,sglang,mtp,single-node,true,fp8,8,4,4,4,154.799,9810.28,93.7516,9716.53,2026-12-01,46344375092,2026-12-03,4,,
 446966,Qwen3.8-Flash-Next,agentic-traces,p90_intvty,mi355x,MI355X,sglang,mtp,single-node,false,fp4,1,1,1,1,145.138,11753.8,121.434,11632.4,2026-10-31,41114439370,2026-11-02,1,,
 447418,Qwen3.8-Flash-Next,agentic-traces,p90_intvty,mi355x,MI355X,sglang,mtp,single-node,true,fp4,1,1,1,1,389.105,16818.4,184.312,16634.1,2026-11-06,41882345112,2026-11-08,1,,
 448355,Qwen3.8-Flash-Next,agentic-traces,p90_intvty,mi355x,MI355X,sglang,mtp,single-node,true,fp4,1,1,1,1,389.105,16565.8,181.225,16384.6,2026-11-20,42979093771,2026-11-21,1,,
@@ -5851,6 +5960,25 @@ point_id,model,sequence,x_field,hw_key,gpu,framework,spec_method,deployment,kv_o
 448358,Qwen3.8-Flash-Next,agentic-traces,p90_intvty,mi355x,MI355X,sglang,mtp,single-node,true,fp4,48,1,1,1,31.4268,141932,1336.46,140596,2026-11-20,42979093771,2026-11-21,1,,
 447423,Qwen3.8-Flash-Next,agentic-traces,p90_intvty,mi355x,MI355X,sglang,mtp,single-node,true,fp4,80,1,1,1,17.8508,165836,1852.82,163983,2026-11-06,41882345112,2026-11-08,1,,
 448360,Qwen3.8-Flash-Next,agentic-traces,p90_intvty,mi355x,MI355X,sglang,mtp,single-node,true,fp4,80,1,1,1,17.9986,167751,1869.49,165882,2026-11-20,42979093771,2026-11-21,1,,
+448712,Qwen3.8-Flash-Next,agentic-traces,p90_intvty,mi355x,MI355X,sglang,mtp,single-node,true,fp8,1,1,1,1,203.252,13491.8,140.039,13351.7,2026-11-29,46227485798,2026-12-03,1,,
+448714,Qwen3.8-Flash-Next,agentic-traces,p90_intvty,mi355x,MI355X,sglang,mtp,single-node,true,fp8,2,1,1,1,183.486,13992.7,165.36,13827.3,2026-11-29,46227485798,2026-12-03,1,,
+448716,Qwen3.8-Flash-Next,agentic-traces,p90_intvty,mi355x,MI355X,sglang,mtp,single-node,true,fp8,4,1,1,1,162.338,19172.2,209.859,18962.4,2026-11-29,46227485798,2026-12-03,1,,
+448717,Qwen3.8-Flash-Next,agentic-traces,p90_intvty,mi355x,MI355X,sglang,mtp,single-node,true,fp8,8,1,1,1,98.8142,35374,330.384,35043.6,2026-11-29,46227485798,2026-12-03,1,,
+448710,Qwen3.8-Flash-Next,agentic-traces,p90_intvty,mi355x,MI355X,sglang,mtp,single-node,true,fp8,12,1,1,1,47.5511,47172.7,450.551,46722.2,2026-11-29,46227485798,2026-12-03,1,,
+448711,Qwen3.8-Flash-Next,agentic-traces,p90_intvty,mi355x,MI355X,sglang,mtp,single-node,true,fp8,16,1,1,1,9.24214,24604.1,211.309,24392.8,2026-11-29,46227485798,2026-12-03,1,,
+448713,Qwen3.8-Flash-Next,agentic-traces,p90_intvty,mi355x,MI355X,sglang,mtp,single-node,true,fp8,24,1,1,1,37.2717,100277,830.056,99446.8,2026-11-29,46227485798,2026-12-03,1,,
+448715,Qwen3.8-Flash-Next,agentic-traces,p90_intvty,mi355x,MI355X,sglang,mtp,single-node,true,fp8,48,1,1,1,29.7177,110401,1005.89,109396,2026-11-29,46227485798,2026-12-03,1,,
+448758,Qwen3.8-Flash-Next,agentic-traces,p90_intvty,mi355x,MI355X,tokenspeed,mtp,single-node,true,fp4,1,1,1,1,425.532,18563.3,199.854,18363.4,2026-12-01,46568668541,2026-12-03,1,,
+448760,Qwen3.8-Flash-Next,agentic-traces,p90_intvty,mi355x,MI355X,tokenspeed,mtp,single-node,true,fp4,2,1,1,1,425.532,20938.6,214.442,20724.1,2026-12-01,46568668541,2026-12-03,1,,
+448762,Qwen3.8-Flash-Next,agentic-traces,p90_intvty,mi355x,MI355X,tokenspeed,mtp,single-node,true,fp4,4,1,1,1,425.532,24775.5,275.088,24500.4,2026-12-01,46568668541,2026-12-03,1,,
+448763,Qwen3.8-Flash-Next,agentic-traces,p90_intvty,mi355x,MI355X,tokenspeed,mtp,single-node,true,fp4,4,1,1,1,295.858,27912.2,300.574,27611.7,2026-12-01,46568668541,2026-12-03,1,,
+448766,Qwen3.8-Flash-Next,agentic-traces,p90_intvty,mi355x,MI355X,tokenspeed,mtp,single-node,true,fp4,8,1,1,1,423.729,37256.8,357.502,36899.3,2026-12-01,46568668541,2026-12-03,1,,
+448767,Qwen3.8-Flash-Next,agentic-traces,p90_intvty,mi355x,MI355X,tokenspeed,mtp,single-node,true,fp4,8,1,1,1,293.255,41087.1,406.188,40680.9,2026-12-01,46568668541,2026-12-03,1,,
+448759,Qwen3.8-Flash-Next,agentic-traces,p90_intvty,mi355x,MI355X,tokenspeed,mtp,single-node,true,fp4,20,1,1,1,188.324,111445,925.998,110519,2026-12-01,46568668541,2026-12-03,1,,
+448761,Qwen3.8-Flash-Next,agentic-traces,p90_intvty,mi355x,MI355X,tokenspeed,mtp,single-node,true,fp4,36,1,1,1,129.534,160927,1472.3,159455,2026-12-01,46568668541,2026-12-03,1,,
+448764,Qwen3.8-Flash-Next,agentic-traces,p90_intvty,mi355x,MI355X,tokenspeed,mtp,single-node,true,fp4,56,1,1,1,68.8705,225197,2332.92,222864,2026-12-01,46568668541,2026-12-03,1,,
+448765,Qwen3.8-Flash-Next,agentic-traces,p90_intvty,mi355x,MI355X,tokenspeed,mtp,single-node,true,fp4,80,1,1,1,41.4422,276985,3028.91,273956,2026-12-01,46568668541,2026-12-03,1,,
+448757,Qwen3.8-Flash-Next,agentic-traces,p90_intvty,mi355x,MI355X,tokenspeed,mtp,single-node,true,fp4,108,1,1,1,32.7011,329024,3430.76,325594,2026-12-01,46568668541,2026-12-03,1,,
 448118,Qwen3.8-Flash-Next,agentic-traces,p90_intvty,tpuv7,TPU7x,vllm,mtp,single-node,false,fp8,1,4,8,8,381.679,4699.29,50.1778,4649.11,2026-11-13,,2026-11-15,4,,
 448120,Qwen3.8-Flash-Next,agentic-traces,p90_intvty,tpuv7,TPU7x,vllm,mtp,single-node,false,fp8,4,4,8,8,335.57,7051.09,73.8501,6977.24,2026-11-13,,2026-11-15,4,,
 448121,Qwen3.8-Flash-Next,agentic-traces,p90_intvty,tpuv7,TPU7x,vllm,mtp,single-node,false,fp8,8,4,8,8,265.957,11035,109.96,10925,2026-11-13,,2026-11-15,4,,
@@ -5925,6 +6053,13 @@ point_id,model,sequence,x_field,hw_key,gpu,framework,spec_method,deployment,kv_o
 448577,Qwen3.8-Flash-Next,agentic-traces,p90_intvty,vr200,Vera Rubin NVL72,dynamo-sglang,mtp,mixed,true,fp4,416,5,1,1,216.92,409126,3855.36,405271,2026-11-23,45253890766,2026-11-27,5,2,3
 444700,Qwen3.8-Flash-Next,agentic-traces,p90_intvty,vr200,Vera Rubin NVL72,dynamo-sglang,mtp,mixed,true,fp4,288,6,1,1,130.039,191399,1850.71,189548,2026-10-09,37999199026,2026-10-27,6,3,3
 446963,Qwen3.8-Flash-Next,agentic-traces,p90_intvty,vr200,Vera Rubin NVL72,dynamo-sglang,mtp,mixed,true,fp4,288,6,1,1,110.619,223707,2086.69,221620,2026-10-30,40986632483,2026-11-02,6,3,3
+448657,Qwen3.8-Flash-Next,agentic-traces,p90_intvty,vr200,Vera Rubin NVL72,tokenspeed,mtp,mixed,true,fp4,8,1,1,1,602.41,42358.6,422.397,41936.2,2026-11-26,,2026-12-03,1,,
+448655,Qwen3.8-Flash-Next,agentic-traces,p90_intvty,vr200,Vera Rubin NVL72,tokenspeed,mtp,mixed,true,fp4,12,1,1,1,512.821,78304.1,686.972,77617.1,2026-11-26,,2026-12-03,1,,
+448656,Qwen3.8-Flash-Next,agentic-traces,p90_intvty,vr200,Vera Rubin NVL72,tokenspeed,mtp,mixed,true,fp4,34,1,1,1,403.226,167241,1522.45,165718,2026-11-26,,2026-12-03,1,,
+448654,Qwen3.8-Flash-Next,agentic-traces,p90_intvty,vr200,Vera Rubin NVL72,tokenspeed,mtp,mixed,true,fp4,128,1,1,1,144.092,462751,4839.79,457911,2026-11-26,,2026-12-03,1,,
+448652,Qwen3.8-Flash-Next,agentic-traces,p90_intvty,vr200,Vera Rubin NVL72,tokenspeed,mtp,mixed,true,fp4,176,2,1,1,189.036,434026,3933.84,430092,2026-11-26,,2026-12-03,2,1,1
+448653,Qwen3.8-Flash-Next,agentic-traces,p90_intvty,vr200,Vera Rubin NVL72,tokenspeed,mtp,mixed,true,fp4,176,3,1,1,265.252,305165,2752.66,302412,2026-11-26,,2026-12-03,3,1,2
+448658,Qwen3.8-Flash-Next,agentic-traces,p90_intvty,vr200,Vera Rubin NVL72,tokenspeed,mtp,mixed,true,fp4,1,4,4,1,649.351,6071.87,57.5859,6014.29,2026-11-26,,2026-12-03,4,,
 412099,gpt-oss-120b,8k/1k,median_intvty,b200,B200,trt,none,single-node,false,fp4,4,1,1,1,291.788,9888.9,1100.06,8788.84,2026-05-18,26016885799,2026-10-27,1,,
 412109,gpt-oss-120b,8k/1k,median_intvty,b200,B200,trt,none,single-node,false,fp4,8,1,1,1,220.777,15181.1,1706.61,13474.5,2026-05-18,26016885799,2026-10-27,1,,
 412122,gpt-oss-120b,8k/1k,median_intvty,b200,B200,trt,none,single-node,false,fp4,16,1,1,1,158.331,21907.6,2427.5,19480.1,2026-05-18,26016885799,2026-10-27,1,,

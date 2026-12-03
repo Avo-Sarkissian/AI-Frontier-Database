@@ -1,30 +1,30 @@
 {
   "epoch_companies": {
-    "checked_at": "2026-11-27T03:16:10Z",
+    "checked_at": "2026-12-03T05:41:05Z",
     "error": "",
     "failing_since": null,
-    "fetched_at": "2026-11-27T03:16:10Z",
+    "fetched_at": "2026-12-03T05:41:05Z",
     "ok": true,
     "rows": 199,
     "upstream_rows": 199
   },
   "epoch_hardware": {
-    "checked_at": "2026-11-27T03:16:10Z",
+    "checked_at": "2026-12-03T05:41:05Z",
     "error": "",
     "failing_since": null,
-    "fetched_at": "2026-11-27T03:16:10Z",
+    "fetched_at": "2026-12-03T05:41:05Z",
     "ok": true,
     "rows": 183,
     "upstream_rows": 183
   },
   "getdeploying": {
-    "checked_at": "2026-11-27T03:16:10Z",
+    "checked_at": "2026-12-03T05:41:05Z",
     "error": "",
     "failing_since": null,
-    "fetched_at": "2026-11-27T03:16:10Z",
+    "fetched_at": "2026-12-03T05:41:05Z",
     "ok": true,
-    "rows": 18208,
-    "upstream_rows": 17390
+    "rows": 18637,
+    "upstream_rows": 17570
   },
   "hyperscaler": {
     "checked_at": "2026-11-27T10:59:37Z",
@@ -36,13 +36,16 @@
     "upstream_rows": 8
   },
   "inferencex": {
-    "checked_at": "2026-11-27T03:16:10Z",
+    "checked_at": "2026-12-03T05:41:05Z",
     "error": "",
     "failing_since": null,
-    "fetched_at": "2026-11-27T03:16:10Z",
+    "fetched_at": "2026-12-03T05:41:05Z",
     "ok": true,
-    "rows": 6085,
-    "upstream_rows": 4903
+    "rows": 6220,
+    "upstream_rows": 4768,
+    "view_failing_since": {
+      "Kimi-K3 | agentic-traces": "2026-12-03T05:41:05Z"
+    }
   },
   "sofr": {
     "checked_at": "2026-12-02T17:34:40Z",
