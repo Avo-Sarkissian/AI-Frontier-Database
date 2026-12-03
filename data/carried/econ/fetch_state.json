@@ -36,24 +36,21 @@
     "upstream_rows": 8
   },
   "inferencex": {
-    "checked_at": "2026-12-03T05:41:05Z",
+    "checked_at": "2026-12-03T16:51:04Z",
     "error": "",
     "failing_since": null,
-    "fetched_at": "2026-12-03T05:41:05Z",
+    "fetched_at": "2026-12-03T16:51:04Z",
     "ok": true,
     "rows": 6220,
-    "upstream_rows": 4768,
-    "view_failing_since": {
-      "Kimi-K3 | agentic-traces": "2026-12-03T05:41:05Z"
-    }
+    "upstream_rows": 4882
   },
   "sofr": {
-    "checked_at": "2026-12-02T17:34:40Z",
+    "checked_at": "2026-12-03T16:51:04Z",
     "error": "",
     "failing_since": null,
-    "fetched_at": "2026-12-02T17:34:40Z",
+    "fetched_at": "2026-12-03T16:51:04Z",
     "ok": true,
-    "rows": 2164,
+    "rows": 2165,
     "upstream_rows": 10
   }
 }

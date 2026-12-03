@@ -1686,6 +1686,13 @@
   "licenseName": "Apache 2.0",
   "parameters": 1.3
  },
+ "minicpm5-15b-a2-5b": {
+  "inferenceParametersActiveBillions": 2.77,
+  "inputModalityImage": false,
+  "inputModalitySpeech": false,
+  "licenseName": "Apache 2.0",
+  "parameters": 15.0
+ },
  "minicpm5-1b": {
   "inferenceParametersActiveBillions": null,
   "inputModalityImage": false,
@@ -2545,7 +2552,7 @@
   "inputModalityImage": true,
   "inputModalitySpeech": false,
   "licenseName": "Qwen Community License 1.0",
-  "parameters": 180.0
+  "parameters": 176.0
  },
  "qwen3-8b-instruct": {
   "inferenceParametersActiveBillions": null,

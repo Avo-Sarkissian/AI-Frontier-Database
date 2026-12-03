@@ -1,6 +1,6 @@
 {
-  "upstream_host_model_rows": 296,
-  "distinct_upstream_models": 296,
+  "upstream_host_model_rows": 297,
+  "distinct_upstream_models": 297,
   "kept": 111,
   "skipped_no_score": [
     "Agnes 2.5 Pro Beta",
@@ -186,6 +186,7 @@
     "K2 Horizon MoVA 36B A4B",
     "Ling-3.2-air",
     "Mi:dm K 3.0 Pro",
+    "MiniCPM5-15B-A2.5B",
     "Muse Wonder Full (Max)",
     "NVIDIA Nemotron 3 Nano 4B",
     "Nanbeige4.3-33B",
