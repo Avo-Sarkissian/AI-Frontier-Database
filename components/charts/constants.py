@@ -25,6 +25,16 @@ _NAME_SUBS = [
 ]
 
 
+_FALLBACK_RE = _NAME_SUBS[0][0]
+
+
+def drop_fallback(name) -> str:
+    """The model name without AA's ", Default Fallback" qualifier, which every
+    Claude tier carries identically. For lists and tables that otherwise show
+    the full name."""
+    return _FALLBACK_RE.sub(")", str(name))
+
+
 def context_k(value) -> float:
     """Parse a context string to thousands of tokens: '128k' -> 128.0, '1m' -> 1000.0.
 
@@ -647,7 +657,10 @@ MAX_LEGEND_PROVIDERS = len(SPOTLIGHT_PROVIDERS)
 # bubble *area* tracks throughput instead of diameter exaggerating it.
 BUBBLE_MIN_PX = 7.0
 BUBBLE_MAX_PX = 26.0
-BUBBLE_SPEED_REF = 900.0   # tok/s mapping to BUBBLE_MAX_PX; faster models clamp
+# 400, not 900: the fastest hosted model AA times is ~380 tok/s (2026-12), so a
+# 900 reference squeezed every Overview bubble into 11-19 px and size stopped
+# reading as speed at all.
+BUBBLE_SPEED_REF = 400.0   # tok/s mapping to BUBBLE_MAX_PX; faster models clamp
 
 # Shared chart theme tokens
 BG    = "#111111"

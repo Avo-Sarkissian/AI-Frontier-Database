@@ -247,7 +247,7 @@ def build_econ_serve(frame: pd.DataFrame, meta: dict | None = None,
         return empty_figure("No open model can be priced on this GPU at these settings")
     lo, hi = fit_range(axis_range, frame)
     df = frame.copy()
-    df, providers = spotlight_split(df)
+    df, providers = spotlight_split(df, name_all=True)
     # Measured points carry a name, placed so it covers no other measured
     # marker or label (label_positions).
     df["_label_pos"] = "top center"

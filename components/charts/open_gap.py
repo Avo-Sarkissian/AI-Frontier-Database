@@ -387,7 +387,7 @@ def build_iso_price(ratios: pd.DataFrame, summary: dict) -> go.Figure:
     if ratios is None or ratios.empty:
         return empty_figure("No open model has a closed peer at or above its score")
     df = ratios.rename(columns={"open_provider": "provider"}).copy()
-    df, providers = spotlight_split(df)
+    df, providers = spotlight_split(df, name_all=True)
     fig = go.Figure()
 
     def _price(v, filled):

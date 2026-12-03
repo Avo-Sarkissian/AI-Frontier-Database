@@ -296,7 +296,7 @@ def build_local_scatter(
         # near the right edge.
         legend={**legend_below(y=-0.14),
                 "font": dict(color="#999999", size=10, family=_FONT),
-                "title": dict(text=(f"colour = lab (grey = other labs)  ·  "
+                "title": dict(text=(f"colour = lab  ·  "
                                     f"● dense  ◆ mixture-of-experts  ·  "
                                     f"bubble size = {_speed_label} tok/s"),
                               font=dict(color="#777", size=10), side="top")},

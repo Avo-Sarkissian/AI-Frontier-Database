@@ -497,9 +497,14 @@ def family_color(family: str) -> str:
 # clearly distinct from every family already named; the rest share one grey
 # "Other" and are identified by hover (and, on the ranked chart, by their own
 # row label).
+#
+# 2026-12-02, the owner's call (as on Overview the day before): that grey hid
+# real labs, and the top runnable model on a 32 GB card (Nanbeige) was drawn as
+# "Other" while Overview drew the same labs in their own colours. Every family
+# with a palette colour is now named, so a lab is one colour on every tab;
+# where two hues sit close, hover and the ranked chart's row labels carry
+# identity. Only a family with no colour at all is still "Other".
 OTHER_FAMILY = "Other"
-MAX_NAMED_FAMILIES = 12          # the validated spotlight palette's size
-_NAMED_FAMILY_MIN_DELTA_E = 15.0  # auto_palette.MIN_DELTA_E, the validator floor
 
 
 def _catalogue_family_counts() -> dict[str, int]:
@@ -515,30 +520,18 @@ def _catalogue_family_counts() -> dict[str, int]:
 
 def tab_family_colors(counts: dict[str, int] | None = None) -> dict[str, str]:
     """family -> the colour Run Local draws it in; a family missing from the
-    result is drawn as OTHER_FAMILY in DEFAULT_FAMILY_COLOR.
+    result has no palette colour and is drawn as OTHER_FAMILY in
+    DEFAULT_FAMILY_COLOR.
 
-    Greedy and deterministic: spotlight labs first (the palette validator has
-    cleared them as a set, and they are the labs a reader looks for), then the
-    rest by catalogue size, then name. A family is named only if its colour is
-    at least the validator's ΔE floor from every colour already named and from
-    the Other grey, up to MAX_NAMED_FAMILIES."""
-    from components.charts.auto_palette import delta_e
+    Ordered spotlight labs first, then by catalogue size, then name: the
+    legend's order. Chosen from the whole catalogue, never a filtered frame."""
     from components.charts.constants import SPOTLIGHT_PROVIDERS
 
     counts = _catalogue_family_counts() if counts is None else counts
     spotlight = set(SPOTLIGHT_PROVIDERS)
     order = sorted(counts, key=lambda f: (f not in spotlight, -int(counts[f]), f))
-    named: dict[str, str] = {}
-    for fam in order:
-        if len(named) >= MAX_NAMED_FAMILIES:
-            break
-        col = family_color(fam)
-        if col == DEFAULT_FAMILY_COLOR:
-            continue
-        others = list(named.values()) + [DEFAULT_FAMILY_COLOR]
-        if all(delta_e(col, o) >= _NAMED_FAMILY_MIN_DELTA_E for o in others):
-            named[fam] = col
-    return named
+    return {fam: col for fam in order
+            if (col := family_color(fam)) != DEFAULT_FAMILY_COLOR}
 
 
 def catalogue_quality_max() -> float | None:

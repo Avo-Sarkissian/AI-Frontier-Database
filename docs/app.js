@@ -828,7 +828,7 @@ async function loadManifest() {
   // Populate radar-model-select from manifest
   const radarSel = document.getElementById("radar-model-select");
   if (radarSel && m.model_options) {
-    m.model_options.forEach(o => {
+    chartedFirst(m.model_options, m.diverse5 || []).forEach(o => {
       const opt = document.createElement("option");
       opt.value = o.value; opt.textContent = o.label;
       if (m.diverse5 && m.diverse5.includes(o.value)) opt.selected = true;
@@ -1618,6 +1618,17 @@ function multiVals(id) {
 // Args of the last successful Compare render, for the tab-switch memo.
 let lastCompareKey = null;
 
+// The Compare listbox shows five rows; the charted models lead it (in chart
+// order) so all of them are visible without scrolling, the rest keep their
+// catalogue order below. Not applied while the reader is clicking in the box:
+// options jumping under the pointer would be worse.
+function chartedFirst(options, values) {
+  const rank = new Map(values.map((v, i) => [v, i]));
+  return options.filter(o => rank.has(o.value))
+    .sort((a, b) => rank.get(a.value) - rank.get(b.value))
+    .concat(options.filter(o => !rank.has(o.value)));
+}
+
 // `wanted`, when given, is the selection to chart even if some of it has no
 // <option> yet: "Add to Compare" can name a model the list dropped under an
 // earlier, narrower filter, and reading only the DOM silently lost it.
@@ -1651,7 +1662,7 @@ async function refreshCompare(triggered, wanted) {
       // Built with createElement so scraped labels can never be parsed as markup,
       // and so option.value keeps the exact raw string the selection match needs.
       // Mirrors how this same select is populated at boot.
-      sel.replaceChildren(...out.options.map(o => {
+      sel.replaceChildren(...chartedFirst(out.options, out.value).map(o => {
         const opt = document.createElement("option");
         opt.value = o.value; opt.textContent = o.label;
         return opt;
@@ -2008,11 +2019,15 @@ function renderTableRows(records) {
     const speed = r.speed != null && r.speed > 0
       ? Math.round(r.speed).toLocaleString("en-US") : "—";
     const lat   = r.latency != null && r.latency > 0 ? r.latency.toFixed(2) + "s" : "—";
-    const ctx   = r.context != null ? escapeHtml(r.context) : "—";
+    // "1m" read as one minute; the detail panel already says "1M tokens".
+    const ctx   = r.context != null ? escapeHtml(String(r.context).toUpperCase()) : "—";
+    // AA's ", Default Fallback" sits on every Claude tier and says nothing;
+    // the charts already drop it (constants._NAME_SUBS). The title keeps it.
     const name  = escapeHtml(r.model);
+    const shown = escapeHtml(String(r.model).replace(/,\s*Default\s+Fallback\s*\)/i, ")"));
 
     return `<tr>
-      <td class="model" title="${name}">${name}</td>
+      <td class="model" title="${name}">${shown}</td>
       <td class="provider"><span class="prov-dot" style="background:${pcolor}"></span>${escapeHtml(r.provider)}</td>
       <td class="num score">${qual}</td>
       <td class="num value">${val}</td>

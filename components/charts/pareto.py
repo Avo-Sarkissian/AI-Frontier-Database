@@ -114,7 +114,8 @@ def _top_providers(df: pd.DataFrame, n: int = 10) -> set:
 
 def build_pareto_scatter(df: pd.DataFrame, full_df: pd.DataFrame | None = None,
                          basis=None, x: str = "price",
-                         count_df: pd.DataFrame | None = None) -> go.Figure:
+                         count_df: pd.DataFrame | None = None,
+                         frontier_df: pd.DataFrame | None = None) -> go.Figure:
     """Build the Cost vs Quality Pareto scatter figure.
 
     ``full_df`` is the unfiltered catalogue. The frontier is a claim about the
@@ -132,6 +133,10 @@ def build_pareto_scatter(df: pd.DataFrame, full_df: pd.DataFrame | None = None,
 
     ``count_df`` (task mode only) is the filtered frame BEFORE the costed-only
     restriction, i.e. every family on screen; the title counts it. None = `df`.
+
+    ``frontier_df`` is the catalogue the frontier is computed on, at the effort
+    tier on screen (static_helpers.frontier_reference). None = ``full_df``.
+    Axes, legend and shapes stay on ``full_df`` so EFFORT cannot reshuffle them.
     """
     basis = resolve_mix(basis)
     task = x == "task"
@@ -141,7 +146,8 @@ def build_pareto_scatter(df: pd.DataFrame, full_df: pd.DataFrame | None = None,
     if plot_df.empty:
         # A bare pair of axes read as "broken"; say what matched nothing and
         # what to change, the way Budget does (constants.empty_state_figure).
-        n_on_screen = len(_plottable(df if count_df is None else count_df))
+        n_on_screen = _plottable(df if count_df is None else count_df)["model"] \
+            .map(base_model_name).nunique()
         if task and n_on_screen:
             return empty_state_figure(
                 "Cost per Task vs. Intelligence",
@@ -267,7 +273,8 @@ def build_pareto_scatter(df: pd.DataFrame, full_df: pd.DataFrame | None = None,
     # --- Pareto frontier line ---
     # Membership is decided against the full catalogue, then intersected with
     # what is on screen: a filter may HIDE a frontier point, never invent one.
-    frontier_models = set(_pareto_frontier(ref_df, xcol)["model"])
+    front_ref = ref_df if frontier_df is None else _plottable(frontier_df, xcol)
+    frontier_models = set(_pareto_frontier(front_ref, xcol)["model"])
     pareto_df = plot_df[plot_df["model"].isin(frontier_models)].sort_values(
         [xcol, "quality"], ascending=[True, False], kind="stable"
     )
@@ -277,7 +284,9 @@ def build_pareto_scatter(df: pd.DataFrame, full_df: pd.DataFrame | None = None,
             y=pareto_df["quality"],
             mode="lines",
             name="Pareto Frontier",
-            line=dict(color="rgba(0,212,255,0.5)", width=1, dash="dot"),
+            # The page's headline: it must read through 100+ marks, so it is
+            # brighter and heavier than the 1 px / 50% line drawn under 52.
+            line=dict(color="rgba(0,212,255,0.85)", width=1.8, dash="dot"),
             hoverinfo="skip",
             showlegend=True,
             # Leads the legend: trailing it, its dashed swatch ran into the
@@ -327,11 +336,18 @@ def build_pareto_scatter(df: pd.DataFrame, full_df: pd.DataFrame | None = None,
         # stronger tier, last in price order, carries the name.
         labelled = pareto_df[~pareto_df["model"].map(family_label)
                              .duplicated(keep="last")]
+        # Placed best-first: the cap and the collision check both favour
+        # whoever is placed first, and in price order a nine-model frontier
+        # dropped its ninth, the top of the market (Claude Fable 5.2 went
+        # unlabelled at 64.8 while every cheaper step carried a name).
+        labelled = labelled.sort_values("quality", ascending=False, kind="stable")
+        size_of = dict(zip(plot_df["model"], [m[2] for m in markers]))
         cands = [(r[xcol], r["quality"], family_label(r["model"]),
-                  dict(zip(plot_df["model"], [m[2] for m in markers])).get(r["model"], 12))
+                  size_of.get(r["model"], 12))
                  for _, r in labelled.iterrows()]
         annotations = place_point_labels(cands, markers, x_range, y_range, x_log=True,
-                                         color="rgba(0,212,255,0.85)")
+                                         color="rgba(0,212,255,0.95)",
+                                         max_labels=max(8, len(cands)))
 
     _zero = "rgba(255,255,255,0.06)"
 
@@ -383,7 +399,10 @@ def build_pareto_scatter(df: pd.DataFrame, full_df: pd.DataFrame | None = None,
         title_text = (
             "Cost per Task vs. Intelligence"
             "  <span style='font-size:12px;color:#777777;font-weight:400'>"
-            f"{n_costed} of {n_fam} model families have an AA cost per task"
+            # Rows first, like the Price view: under EFFORT "All variants"
+            # this draws every tier, and "53 of 53 model families" alone read
+            # as 53 marks over 110.
+            f"{len(plot_df)} rows  ·  {n_costed} of {n_fam} model families have an AA cost per task"
             f" ({n_fam - n_costed} lack one; not imputed)"
             "  ·  shape = provider"
             + hollow + "</span>"
@@ -401,14 +420,16 @@ def build_pareto_scatter(df: pd.DataFrame, full_df: pd.DataFrame | None = None,
             "Cost vs. Intelligence"
             "  <span style='font-size:12px;color:#777777;font-weight:400'>"
             # The fill note leads: Plotly titles do not wrap, and at 1300 px
-            # the tail of this subtitle ran off the card.
-            + fill_note(plot_df, basis)
-            + f"  ·  {len(plot_df)} of {len(df)} rows"
-            + (", one per model family"
-               if plot_df["model"].map(base_model_name).is_unique else "")
-            + f" from {len(providers)} labs"
-            + "  ·  shape = provider"
-            + hollow
+            # the tail of this subtitle ran off the card. Every piece starts
+            # with a separator, so the first one's is dropped: the subtitle
+            # opened "·  110 of 110 rows" at the default MIX.
+            + (fill_note(plot_df, basis)
+               + f"  ·  {len(plot_df)} of {len(df)} rows"
+               + (", one per model family"
+                  if plot_df["model"].map(base_model_name).is_unique else "")
+               + f" from {len(providers)} labs"
+               + "  ·  shape = provider"
+               + hollow).removeprefix("  ·  ")
             + "</span>"
         )
         x_title = f"Price  (USD / 1M tokens, log)  ·  {basis.short}"

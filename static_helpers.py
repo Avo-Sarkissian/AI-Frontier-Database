@@ -113,6 +113,25 @@ def task_axis_frames(df, providers, min_quality, search: str = "",
     return costed, every
 
 
+def frontier_reference(base, effort: str | None = None, task: bool = False):
+    """The catalogue Overview's Pareto frontier is computed on: every model in
+    the market, represented by the SAME effort tier the chart is showing.
+
+    Membership used to be decided on every tier and then intersected with the
+    screen, so EFFORT=Low kept only the frontier points that happened to be Low
+    rows: 6 of 12, and the line stopped at $3.75 with the top of the market
+    gone. Filters other than EFFORT still never move it (a filter may hide a
+    frontier point, never invent one)."""
+    ref = base
+    if task:
+        from data.task_cost import has_task_cost
+        ref = ref[has_task_cost(ref)]
+    if effort:
+        from components.charts.constants import select_effort
+        ref = select_effort(ref, None if effort == "best" else effort)
+    return ref
+
+
 COMPARE_MAX = 5
 
 # Characters that make a spreadsheet treat a cell as a formula rather than text.
@@ -554,7 +573,8 @@ def model_options(dataframe: pd.DataFrame) -> list:
     # app and the Pyodide build, which run different pandas sort defaults.
     top = dataframe[dataframe["quality"] > 0].sort_values(
         ["quality", "model"], ascending=[False, True], kind="mergesort")
-    return [{"label": f"{r['model']} ({r['provider']})", "value": r["model"]}
+    from components.charts.constants import drop_fallback
+    return [{"label": f"{drop_fallback(r['model'])} ({r['provider']})", "value": r["model"]}
             for _, r in top.iterrows()]
 
 

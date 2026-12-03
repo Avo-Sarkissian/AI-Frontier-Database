@@ -77,7 +77,10 @@ select[multiple] option:checked {
 /* Taller box for the Compare model picker, which sits on its own row. Its
    height is a whole number of rows (4 x 26 px + the 2 px border), so the last
    visible option is never cut in half: 110 px showed 4.2 rows. */
-#radar-model-select { --row: 26px; height: calc(4 * var(--row) + 2px); }
+/* Five rows = COMPARE_MAX, and app.js lists the charted models first, so the
+   box shows every model on the chart. At four rows with picks scattered down
+   a 110-option list it showed one highlighted model of five. */
+#radar-model-select { --row: 26px; height: calc(5 * var(--row) + 2px); }
 #radar-model-select option { line-height: 16px; height: var(--row); }
 
 /* A multi-select app.js has turned into a checkbox popover stays in the DOM as

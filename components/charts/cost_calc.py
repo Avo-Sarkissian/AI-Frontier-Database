@@ -211,7 +211,9 @@ def build_cost_calc(df: pd.DataFrame, monthly_tokens_m: float = 1.0, top_n: int 
             xref="paper", yref="y",
         ))
 
-    height = max(500, top_n * 26)
+    # Sized to the bars drawn, not the cap: PROVIDER=Kimi drew one bar on a
+    # 780 px card.
+    height = max(320, len(plot_df) * 26)
 
     # Phone (docs/app.js, below PHONE_PX): shorter row names — the full ones
     # took two thirds of a 356 px plot and ran off its left edge — with the
@@ -267,7 +269,8 @@ def build_cost_calc(df: pd.DataFrame, monthly_tokens_m: float = 1.0, top_n: int 
             tickvals=_money_ticks(plot_df["monthly_cost"].max())[0],
             ticktext=_money_ticks(plot_df["monthly_cost"].max())[1],
             showgrid=True, showline=False, ticks="",
-            range=[0, plot_df["monthly_cost"].max() * ANNOTATED_AXIS_HEADROOM],
+            # `or 1`: a volume of 0 made the range (0, 0).
+            range=[0, (plot_df["monthly_cost"].max() or 1) * ANNOTATED_AXIS_HEADROOM],
         ),
         yaxis=dict(
             tickfont=dict(color="#999999", size=11, family=_FONT),

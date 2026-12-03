@@ -51,7 +51,9 @@ def test_raw_table_escapes_scraped_names():
     assert "&lt;img src=x onerror=alert(1)&gt;" in out
     assert "&lt;script&gt;alert(2)&lt;/script&gt;" in out
     assert "&quot;&gt;" in out           # the attribute-breaking quote is escaped too
-    assert "&lt;b&gt;128k&lt;/b&gt;" in out
+    # Context is parsed to "128K"-style text now; a value that does not parse
+    # prints N/A, and its markup never reaches the page either way.
+    assert "<b>128k</b>" not in out
 
 
 def test_raw_table_preserves_plain_names():
@@ -60,7 +62,7 @@ def test_raw_table_preserves_plain_names():
     out = api._build_raw_table_html(df, ["Claude Opus 4.1"])
     assert ">Claude Opus 4.1</td>" in out
     assert ">Anthropic</td>" in out
-    assert ">200k</td>" in out
+    assert ">200K</td>" in out   # "200k" read like "200 thousand", "1m" like a minute
 
 
 def test_detail_panel_escapes_scraped_names():

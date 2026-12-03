@@ -240,8 +240,14 @@ def build_local_compat(df: pd.DataFrame, quant: str, vram_gb=None,
     scored = scored.sort_values(["quality", "name"], ascending=[False, True],
                                 kind="mergesort")
     unscored = unscored.sort_values("name", kind="mergesort")
-    shown_scored = scored.head(MAX_COMPAT_ROWS)
-    shown_unscored = unscored.head(max(0, MAX_COMPAT_ROWS - len(shown_scored)))
+    # Unscored rows get their seats first (up to a third of the chart): once 30
+    # scored models fit (8x80 GB at Q4: 46) they were squeezed out entirely,
+    # while the scatter above still said "2 not yet scored (listed below)".
+    shown_unscored = unscored.head(MAX_COMPAT_ROWS // 3)
+    shown_scored = scored.head(MAX_COMPAT_ROWS - len(shown_unscored))
+    # The "(N only up to their own shorter max)" note sits beside n_fit, so it
+    # counts every model that fits, not just the rows drawn.
+    _, n_capped_fit = ctx_labels(pd.concat([scored, unscored]), ctx_tokens)
     n_omitted = n_fit - len(shown_scored) - len(shown_unscored)
     # Plotly draws a horizontal bar chart bottom-up: unscored first (bottom),
     # then the scored ranking from weakest to best (top).
@@ -271,7 +277,7 @@ def build_local_compat(df: pd.DataFrame, quant: str, vram_gb=None,
     # guess. See ESTIMATED_KV_NOTE for the band it quotes.
     runnable["kv_note"] = (runnable["kv_source"] if "kv_source" in runnable
                            else "none").map(KV_NOTE).fillna(ESTIMATED_KV_NOTE)
-    runnable["ctx_label"], n_capped = ctx_labels(runnable, ctx_tokens)
+    runnable["ctx_label"], _ = ctx_labels(runnable, ctx_tokens)
     runnable["speed_note"] = [s + c for s, c in zip(speed_notes(runnable, speed_mode),
                                                    cost_notes(runnable))]
     runnable["score_text"] = [_NOT_SCORED if p else f"{float(v):.1f}"
@@ -416,8 +422,8 @@ def build_local_compat(df: pd.DataFrame, quant: str, vram_gb=None,
                 # The count above includes models that were only ever priced at
                 # their own shorter maximum; say how many, so "fit at 128k" is
                 # not read as "run at 128k".
-                + (f" ({n_capped} only up to their own shorter max)"
-                   if n_capped else "")
+                + (f" ({n_capped_fit} only up to their own shorter max)"
+                   if n_capped_fit else "")
                 + (f"  ·  top {len(shown_scored)} shown" if n_omitted > 0 else "")
                 + "  ·  ranked by intelligence, best variant per model"
                 f"  ·  tok/s = {_speed_label}"

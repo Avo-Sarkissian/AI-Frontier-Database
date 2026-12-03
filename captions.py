@@ -40,7 +40,7 @@ CAPTIONS: dict[str, str] = {
         "planning and delegation. WORKFLOW picks which tiers run on your own GPU."
     ),
     'landscape_treemap': (
-        "AI ecosystem by provider. Tile area = number of models in the dataset; "
+        "AI ecosystem by provider. Tile area = number of models (a model's effort tiers count once); "
         "colour intensity = average intelligence score."
     ),
     'landscape_leaderboard': (
@@ -221,8 +221,8 @@ METHODS: dict[str, list[str]] = {
         "score, and are excluded from the Agent Stack recommendations. Each model "
         "appears once, as its best-scoring reasoning-effort variant (the tiers share "
         "weights, VRAM and speed); the ranking shows the top 30 that fit and counts "
-        "the rest, and ↓CSV carries every row. Colour names a lab only where it "
-        "stays tellable apart; other labs share grey.",
+        "the rest, and ↓CSV carries every row. Colour is the lab, the same colour "
+        "it has on every tab; where two hues sit close, hover names the model.",
         "VRAM covers model WEIGHTS, the KV cache at the context you select, and "
         "about 1.5 GB of runtime overhead. The KV cache is the term that used to be "
         "missing and it is not small: Llama 3.1 8B at Q4 needs about 7 GB at 8k and "

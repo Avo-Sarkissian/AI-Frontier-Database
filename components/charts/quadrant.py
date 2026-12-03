@@ -275,12 +275,13 @@ def build_quadrant(df: pd.DataFrame, full_df: pd.DataFrame | None = None,
         title=dict(
             text=(
                 "Speed vs. Intelligence  " + _sub
-                + fill_note(plot_df, basis)
-                + f"  ·  {len(plot_df)} of {len(df)} rows"
-                + (", one per model family"
-                   if plot_df["model"].map(base_model_name).is_unique else "")
-                + f" from {len(providers)} labs"
-                + (f"  ·  {_untimed} without a measured speed not shown" if _untimed else "")
+                + (fill_note(plot_df, basis)
+                   + f"  ·  {len(plot_df)} of {len(df)} rows"
+                   + (", one per model family"
+                      if plot_df["model"].map(base_model_name).is_unique else "")
+                   + f" from {len(providers)} labs"
+                   + (f"  ·  {_untimed} without a measured speed not shown"
+                      if _untimed else "")).removeprefix("  ·  ")
                 + ("</span><br>" + _sub if _two_lines else "")
                 + _keys
                 + "</span>"

@@ -124,9 +124,10 @@
       <span class="filter-label">SEARCH</span>
       <input id="model-search" class="search-input" type="text" placeholder="model or provider…" />
     </span>
-    <div class="filter-sep"></div>
-    <button id="btn-export" class="export-btn">↓ CSV</button>
+    <!-- Spacer BEFORE ↓CSV: when the bar wraps (it does at 1440 px) the export
+         joins the presets on the right instead of stranding alone at left. -->
     <div class="filters-spacer"></div>
+    <button id="btn-export" class="export-btn">↓ CSV</button>
     <span class="fg presets">
       <button id="preset-all" class="preset-btn">Reset filters</button>
       <button id="preset-strong" class="preset-btn">Top 25%</button>

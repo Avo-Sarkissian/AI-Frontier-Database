@@ -206,18 +206,20 @@ def build_rankings(df: pd.DataFrame, top_n: int = 25, metric: str = "intelligenc
             type="line",
             x0=0, x1=max_metric * 1.25,
             y0=y_pos, y1=y_pos,
-            line=dict(color="rgba(255,255,255,0.10)", width=1, dash="dot"),
-            xref="x", yref="y",
+            # 10% white dots vanished over every coloured bar, so the title's
+            # "dashed lines = tier boundaries" pointed at nothing visible.
+            line=dict(color="rgba(255,255,255,0.32)", width=1, dash="dash"),
+            xref="x", yref="y", layer="above",
         )
         # Tier label
         tier_num = tiers[int(y_pos + 0.5)]
         annotations.append(dict(
             x=max_metric * 1.27,
             y=y_pos,
-            text=f"<span style='color:#444'>T{tier_num}</span>",
+            text=f"T{tier_num}",
             showarrow=False,
             xanchor="left",
-            font=dict(size=8, family=_FONT, color="#444"),
+            font=dict(size=9, family=_FONT, color="#777777"),
             xref="x", yref="y",
         ))
 

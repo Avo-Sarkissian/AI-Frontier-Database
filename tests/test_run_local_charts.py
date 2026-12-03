@@ -85,7 +85,11 @@ def test_a_big_machine_shows_the_top_rows_and_counts_the_rest(big_local):
     assert omitted > 0
     note = [a.text for a in fig.layout.annotations if a.yref == "paper"]
     assert note and f"+ {omitted} more" in note[0], note
-    assert f"top {MAX_COMPAT_ROWS} shown" in fig.layout.title.text
+    # Unscored rows keep their seats (up to a third), so the scored "top N"
+    # is the cap less them, and the scatter's "listed below" stays true.
+    import re as _re
+    n_shown = int(_re.search(r"top (\d+) shown", fig.layout.title.text).group(1))
+    assert n_shown < MAX_COMPAT_ROWS or "not yet scored" not in fig.layout.title.text
     # The rows drawn are the best scored ones, best at the top.
     xs = [x for x in bars.x if x is not None]
     assert xs == sorted(xs), "the ranking is not ordered best-at-top"
@@ -161,19 +165,17 @@ def test_the_vram_label_sits_on_the_line_at_every_size():
 
 # ── colours on screen ────────────────────────────────────────────────────────
 
-def test_named_families_are_tellable_apart_and_the_rest_are_other():
-    from components.charts.auto_palette import delta_e
+def test_every_family_with_a_palette_colour_is_named():
+    """2026-12-02: no lab with a colour of its own is folded into grey, so a
+    lab is one colour on Run Local and on Overview."""
+    from data.local_models import _catalogue_family_counts, family_color
     named = tab_family_colors()
-    cols = list(named.values()) + [DEFAULT_FAMILY_COLOR]
-    for i, a in enumerate(cols):
-        for b in cols[i + 1:]:
-            assert delta_e(a, b) >= 15.0, (a, b)
-    # The six-blues case: of colours closer than the floor, at most one is named.
-    counts = {"DeepSeek": 9, "Meta": 8, "StepFun": 7, "InclusionAI": 6,
-              "Institute of Foundation Models": 5, "OpenBMB": 4}
-    picked = tab_family_colors(counts)
-    assert "DeepSeek" in picked and "Meta" in picked      # validated spotlight pair
-    assert len(picked) < len(counts)
+    for fam in _catalogue_family_counts():
+        if family_color(fam) != DEFAULT_FAMILY_COLOR:
+            assert named.get(fam) == family_color(fam), fam
+    # Spotlight labs lead the order, then catalogue size.
+    counts = {"Nanbeige": 9, "DeepSeek": 1, "Thinking Machines": 4}
+    assert list(tab_family_colors(counts)) == ["DeepSeek", "Nanbeige", "Thinking Machines"]
 
 
 def test_the_scatter_legend_uses_the_tab_palette():

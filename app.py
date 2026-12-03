@@ -144,7 +144,7 @@ def _reload_if_stale():
 
 from captions import CAPTIONS, METHODS, link_segments
 from static_helpers import (
-    index_label, standing_note, context_label, scored_indices,
+    index_label, standing_note, context_label, scored_indices, frontier_reference,
     apply_filters,
     task_axis_frames,
     coerce_number as _coerce_number,
@@ -367,9 +367,10 @@ def _build_raw_table(dataframe: pd.DataFrame, selected_models: list[str],
     for _, r in rows.sort_values("quality", ascending=False, kind="mergesort").iterrows():
         pcolor    = PROVIDER_COLORS.get(r["provider"], DEFAULT_COLOR)
         price_str = fmt_price(r["price"]) if pd.notna(r["price"]) and r["price"] > 0 else "—"
-        speed_str = f"{int(r['speed']):,}" if pd.notna(r["speed"]) and r["speed"] > 0 else "—"
+        speed_str = f"{round(r['speed']):,}" if pd.notna(r["speed"]) and r["speed"] > 0 else "—"
         lat_str   = f"{r['latency']:.2f}s" if pd.notna(r["latency"]) and r["latency"] > 0 else "—"
-        ctx_str   = str(r["context"]) if pd.notna(r.get("context")) else "—"
+        ctx_str   = (context_label(r["context"]).removesuffix(" tokens")
+                     if pd.notna(r.get("context")) else "—")
         table_rows.append(html.Tr([
             html.Td(r["model"], style={**cell_style_base, "textAlign": "left",
                                        "color": "#ccc", "maxWidth": "260px",
@@ -1695,10 +1696,12 @@ def update_overview(providers, min_quality, effort, search, xaxis, _v,
         costed, every = task_axis_frames(base, providers, min_quality,
                                          search or "", effort, weights)
         return (build_pareto_scatter(costed, full_df=base, basis=basis, x="task",
-                                     count_df=every),
+                                     count_df=every,
+                                     frontier_df=frontier_reference(base, effort, task=True)),
                 _desc("overview_task"))
     desc = _desc("overview_price_dyn")
-    return build_pareto_scatter(filtered, full_df=base, basis=basis), desc
+    return (build_pareto_scatter(filtered, full_df=base, basis=basis,
+                                 frontier_df=frontier_reference(base, effort)), desc)
 
 
 @callback(
@@ -2200,7 +2203,7 @@ def toggle_detail_panel(pareto_click, _close, mix_key=None, mix_ratio=None, mix_
     qlabel     = _quality_label(quality_pct)
 
     speed_val   = row["speed"]
-    speed_str   = f"{int(speed_val):,} tok/s" if pd.notna(speed_val) and speed_val > 0 else "N/A"
+    speed_str   = f"{round(speed_val):,} tok/s" if pd.notna(speed_val) and speed_val > 0 else "N/A"
     latency_val = row.get("latency", float("nan"))
     latency_str = f"{latency_val:.2f}s" if pd.notna(latency_val) and latency_val > 0 else "N/A"
 

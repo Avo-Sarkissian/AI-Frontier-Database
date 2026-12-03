@@ -255,7 +255,10 @@ def build_image_faceted(df: pd.DataFrame, full_df: pd.DataFrame | None = None) -
             text=("Image Models: Overall and by Style"
                   "  <span style='font-size:12px;color:#777777;font-weight:400'>"
                   f"  ·  arena ELO, one shared scale  ·  style columns frozen 2026-09-07"
-                  f"  ·  top {_TOP_N} per column"
+                  # The cap, or what a filter left: PROVIDER=Google showed 5
+                  # per column under a title promising 12.
+                  + (f"  ·  top {_TOP_N} per column" if n_rows >= _TOP_N
+                     else f"  ·  up to {n_rows} per column")
                   + ("  ·  hollow = open weights" if any_open else "")
                   + "</span>"),
             font=dict(size=15, color="#f2f2f2", family=FONT, weight=600),

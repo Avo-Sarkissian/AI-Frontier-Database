@@ -428,7 +428,7 @@ def _api_row(row: pd.Series, is_top: bool = False) -> "html.Div":
     quality   = row["quality"]
 
     price_str = _price_chip_text(price)
-    speed_str = f"{int(speed):,} tok/s" if speed > 0 else "—"
+    speed_str = f"{round(speed):,} tok/s" if speed > 0 else "—"
     lat       = row.get("latency", float("nan"))
     lat_str   = _ttft_text(lat)
 
@@ -453,7 +453,7 @@ def _local_row(row: pd.Series, is_top: bool = False) -> "html.Div":
     vram     = row.get("vram_req_gb", 0)
     tight    = row.get("fits") == "tight"
 
-    speed_str = f"{int(speed):,} tok/s" if speed > 0 else "—"
+    speed_str = f"{round(speed):,} tok/s" if speed > 0 else "—"
     vram_str  = f"{vram:.1f} GB VRAM" + (" ⚠" if tight else "")
 
     name = str(row["name"])
@@ -908,7 +908,7 @@ def _api_row_html(row: pd.Series, is_top: bool = False) -> str:
     quality   = row["quality"]
 
     price_str = _price_chip_text(price)
-    speed_str = f"{int(speed):,} tok/s" if speed > 0 else "—"
+    speed_str = f"{round(speed):,} tok/s" if speed > 0 else "—"
     lat       = row.get("latency", float("nan"))
     lat_str   = _ttft_text(lat)
 
@@ -932,7 +932,7 @@ def _local_row_html(row: pd.Series, is_top: bool = False) -> str:
     vram    = row.get("vram_req_gb", 0)
     tight   = row.get("fits") == "tight"
 
-    speed_str = f"{int(speed):,} tok/s" if speed > 0 else "—"
+    speed_str = f"{round(speed):,} tok/s" if speed > 0 else "—"
     vram_str  = f"{vram:.1f} GB VRAM" + (" ⚠" if tight else "")
 
     name = str(row["name"])

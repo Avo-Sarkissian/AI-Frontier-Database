@@ -21,7 +21,7 @@ from data.image_models import get_image_df
 from data.video_models import (
     get_video_df, filter_video_df, VIDEO_MODES, DEFAULT_MODE,
 )
-from components.charts.constants import PROVIDER_COLORS, DEFAULT_COLOR
+from components.charts.constants import PROVIDER_COLORS, DEFAULT_COLOR, drop_fallback
 from components.charts.local_scatter import build_local_scatter
 from components.charts.local_compat import build_local_compat
 from components.charts.image_scatter import build_image_faceted
@@ -47,7 +47,7 @@ from components.charts.econ_compute import build_econ_compute
 from static_helpers import (
     index_label,
     standing_note,
-    context_label,
+    context_label, frontier_reference,
     scored_indices,
     apply_filters,
     task_axis_frames,
@@ -134,11 +134,12 @@ def _build_raw_table_html(df: pd.DataFrame, selected: list, mix=None) -> str:
             if pd.notna(r.get("price_in")) and pd.notna(r.get("price_out"))
             and r["price_out"] > 0 else "—"
         )
-        speed_str = f"{int(r['speed']):,}" if pd.notna(r["speed"]) and r["speed"] > 0 else "—"
+        speed_str = f"{round(r['speed']):,}" if pd.notna(r["speed"]) and r["speed"] > 0 else "—"
         lat_str = f"{r['latency']:.2f}s" if pd.notna(r["latency"]) and r["latency"] > 0 else "—"
         # Scraped values are third-party text: escape before interpolating into HTML.
-        ctx_str = html.escape(str(r["context"]), quote=True) if pd.notna(r.get("context")) else "—"
-        model_str = html.escape(str(r["model"]), quote=True)
+        ctx_str = (html.escape(context_label(r["context"]).removesuffix(" tokens"), quote=True)
+                   if pd.notna(r.get("context")) else "—")
+        model_str = html.escape(drop_fallback(r["model"]), quote=True)
         provider_str = html.escape(str(r["provider"]), quote=True)
 
         model_td_style = (
@@ -196,7 +197,7 @@ def _detail_html(row: pd.Series, provider: str, mix=None) -> str:
     qlabel = quality_label(quality_pct)
 
     speed_val = row["speed"]
-    speed_str = f"{int(speed_val):,} tok/s" if pd.notna(speed_val) and speed_val > 0 else "N/A"
+    speed_str = f"{round(speed_val):,} tok/s" if pd.notna(speed_val) and speed_val > 0 else "N/A"
     latency_val = row.get("latency", float("nan"))
     latency_str = f"{latency_val:.2f}s" if pd.notna(latency_val) and latency_val > 0 else "N/A"
 
@@ -323,12 +324,15 @@ def update_overview(providers, min_quality, search, xaxis, effort=None, mix=None
         costed, every = task_axis_frames(base, providers, min_quality,
                                          search or "", effort, weights)
         return build_pareto_scatter(costed, full_df=base, basis=basis, x="task",
-                                    count_df=every).to_json()
+                                    count_df=every,
+                                    frontier_df=frontier_reference(base, effort, task=True)
+                                    ).to_json()
     f = apply_filters(base, providers, min_quality, search or "", effort, weights)
     if xaxis == "speed":
         fig = build_quadrant(f, full_df=base, basis=basis)
     else:
-        fig = build_pareto_scatter(f, full_df=base, basis=basis)
+        fig = build_pareto_scatter(f, full_df=base, basis=basis,
+                                   frontier_df=frontier_reference(base, effort))
     return fig.to_json()
 
 

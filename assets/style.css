@@ -162,6 +162,14 @@ html, body {
 .filters.export-only > :not(.export-btn) {
   display: none !important;   /* beats a dcc wrapper's inline style */
 }
+/* Alone in the bar, the export sat at the far left of an otherwise empty
+   row, reading as a stray control. Right-aligned and slim, it reads as the
+   tab's action. */
+.filters.export-only {
+  justify-content: flex-end;
+  padding-top: 6px;
+  padding-bottom: 6px;
+}
 
 .filter-label {
   font-size: 10px;

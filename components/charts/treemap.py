@@ -170,7 +170,7 @@ def build_treemap(df: pd.DataFrame, basis=None) -> go.Figure:
             text=(
                 "Provider Landscape"
                 "  <span style='font-size:12px;color:#777777;font-weight:400'>"
-                "  ·  area = # models  ·  color = avg intelligence</span>"
+                "  ·  area = # models (effort tiers count once)  ·  color = avg intelligence</span>"
             ),
             font=dict(size=15, color="#f2f2f2", family=_FONT, weight=600),
             x=0.0, xanchor="left",
