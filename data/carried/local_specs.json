@@ -2694,6 +2694,13 @@
   "licenseName": "Apache 2.0",
   "parameters": 8.77
  },
+ "qwen4-35b-a3b": {
+  "inferenceParametersActiveBillions": 3.0,
+  "inputModalityImage": true,
+  "inputModalitySpeech": false,
+  "licenseName": "Apache 2.0",
+  "parameters": 57.0
+ },
  "qwq-32b": {
   "inferenceParametersActiveBillions": null,
   "inputModalityImage": false,

@@ -1,7 +1,7 @@
 {
-  "upstream_host_model_rows": 297,
-  "distinct_upstream_models": 297,
-  "kept": 111,
+  "upstream_host_model_rows": 295,
+  "distinct_upstream_models": 295,
+  "kept": 109,
   "skipped_no_score": [
     "Agnes 2.5 Pro Beta",
     "Apertus 70B Instruct",
@@ -195,18 +195,18 @@
   "skipped_deprecated": [],
   "held_deprecated": [],
   "field_coverage": {
-    "rows": 111,
-    "cost_per_task": 111,
-    "cache_hit_price": 111,
+    "rows": 109,
+    "cost_per_task": 109,
+    "cache_hit_price": 109,
     "cache_write_price": 53,
-    "is_open_weights": 111,
-    "is_reasoning": 111,
-    "release_date": 111,
-    "aa_slug": 111
+    "is_open_weights": 109,
+    "is_reasoning": 109,
+    "release_date": 109,
+    "aa_slug": 109
   },
   "release_date_join": {
     "record": 0,
-    "slug": 111,
+    "slug": 109,
     "name": 0,
     "effort_slug": 0,
     "paren_name": 0,
