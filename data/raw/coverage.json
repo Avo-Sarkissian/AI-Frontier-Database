@@ -1,6 +1,6 @@
 {
-  "upstream_host_model_rows": 294,
-  "distinct_upstream_models": 294,
+  "upstream_host_model_rows": 293,
+  "distinct_upstream_models": 293,
   "kept": 107,
   "skipped_no_score": [
     "Agnes 2.5 Pro Beta",
@@ -187,7 +187,6 @@
     "Ling-3.2-air",
     "Mi:dm K 3.0 Pro",
     "MiniCPM5-15B-A2.5B",
-    "MiniMax-M4",
     "Muse Wonder Full (Max)",
     "NVIDIA Nemotron 3 Nano 4B",
     "Nanbeige4.3-33B",
@@ -199,7 +198,7 @@
     "rows": 107,
     "cost_per_task": 107,
     "cache_hit_price": 107,
-    "cache_write_price": 53,
+    "cache_write_price": 52,
     "is_open_weights": 107,
     "is_reasoning": 107,
     "release_date": 107,
