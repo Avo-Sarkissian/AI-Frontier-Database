@@ -2699,7 +2699,7 @@
   "inputModalityImage": true,
   "inputModalitySpeech": false,
   "licenseName": "Apache 2.0",
-  "parameters": 57.0
+  "parameters": 35.0
  },
  "qwq-32b": {
   "inferenceParametersActiveBillions": null,
