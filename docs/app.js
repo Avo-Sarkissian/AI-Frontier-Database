@@ -2313,7 +2313,7 @@ function wireGlobalControls() {
   document.getElementById("model-search").oninput = onFilter("model-search");
   // "Reset filters" clears everything; the two quality presets touch quality only.
   document.getElementById("preset-all").onclick = () => {
-    // "Reset filters" means all of them, MIX and WEIGHTS included.
+    // "Reset filters" means all of them, MIX, WEIGHTS and EFFORT included.
     const ws = document.getElementById("filter-weights");
     if (ws) ws.value = "";
     const ms = document.getElementById("filter-mix");
@@ -2325,6 +2325,10 @@ function wireGlobalControls() {
     window.AF.lastCustomRatio = null;
     rememberMix();
     syncMixCustom();
+    const es = document.getElementById("filter-effort");
+    if (es && window.AF.manifest && window.AF.manifest.default_effort != null) {
+      es.value = window.AF.manifest.default_effort;
+    }
     setPreset(0, [], true);
   };
   document.getElementById("preset-strong").onclick = () => setPreset(window.AF.manifest.p75, null, false);
@@ -2429,7 +2433,10 @@ function stateUrl() {
   if (tab) params.set("tab", tab);
   if (providers && providers.length) params.set("p", providers.join(","));
   if (minQuality > 0) params.set("q", minQuality);
-  if (effort) params.set("e", effort);
+  // EFFORT opens on manifest.default_effort ("best"); "All variants" is the
+  // empty value, so it rides the URL as ?e=all.
+  const defEffort = (window.AF.manifest && window.AF.manifest.default_effort) || "best";
+  if (effort !== defEffort) params.set("e", effort || "all");
   if (weights) params.set("w", weights);
   // MIX: the numbers ride only with "custom", as in:out like every label.
   const defMix = (window.AF.manifest && window.AF.manifest.default_mix) || "ours";
@@ -2546,13 +2553,14 @@ function applyUrlState() {
     setMultiFromList("filter-provider", u.get("p"), aliases);
   }
   if (u.has("e")) {
-    // A URL is user input: only an effort the control offers is applied, and
-    // anything else falls back to "All variants" — the same rule as Dash's
-    // init_from_url.
+    // A URL is user input: only an effort the control offers is applied
+    // ("all" names "All variants", whose value is empty), and anything else
+    // falls back to the default — the same rule as Dash's init_from_url.
     const effEl = document.getElementById("filter-effort");
     const valid = ((window.AF.manifest && window.AF.manifest.effort_options) || []).map(o => o.value);
-    const want = u.get("e");
-    if (effEl) effEl.value = valid.includes(want) ? want : "";
+    const want = u.get("e") === "all" ? "" : u.get("e");
+    const defEffort = (window.AF.manifest && window.AF.manifest.default_effort) || "best";
+    if (effEl) effEl.value = valid.includes(want) ? want : defEffort;
   }
   if (u.has("w")) {
     // Same rule as EFFORT: only a value the control offers, else All.

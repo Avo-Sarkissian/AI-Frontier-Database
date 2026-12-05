@@ -343,7 +343,7 @@ def test_prerendered_task_figure_equals_the_live_default(tmp_path):
     import build_static
     build_static.export_default_figures(tmp_path)
     pre = _decoded((tmp_path / "pareto_task.json").read_text())
-    now = _decoded(api.update_overview(None, 0, "", "task", None, None))
+    now = _decoded(api.update_overview(None, 0, "", "task", "best", None))
     assert pre["layout"] == now["layout"]
     assert pre["data"] == now["data"]
     manifest = json.loads((tmp_path / "manifest.json").read_text())

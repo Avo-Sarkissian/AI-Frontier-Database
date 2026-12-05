@@ -1296,3 +1296,19 @@ def test_the_family_legend_encodes_colour_and_nothing_else():
     # legend title, not an annotation over the marks.
     key = fig.layout.legend.title.text
     assert "dense" in key and "mixture-of-experts" in key, key
+
+
+def test_a_cached_architecture_the_catalogue_no_longer_matches_is_ignored(monkeypatch):
+    """AA listed Qwen4 35B A3B at 57.0B on 2026-12-04 and the scrape cached a
+    56.8B repo; a day later AA said 35.0B. The cached geometry described a
+    different checkpoint, so Run Local must fall back to the estimator."""
+    from data import local_models as lm
+    from data.arch_scraper import _PARAM_TOLERANCE
+    assert lm._ARCH_PARAM_TOLERANCE == _PARAM_TOLERANCE
+    geo = {"n_layers": 40, "n_kv_heads": 2, "head_dim": 256, "_params_hf_b": 56.823}
+    monkeypatch.setattr(lm, "_SCRAPED_ARCH", {"Toy 35B": geo})
+    monkeypatch.setattr(lm, "_kv_arch_lookup", lambda n: None)
+    _, src = lm.resolve_attention("Toy 35B", 35.0, 3.0, True)
+    assert src == "estimated"
+    arch, src = lm.resolve_attention("Toy 35B", 57.0, 3.0, True)
+    assert src == "hf" and "_params_hf_b" not in arch

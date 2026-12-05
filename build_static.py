@@ -48,6 +48,7 @@ from components.charts.constants import PROVIDER_ALIASES, AUTO_PROVIDER_COLORS
 from static_helpers import (
     compute_diverse5, provider_options, model_options, quality_options,
     ranking_frame, effort_options, weights_options,
+    DEFAULT_EFFORT, apply_filters, frontier_reference, task_axis_frames,
 )
 from data.workload_mix import (
     mix_options, DEFAULT_MIX_KEY, floor_label, fmt_floor, table_price_header,
@@ -190,17 +191,30 @@ def export_default_figures(out_dir: Path) -> list[str]:
                             fp16_tflops=DEFAULT_FP16_TFLOPS)
     img_df = get_image_df()
     vdf = get_video_df()
+    # The page opens at EFFORT = DEFAULT_EFFORT, so the pre-rendered figures are
+    # built at it too, through the same calls static_api makes: a figure built
+    # on every tier was replaced by the one-per-model render seconds after load.
+    dfe = apply_filters(df, [], 0, "", DEFAULT_EFFORT)
+    costed, every = task_axis_frames(df, [], 0, "", DEFAULT_EFFORT)
     figures = {
-        "pareto":               build_pareto_scatter(df),
-        "quadrant":             build_quadrant(df),
+        "pareto":               build_pareto_scatter(
+                                    dfe, full_df=df,
+                                    frontier_df=frontier_reference(df, DEFAULT_EFFORT)),
+        "quadrant":             build_quadrant(
+                                    dfe, full_df=df,
+                                    frontier_df=frontier_reference(df, DEFAULT_EFFORT)),
         # Overview's "Cost / task" x axis; equals update_overview(..., "task").
-        "pareto_task":          build_pareto_scatter(df, full_df=df, x="task"),
-        "treemap":              build_treemap(df),
-        "provider_leaderboard": build_provider_leaderboard(df),
-        "rankings":             build_rankings(ranking_frame(df), top_n=25, metric="intelligence"),
-        "value_leaders":        build_value_leaders(df),
-        "radar":                build_radar(df, diverse5, full_df=df),
-        "cost_calc":            build_cost_calc(df, monthly_tokens_m=1.0),
+        "pareto_task":          build_pareto_scatter(
+                                    costed, full_df=df, x="task", count_df=every,
+                                    frontier_df=frontier_reference(df, DEFAULT_EFFORT, task=True)),
+        "treemap":              build_treemap(dfe),
+        "provider_leaderboard": build_provider_leaderboard(dfe),
+        "rankings":             build_rankings(
+                                    apply_filters(ranking_frame(df), [], 0, "", DEFAULT_EFFORT),
+                                    top_n=25, metric="intelligence"),
+        "value_leaders":        build_value_leaders(dfe, full_df=df),
+        "radar":                build_radar(dfe, diverse5, full_df=df),
+        "cost_calc":            build_cost_calc(dfe, monthly_tokens_m=1.0, full_df=df),
         "local_scatter":        build_local_scatter(local_df, vram_gb=DEFAULT_VRAM_GB, quant="Q4",
                                                     ctx_tokens=DEFAULT_CONTEXT_TOKENS),
         "local_compat":         build_local_compat(local_df, quant="Q4", vram_gb=DEFAULT_VRAM_GB,
@@ -293,6 +307,7 @@ def export_default_figures(out_dir: Path) -> list[str]:
         # the spread reaches 18.5 points, so which tier represents a model is a
         # user choice rather than a fixed one.
         "effort_options":  effort_options(),
+        "default_effort":  DEFAULT_EFFORT,
         # WEIGHTS: All | Open | Closed (data/open_weights.WEIGHTS_OPTIONS).
         "weights_options": weights_options(),
         # Economics › Serve controls: GPU presets with their InferenceX rates,

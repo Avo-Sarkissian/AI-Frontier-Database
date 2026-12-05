@@ -413,6 +413,10 @@ def test_the_effort_setting_survives_a_shared_link():
     # A value the control cannot produce must fall back, not propagate: this is
     # a URL, so it is user input.
     _tab, _p, _q, bogus = dash_app.init_from_url("?e=turbo")
-    assert bogus == "", "an unknown ?e= value was passed through to the selector"
+    assert bogus == "best", "an unknown ?e= value was passed through to the selector"
+    # The page opens on Best available; "All variants" (value "") rides as ?e=all.
+    assert dash_app.init_from_url("?e=all")[3] == ""
+    assert dash_app.init_from_url("?tab=table")[3] == "best"
+    assert dash_app.init_from_url("")[3] == "best"
     js = (ROOT / "docs" / "app.js").read_text()
     assert 'getElementById("filter-effort")' in js, "the static site never reads the control"

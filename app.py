@@ -155,6 +155,7 @@ from static_helpers import (
     export_frame_for_tab as _export_frame_for_tab_shared,
     ranking_frame,
     effort_options as _effort_options,
+    DEFAULT_EFFORT as _DEFAULT_EFFORT,
     weights_options as _weights_options,
     TABS_WITHOUT_GLOBAL_FILTERS as _TABS_WITHOUT_GLOBAL_FILTERS,
     compute_diverse5 as _compute_diverse5,
@@ -507,7 +508,7 @@ app.layout = html.Div([
         dcc.Dropdown(
             id="filter-effort",
             options=_effort_options(),
-            value="",
+            value=_DEFAULT_EFFORT,
             clearable=False,
             style={"width": "150px"},
         ),
@@ -1301,7 +1302,7 @@ _VALID_TABS = {
 )
 def init_from_url(search: str):
     if not search:
-        return "overview", [], 0, ""
+        return "overview", [], 0, _DEFAULT_EFFORT
     params    = parse_qs(search.lstrip("?"))
     tab       = params.get("tab", ["overview"])[0]
     if tab not in _VALID_TABS:
@@ -1318,12 +1319,13 @@ def init_from_url(search: str):
         quality = float(params.get("q", [0])[0])
     except (ValueError, TypeError):
         quality = 0
-    # Unknown efforts fall back to "all variants" rather than raising: this is a
-    # URL, so the value is user input, and select_effort ignores anything it does
-    # not recognise anyway.
-    effort = params.get("e", [""])[0]
-    if effort not in {o["value"] for o in _effort_options()}:
+    # Unknown efforts fall back to the default rather than raising: this is a
+    # URL, so the value is user input. "all" names "All variants" (value "").
+    effort = params.get("e", [_DEFAULT_EFFORT])[0]
+    if effort == "all":
         effort = ""
+    if effort not in {o["value"] for o in _effort_options()}:
+        effort = _DEFAULT_EFFORT
     return tab, providers, quality, effort
 
 

@@ -358,13 +358,17 @@ def test_state_url_carries_tab_filters_and_effort_and_keeps_foreign_params():
       var window = { AF: { state: { tab: "local", providers: ["Anthropic", "Google"],
                                     minQuality: 42.1, effort: "high" } } };
       const a = stateUrl();
-      window.AF.state = { tab: "overview", providers: [], minQuality: 0, effort: "" };
+      window.AF.state = { tab: "overview", providers: [], minQuality: 0, effort: "best" };
       const b = stateUrl();
-      process.stdout.write(JSON.stringify([a, b]));
+      window.AF.state.effort = "";
+      const c = stateUrl();
+      process.stdout.write(JSON.stringify([a, b, c]));
     """)
-    a, b = got
+    a, b, c = got
     assert a == "https://x.io/AI/?v=123&tab=local&p=Anthropic%2CGoogle&q=42.1&e=high"
+    # The default (Best available) is not written; All variants rides as e=all.
     assert b == "https://x.io/AI/?v=123&tab=overview"
+    assert c == "https://x.io/AI/?v=123&tab=overview&e=all"
 
 
 def test_state_url_keeps_run_local_keys_until_python_fills_the_selects():
@@ -373,7 +377,7 @@ def test_state_url_keeps_run_local_keys_until_python_fills_the_selects():
     got = _node(_URL_HARNESS + _js_function("stateUrl") + """
       var location = { origin: "https://x.io", pathname: "/", search: "?tab=local&lg=H100&lq=Q8&x=speed" };
       var window = { AF: { pendingLocalUrl: { lg: "H100", lq: "Q8" },
-                           state: { tab: "local", providers: [], minQuality: 0, effort: "" } } };
+                           state: { tab: "local", providers: [], minQuality: 0, effort: "best" } } };
       const a = stateUrl();
       window.AF.pendingLocalUrl = null;
       const b = stateUrl();

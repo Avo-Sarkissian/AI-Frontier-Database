@@ -498,6 +498,24 @@ def scrape_and_save(limit: int | None = None, sleep_s: float = 0.4,
         return False
     catalogue = pd.read_csv(_LOCAL_CACHE)
     cached = load_cached()
+    # A cached row cleared the guard against the catalogue as it was then. If
+    # AA has since corrected the size, the row names a different checkpoint:
+    # drop it and resolve again (data/local_models already ignores it).
+    stale: set[str] = set()
+    if cached is not None and "params_hf_b" in cached.columns:
+        now_b = dict(zip(catalogue["name"].astype(str),
+                         pd.to_numeric(catalogue["params_b"], errors="coerce")))
+        for n, hf_b in zip(cached["name"].astype(str),
+                           pd.to_numeric(cached["params_hf_b"], errors="coerce")):
+            want = now_b.get(n)
+            if want and want > 0 and pd.notna(hf_b) and \
+                    abs(hf_b - want) / want > _PARAM_TOLERANCE + 1e-9:
+                stale.add(n)
+        if stale:
+            print(f"[arch_scraper] {len(stale)} cached row(s) no longer match the "
+                  f"catalogue's size, re-resolving: {sorted(stale)}")
+            cached = cached[~cached["name"].astype(str).isin(stale)]
+            csv_safe(cached).to_csv(_CACHE, index=False)
     have = set() if (refresh_all or cached is None) else set(cached["name"].astype(str))
 
     # Rows the hand-curated KV_ARCH already answers are SKIPPED, not cached.

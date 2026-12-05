@@ -526,11 +526,12 @@ def test_the_effort_selector_ignores_quality_when_picking_a_tier():
 
 
 def test_the_default_leaves_the_catalogue_exactly_as_it_was():
-    """"All variants" is the default because the Table promises every tracked
-    model. An untouched dashboard must show what it always did."""
-    from static_helpers import apply_filters, effort_options
+    """The page opens on "Best available" (user decision 2026-12-05); "All
+    variants" (value "") still leaves the catalogue exactly as it was."""
+    from static_helpers import apply_filters, effort_options, DEFAULT_EFFORT
 
-    assert effort_options()[0]["value"] == "", "the default option is not 'all variants'"
+    assert effort_options()[0]["value"] == DEFAULT_EFFORT == "best"
+    assert "" in {o["value"] for o in effort_options()}, "'All variants' is gone"
     assert len(apply_filters(DF, None, 0, "", None)) == len(DF)
     assert len(apply_filters(DF, None, 0, "", "")) == len(DF)
     # And 'best' reproduces what dedupe_to_best_variant has always returned.

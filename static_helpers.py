@@ -620,19 +620,25 @@ def weights_options() -> list[dict]:
     return _opts()
 
 
+# The EFFORT an untouched page opens on: each model at its best-scoring tier,
+# one mark per model (user decision 2026-12-05: "base view should only show
+# best reasoning level"). "All variants" (value "") stays one click away and
+# rides URLs as ?e=all.
+DEFAULT_EFFORT = "best"
+
+
 def effort_options() -> list[dict]:
     """Options for the EFFORT control, shipped in the manifest.
 
-    "All variants" is first and is the default, so the dashboard an untouched
-    visitor sees is the one it has always been — the Table in particular
-    promises "every tracked model" and must not quietly collapse. Choosing
-    anything else selects one row per model.
+    "Best available" is first and is the default (DEFAULT_EFFORT): with every
+    tier drawn, Overview put two to four marks per model in vertical towers.
+    "All variants" (value "") draws every tier AA benchmarks.
     """
     from components.charts.constants import EFFORT_LEVELS
 
     return (
-        [{"label": "All variants", "value": ""},
-         {"label": "Best available", "value": "best"}]
+        [{"label": "Best available", "value": DEFAULT_EFFORT},
+         {"label": "All variants", "value": ""}]
         + [{"label": label, "value": slug} for slug, label in EFFORT_LEVELS]
     )
 

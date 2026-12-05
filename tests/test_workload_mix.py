@@ -423,7 +423,7 @@ def test_state_url_writes_the_mix_only_when_it_is_not_the_default():
               + _js_function("stateUrl")) + """
       var location = { origin: "https://x.io", pathname: "/", search: "?m=chat&v=1" };
       var window = { AF: { manifest: { default_mix: "ours" }, state: {
-        tab: "overview", providers: [], minQuality: 0, effort: "", mix: ["ours", null, null] } } };
+        tab: "overview", providers: [], minQuality: 0, effort: "best", mix: ["ours", null, null] } } };
       const a = stateUrl();
       window.AF.state.mix = ["agentic", null, null];
       const b = stateUrl();
@@ -531,13 +531,13 @@ def test_the_manifest_carries_the_mix(built):
 
 
 @pytest.mark.parametrize("fid,live", [
-    ("pareto", lambda: api.update_overview(None, 0, "", "price", None, None)),
-    ("quadrant", lambda: api.update_overview(None, 0, "", "speed", None, None)),
-    ("rankings", lambda: api.update_rankings(None, 0, "", "intelligence", None, None)),
-    ("value_leaders", lambda: api.update_value_leaders(None, 0, "", None, None)),
-    ("treemap", lambda: api.update_treemap(None, 0, "", None, None)),
-    ("provider_leaderboard", lambda: api.update_provider_leaderboard(None, 0, "", None, None)),
-    ("cost_calc", lambda: json.dumps(json.loads(api.update_cost_calc(1, None, 0, "", 0, None, None))["figure"])),
+    ("pareto", lambda: api.update_overview(None, 0, "", "price", "best", None)),
+    ("quadrant", lambda: api.update_overview(None, 0, "", "speed", "best", None)),
+    ("rankings", lambda: api.update_rankings(None, 0, "", "intelligence", "best", None)),
+    ("value_leaders", lambda: api.update_value_leaders(None, 0, "", "best", None)),
+    ("treemap", lambda: api.update_treemap(None, 0, "", "best", None)),
+    ("provider_leaderboard", lambda: api.update_provider_leaderboard(None, 0, "", "best", None)),
+    ("cost_calc", lambda: json.dumps(json.loads(api.update_cost_calc(1, None, 0, "", 0, "best", None))["figure"])),
 ])
 def test_prerendered_figures_equal_the_default_live_render(built, fid, live):
     """The worker re-renders with the live default as soon as it boots. If the
@@ -685,7 +685,7 @@ def test_the_quadrant_size_note_names_the_mix_and_the_cap():
     fig = _decoded(api.update_overview(None, 0, "", "speed", None, ["agentic", None, None]))
     title = fig["layout"]["title"]["text"]
     assert "affordability at agentic" in title and "share the max size" in title
-    default = _decoded(api.update_overview(None, 0, "", "speed", None, None))
+    default = _decoded(api.update_overview(None, 0, "", "speed", "best", None))
     # At the default the size key is the note above the plot, in the same
     # place as on the Price and Cost / task views (constants.size_note).
     note = next(a["text"] for a in default["layout"]["annotations"] if a.get("name") == "note")

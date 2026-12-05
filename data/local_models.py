@@ -1673,6 +1673,9 @@ def kv_cache_bytes(arch: dict, seq_len: int, kv_quant: str = DEFAULT_KV_QUANT,
 # it only because those rows were read and cross-checked by hand.
 _ARCH_CACHE = Path(__file__).parent / "raw" / "aa_local_arch.csv"
 _SCRAPED_ARCH: dict[str, dict] | None = None
+# Mirrors data/arch_scraper._PARAM_TOLERANCE (not imported: that module needs
+# `requests`, which the in-browser build does not ship). A test pins the two.
+_ARCH_PARAM_TOLERANCE = 0.08
 
 
 def _load_scraped_arch() -> dict[str, dict]:
@@ -1721,6 +1724,10 @@ def _load_scraped_arch() -> dict[str, dict]:
                     geo["local_kind"] = kind or "sliding"
                     if w:
                         geo["window"] = w
+            try:
+                geo["_params_hf_b"] = float(r.get("params_hf_b"))
+            except (TypeError, ValueError):
+                pass
             out[str(r["name"])] = geo
     _SCRAPED_ARCH = out
     return out
@@ -1739,8 +1746,16 @@ def resolve_attention(name: str, params_b: float, active_b: float | None = None,
     if hit is not None:
         return hit, "config"
     scraped = _load_scraped_arch().get(str(name))
+    # The scrape cleared the parameter guard against the catalogue AS IT WAS.
+    # When AA later corrects the size (Qwen4 35B A3B: 57.0B on 2026-12-04,
+    # 35.0B a day later) the cached repo no longer matches, and its geometry is
+    # a confident answer about a different checkpoint, so the estimator answers.
+    hf_b = (scraped or {}).get("_params_hf_b")
+    if (scraped is not None and hf_b and params_b and params_b > 0
+            and abs(hf_b - params_b) / params_b > _ARCH_PARAM_TOLERANCE + 1e-9):
+        scraped = None
     if scraped is not None:
-        return scraped, "hf"
+        return {k: v for k, v in scraped.items() if not k.startswith("_")}, "hf"
     L, H, D = estimate_attention_shape(params_b, active_b, is_moe)
     return {"n_layers": L, "n_kv_heads": H, "head_dim": D}, "estimated"
 
