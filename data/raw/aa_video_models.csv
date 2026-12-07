@@ -6,7 +6,7 @@ Hyperflow H3,hyperflow-h3,Video Rebirth,,,True,False,1140.01,,1122.7,9.0,True,9.
 MiniMax H3 Max,minimax-h3-max-oct,Fal,,,True,False,1139.03,9.6,1124.03,9.6,True,9.6,,
 Wan 3.0,wan-3-0,Alibaba,,,True,False,1137.47,12.0,1086.7,12.0,True,12.0,,
 FLUX 3 Max,flux-3-max,Fal,,,True,False,1137.47,8.7,1046.0,8.7,True,8.7,,
-MiniMax H3 (768p),minimax-h3-768p,MiniMax,,,True,False,1128.7,4.8,1109.9,4.8,True,4.8,107.73586699,MiniMax
+MiniMax H3 (768p),minimax-h3-768p,MiniMax,,,True,False,1128.7,4.8,1109.9,4.8,True,4.8,107.964780629,MiniMax
 Kling 4.0,kling-4-0,KlingAI,,,True,False,1116.87,12.6,1133.6,12.6,True,12.6,,
 Bach 1.0 Pro,bach-1-0-pro,Video Rebirth,,,True,False,1115.61,7.2,1122.03,7.2,False,,,
 Gemini Omni Flash 1.2,gemini-omni-flash-1-2,Google,,,True,False,1113.71,6.26,1048.86,6.26,True,6.26,,
@@ -35,11 +35,11 @@ Veo 3.1 Lite,veo-3-1-lite,Google,Google Veo,2026-03-31,True,False,940.73,3.0,915
 LTX-2.5 Pro,ltx-2-5-pro,Lightricks,LTX,2026-08-11,True,True,926.05,10.2,894.97,10.2,True,10.2,,
 LTX-2.5 Fast,ltx-2-5-fast,Lightricks,LTX,2026-08-11,True,True,922.35,7.8,909.69,7.8,True,7.8,,
 Runway Gen-4.5 (720p),runway-gen-4-5,Runway,Runway,2025-12-01,True,False,909.51,7.2,893.01,7.2,False,,,
-Vidu Q3 Pro,vidu-q3-pro,Vidu,Vidu,2026-01-30,True,False,903.16,7.2,905.57,7.2,True,7.2,91.6354952795,Vidu
-Vidu Q3 Turbo,vidu-q3-turbo,Vidu,Vidu,2026-02-09,True,False,896.6,3.9,917.08,3.9,True,3.9,44.0141214795,Vidu
+Vidu Q3 Pro,vidu-q3-pro,Vidu,Vidu,2026-01-30,True,False,903.16,7.2,905.57,7.2,True,7.2,91.5593615930001,Vidu
+Vidu Q3 Turbo,vidu-q3-turbo,Vidu,Vidu,2026-02-09,True,False,896.6,3.9,917.08,3.9,True,3.9,42.8922434579999,Vidu
 Kling O1 Pro (January),kling-o1-pro-january,KlingAI,Kling,2026-01-13,True,False,893.09,6.72,868.74,6.72,False,,,
-LTX-2.3 Fast,ltx-2-3-fast,Lightricks,LTX,2026-03-05,True,True,848.01,3.6,816.93,3.6,True,3.6,19.1503711990001,Lightricks
-LTX-2.3 Pro,ltx-2-3-pro,Lightricks,LTX,2026-03-05,True,True,834.57,4.8,811.1,4.8,True,4.8,35.8666855499998,Lightricks
+LTX-2.3 Fast,ltx-2-3-fast,Lightricks,LTX,2026-03-05,True,True,848.01,3.6,816.93,3.6,True,3.6,19.0553173190001,Lightricks
+LTX-2.3 Pro,ltx-2-3-pro,Lightricks,LTX,2026-03-05,True,True,834.57,4.8,811.1,4.8,True,4.8,35.6679054239999,Lightricks
 Pika 2.5,pika-2-5,Pika Art,Pika Art,2025-11-22,True,False,831.13,5.4,837.51,3.6,False,,,
 Boreal,boreal,Creatify,,,True,False,827.6,2.69,,,True,2.69,,
 P-Video,p-video,Pruna AI,P-Video,2026-02-26,True,False,799.63,2.4,,,False,,,
