@@ -7,7 +7,6 @@ DeepSeek V4.1 Flash 1017 (Max),DeepSeek,552.0,16.0,1000,32.4,MIT,"vision,reasoni
 ERNIE 5.5 Flash Preview,Baidu,280.0,14.0,1024,31.29,Apache 2.0,reasoning,True,False,,,5.8
 Inkling 2 Small,Thinking Machines,594.0,17.0,1024,30.68,Apache 2.0,"vision,reasoning",True,False,,,16.1
 MiMo-V2.6-Pro,Xiaomi,1020.0,42.0,1000,29.94,MIT,"vision,audio,reasoning",True,False,,,-4.47
-Ling 3.1 Flash 1019,InclusionAI,560.0,25.0,1049,29.65,MIT,reasoning,True,False,,,-0.13
 MiniMax-M3.1-Flash,MiniMax,428.0,23.0,1000,29.06,MINIMAX COMMUNITY LICENSE,"vision,reasoning",True,False,,,-6.4
 DeepSeek V4.1 Flash 1017 (High),DeepSeek,552.0,16.0,1000,28.74,MIT,"vision,reasoning",True,False,,,1.53
 Qwen3.8-Flash-Next,Alibaba,176.0,6.0,256,28.47,Qwen Community License 1.0,"vision,reasoning",True,False,73.05,,-12.23
