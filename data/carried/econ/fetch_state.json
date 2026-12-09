@@ -1,30 +1,30 @@
 {
   "epoch_companies": {
-    "checked_at": "2026-12-03T05:41:05Z",
+    "checked_at": "2026-12-09T05:55:01Z",
     "error": "",
     "failing_since": null,
-    "fetched_at": "2026-12-03T05:41:05Z",
+    "fetched_at": "2026-12-09T05:55:01Z",
     "ok": true,
-    "rows": 199,
-    "upstream_rows": 199
+    "rows": 200,
+    "upstream_rows": 200
   },
   "epoch_hardware": {
-    "checked_at": "2026-12-03T05:41:05Z",
+    "checked_at": "2026-12-09T05:55:01Z",
     "error": "",
     "failing_since": null,
-    "fetched_at": "2026-12-03T05:41:05Z",
+    "fetched_at": "2026-12-09T05:55:01Z",
     "ok": true,
     "rows": 183,
     "upstream_rows": 183
   },
   "getdeploying": {
-    "checked_at": "2026-12-03T05:41:05Z",
+    "checked_at": "2026-12-09T05:55:01Z",
     "error": "",
     "failing_since": null,
-    "fetched_at": "2026-12-03T05:41:05Z",
+    "fetched_at": "2026-12-09T05:55:01Z",
     "ok": true,
-    "rows": 18637,
-    "upstream_rows": 17570
+    "rows": 19082,
+    "upstream_rows": 17767
   },
   "hyperscaler": {
     "checked_at": "2026-12-03T11:15:57Z",
@@ -45,12 +45,12 @@
     "upstream_rows": 4882
   },
   "sofr": {
-    "checked_at": "2026-12-08T08:18:27Z",
+    "checked_at": "2026-12-09T05:55:01Z",
     "error": "",
     "failing_since": null,
-    "fetched_at": "2026-12-08T08:18:27Z",
+    "fetched_at": "2026-12-09T05:55:01Z",
     "ok": true,
-    "rows": 2167,
+    "rows": 2168,
     "upstream_rows": 10
   }
 }
