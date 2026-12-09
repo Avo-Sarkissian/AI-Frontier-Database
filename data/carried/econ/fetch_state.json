@@ -36,13 +36,17 @@
     "upstream_rows": 8
   },
   "inferencex": {
-    "checked_at": "2026-12-03T16:51:04Z",
+    "checked_at": "2026-12-09T21:20:33Z",
     "error": "",
     "failing_since": null,
-    "fetched_at": "2026-12-03T16:51:04Z",
+    "fetched_at": "2026-12-09T21:20:33Z",
     "ok": true,
-    "rows": 6220,
-    "upstream_rows": 4882
+    "rows": 6441,
+    "upstream_rows": 4217,
+    "view_failing_since": {
+      "GLM-5.3-Flash | agentic-traces": "2026-12-09T21:20:33Z",
+      "MiniMax-M3 | 8k/1k": "2026-12-09T21:20:33Z"
+    }
   },
   "sofr": {
     "checked_at": "2026-12-09T05:55:01Z",
