@@ -99,7 +99,6 @@
     "NVIDIA Nemotron Nano 12B v2 VL (Reasoning)",
     "NVIDIA Nemotron Nano 9B V2 (Non-reasoning)",
     "NVIDIA Nemotron Nano 9B V2 (Reasoning)",
-    "Nanbeige4.1-3B",
     "Nemotron 3 Nano Omni 30B A3B Reasoning",
     "Nemotron 3.5 Bolt 74B-A9B",
     "Nemotron 3.5 Bolt E4B (Q4_K_M) (64K Context)",
@@ -185,6 +184,7 @@
     "Muse Wonder Full (Max)",
     "NVIDIA Nemotron 3 Nano 4B",
     "Nanbeige4.3-33B",
+    "Nanbeige4.3-3B",
     "North Mini Code"
   ],
   "skipped_deprecated": [],

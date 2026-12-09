@@ -371,6 +371,7 @@ NVIDIA Nemotron Nano 9B V2 (Non-reasoning),1,aa_isOpenWeights,2026-05-06
 NVIDIA Nemotron Nano 9B V2 (Reasoning),1,aa_isOpenWeights,2026-05-06
 Nanbeige4.1-3B,1,aa_open_weights_catalogue,2026-08-17
 Nanbeige4.3-33B,1,aa_isOpenWeights,2026-11-16
+Nanbeige4.3-3B,1,aa_isOpenWeights,2026-12-09
 Nemotron 3 Nano Omni 30B A3B Reasoning,1,aa_isOpenWeights,2026-05-06
 Nemotron 3 Super 120B A12B (Reasoning),1,aa_open_weights_catalogue,2026-08-10
 Nemotron 3 Ultra 550B A55B (Reasoning),1,aa_isOpenWeights,2026-06-09
