@@ -331,7 +331,11 @@ MiniMax-M2.7,1,aa_open_weights_catalogue,2026-05-06
 MiniMax-M3,1,aa_isOpenWeights,2026-06-16
 MiniMax-M3.1-Flash,1,aa_isOpenWeights,2026-10-27
 MiniMax-M4,0,aa_isOpenWeights,2026-12-04
+MiniMax-M4 (High),0,aa_isOpenWeights,2026-12-10
+MiniMax-M4 (Low),0,aa_isOpenWeights,2026-12-10
 MiniMax-M4 (Max),0,aa_isOpenWeights,2026-12-07
+MiniMax-M4 (Medium),0,aa_isOpenWeights,2026-12-10
+MiniMax-M4 (Xhigh),0,aa_isOpenWeights,2026-12-10
 Ministral 3 14B,1,aa_isOpenWeights,2026-05-06
 Ministral 3 3B,1,aa_isOpenWeights,2026-05-06
 Ministral 3 8B,1,aa_isOpenWeights,2026-05-06

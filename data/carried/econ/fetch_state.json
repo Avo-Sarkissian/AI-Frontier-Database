@@ -36,25 +36,21 @@
     "upstream_rows": 8
   },
   "inferencex": {
-    "checked_at": "2026-12-09T21:20:33Z",
+    "checked_at": "2026-12-10T06:43:35Z",
     "error": "",
     "failing_since": null,
-    "fetched_at": "2026-12-09T21:20:33Z",
+    "fetched_at": "2026-12-10T06:43:35Z",
     "ok": true,
-    "rows": 6441,
-    "upstream_rows": 4217,
-    "view_failing_since": {
-      "GLM-5.3-Flash | agentic-traces": "2026-12-09T21:20:33Z",
-      "MiniMax-M3 | 8k/1k": "2026-12-09T21:20:33Z"
-    }
+    "rows": 6588,
+    "upstream_rows": 4894
   },
   "sofr": {
-    "checked_at": "2026-12-09T05:55:01Z",
+    "checked_at": "2026-12-10T06:43:35Z",
     "error": "",
     "failing_since": null,
-    "fetched_at": "2026-12-09T05:55:01Z",
+    "fetched_at": "2026-12-10T06:43:35Z",
     "ok": true,
-    "rows": 2168,
+    "rows": 2169,
     "upstream_rows": 10
   }
 }
