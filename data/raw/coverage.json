@@ -1,6 +1,6 @@
 {
-  "upstream_host_model_rows": 294,
-  "distinct_upstream_models": 294,
+  "upstream_host_model_rows": 295,
+  "distinct_upstream_models": 295,
   "kept": 113,
   "skipped_no_score": [
     "Apertus 70B Instruct",
@@ -78,6 +78,8 @@
     "Llama 4 Scout",
     "LongCat 2.0",
     "LongCat Flash Lite",
+    "MAI Code 2",
+    "MAI Code 2.1 (Max)",
     "Magistral Medium 1.2",
     "Magistral Small 1.2",
     "Mercury 2.5",
@@ -152,7 +154,6 @@
     "Ring-flash-2.0",
     "Sarvam 105B (High)",
     "Sarvam 30B (High)",
-    "Solar Mini 4",
     "Solar Open 100B (Reasoning)",
     "Solar Open2 250B",
     "Step3 VL 10B",
