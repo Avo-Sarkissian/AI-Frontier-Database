@@ -155,6 +155,12 @@ GPT-6.2 Sol (Low),0,aa_isOpenWeights,2026-11-17
 GPT-6.2 Sol (Max),0,aa_isOpenWeights,2026-11-17
 GPT-6.2 Sol (Medium),0,aa_isOpenWeights,2026-11-17
 GPT-6.2 Sol (Xhigh),0,aa_isOpenWeights,2026-11-17
+GPT-6.3 Astra (High),0,aa_isOpenWeights,2026-12-11
+GPT-6.3 Astra (Low),0,aa_isOpenWeights,2026-12-11
+GPT-6.3 Astra (Max),0,aa_isOpenWeights,2026-12-11
+GPT-6.3 Astra (Medium),0,aa_isOpenWeights,2026-12-11
+GPT-6.3 Astra (Persistent),0,aa_isOpenWeights,2026-12-11
+GPT-6.3 Astra (Xhigh),0,aa_isOpenWeights,2026-12-11
 Gemini 3.1 Pro Preview,0,aa_isOpenWeights,2026-10-27
 Gemini 3.5 Flash-Lite,0,aa_isOpenWeights,2026-10-27
 Gemini 3.8 Flash (High),0,aa_isOpenWeights,2026-10-27

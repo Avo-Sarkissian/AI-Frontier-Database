@@ -1,7 +1,7 @@
 {
-  "upstream_host_model_rows": 298,
-  "distinct_upstream_models": 298,
-  "kept": 116,
+  "upstream_host_model_rows": 300,
+  "distinct_upstream_models": 300,
+  "kept": 117,
   "skipped_no_score": [
     "Apertus 70B Instruct",
     "Apertus 8B Instruct",
@@ -167,6 +167,7 @@
   ],
   "skipped_no_price": [
     "A.X-K2",
+    "Beam 2.0 (Pre-RL Checkpoint)",
     "Command A+",
     "Gemma 4 31B (Reasoning)",
     "Gemma 4 E4B (Reasoning)",
@@ -191,18 +192,18 @@
   "skipped_deprecated": [],
   "held_deprecated": [],
   "field_coverage": {
-    "rows": 116,
-    "cost_per_task": 116,
-    "cache_hit_price": 116,
-    "cache_write_price": 52,
-    "is_open_weights": 116,
-    "is_reasoning": 116,
-    "release_date": 116,
-    "aa_slug": 116
+    "rows": 117,
+    "cost_per_task": 117,
+    "cache_hit_price": 117,
+    "cache_write_price": 53,
+    "is_open_weights": 117,
+    "is_reasoning": 117,
+    "release_date": 117,
+    "aa_slug": 117
   },
   "release_date_join": {
     "record": 0,
-    "slug": 116,
+    "slug": 117,
     "name": 0,
     "effort_slug": 0,
     "paren_name": 0,
