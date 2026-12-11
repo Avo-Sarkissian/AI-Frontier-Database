@@ -1,7 +1,7 @@
 {
-  "upstream_host_model_rows": 295,
-  "distinct_upstream_models": 295,
-  "kept": 113,
+  "upstream_host_model_rows": 298,
+  "distinct_upstream_models": 298,
+  "kept": 116,
   "skipped_no_score": [
     "Apertus 70B Instruct",
     "Apertus 8B Instruct",
@@ -191,18 +191,18 @@
   "skipped_deprecated": [],
   "held_deprecated": [],
   "field_coverage": {
-    "rows": 113,
-    "cost_per_task": 113,
-    "cache_hit_price": 113,
+    "rows": 116,
+    "cost_per_task": 116,
+    "cache_hit_price": 116,
     "cache_write_price": 52,
-    "is_open_weights": 113,
-    "is_reasoning": 113,
-    "release_date": 113,
-    "aa_slug": 113
+    "is_open_weights": 116,
+    "is_reasoning": 116,
+    "release_date": 116,
+    "aa_slug": 116
   },
   "release_date_join": {
     "record": 0,
-    "slug": 113,
+    "slug": 116,
     "name": 0,
     "effort_slug": 0,
     "paren_name": 0,
