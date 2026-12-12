@@ -1,6 +1,6 @@
 {
-  "upstream_host_model_rows": 300,
-  "distinct_upstream_models": 300,
+  "upstream_host_model_rows": 301,
+  "distinct_upstream_models": 301,
   "kept": 117,
   "skipped_no_score": [
     "Apertus 70B Instruct",
@@ -187,6 +187,7 @@
     "NVIDIA Nemotron 3 Nano 4B",
     "Nanbeige4.3-33B",
     "Nanbeige4.3-3B",
+    "Nex N3-Flash-Preview (max)",
     "North Mini Code"
   ],
   "skipped_deprecated": [],

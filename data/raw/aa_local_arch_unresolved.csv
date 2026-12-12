@@ -55,5 +55,5 @@ Qwen3 Omni 30B A3B Instruct,35.3,9,2026-10-23,no repo cleared the parameter guar
 Qwen4 35B A3B (High),35.0,1,2026-12-11,no repo cleared the parameter guard
 Qwen4 35B A3B (Low),35.0,1,2026-12-11,no repo cleared the parameter guard
 Qwen4 35B A3B (Non-reasoning),35.0,1,2026-12-11,no repo cleared the parameter guard
-Qwen4 35B A3B (Xhigh),35.0,1,2026-12-05,no repo cleared the parameter guard
+Qwen4 35B A3B (Xhigh),35.0,2,2026-12-12,no repo cleared the parameter guard
 R1 1776,671.0,5,2026-09-25,no repo cleared the parameter guard
