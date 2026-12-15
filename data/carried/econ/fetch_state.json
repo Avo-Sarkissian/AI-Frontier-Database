@@ -27,10 +27,10 @@
     "upstream_rows": 17970
   },
   "hyperscaler": {
-    "checked_at": "2026-12-09T16:21:05Z",
+    "checked_at": "2026-12-15T16:38:17Z",
     "error": "",
     "failing_since": null,
-    "fetched_at": "2026-12-09T16:21:05Z",
+    "fetched_at": "2026-12-15T16:38:17Z",
     "ok": true,
     "rows": 8,
     "upstream_rows": 8
