@@ -51,6 +51,7 @@ Gemma 4 31B (Reasoning),Google,30.7,30.7,256,4.38,Apache 2.0,"vision,reasoning",
 Mistral Small 4 (Reasoning),Mistral,119.0,6.5,256,4.3,Apache 2.0,"vision,reasoning",True,False,26.64,1.44,-30.97
 Gemma 4 26B A4B (Reasoning),Google,25.2,3.8,256,3.97,Apache 2.0,"vision,reasoning",True,False,39.32,,-52.03
 gpt-oss-120b (High),OpenAI,117.0,5.1,131,3.82,Apache 2.0,reasoning,True,False,,,-46.43
+Gemma 4 12B (Reasoning),Google,12.0,12.0,262,3.43,Apache 2.0,"vision,audio,reasoning",False,False,30.96,,-52.27
 North Mini Code,Cohere,30.0,3.0,256,3.37,Apache 2.0,"reasoning,code",True,False,36.45,1.07,-49.8
 K2 Horizon 0.9B,Institute of Foundation Models,0.9,0.9,131,2.72,Apache 2.0,reasoning,False,False,,,-60.57
 NVIDIA Nemotron 3 Nano 4B,NVIDIA,3.97,3.97,262,1.82,Nvidia Nemotron Open Model License,reasoning,False,False,7.98,,-71.17
