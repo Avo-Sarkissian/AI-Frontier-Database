@@ -1,14 +1,13 @@
 name,family,params_b,active_b,context_k,quality,license,tags,moe,quality_estimated,coding,agentic,omniscience
 Kimi K3.1 Pro,Kimi,2800.0,104.0,1000,46.55,Kimi K3.1-Pro Licence,"vision,reasoning",True,False,,,29.87
+DeepSeek V4.1 Flash 1214 (Max),DeepSeek,552.0,16.0,1000,40.64,MIT,"vision,reasoning",True,False,,,-0.53
 Amazon Ergo,Amazon,1100.0,55.0,1000,38.02,Amazon Ergo Open Weight License,reasoning,True,False,,,19.07
 Tencent Hy4,Tencent,774.0,50.2,1049,34.57,Tencent Hy License,"vision,reasoning",True,False,,,5.4
 Ling 3.2 Flash,InclusionAI,560.0,25.0,1049,32.66,Mit,"vision,reasoning",True,False,,,8.17
-DeepSeek V4.1 Flash 1017 (Max),DeepSeek,552.0,16.0,1000,32.4,MIT,"vision,reasoning",True,False,,,0.9
 ERNIE 5.5 Flash Preview,Baidu,280.0,14.0,1024,31.29,Apache 2.0,reasoning,True,False,,,5.8
 Inkling 2 Small,Thinking Machines,594.0,17.0,1024,30.68,Apache 2.0,"vision,reasoning",True,False,,,16.1
 MiMo-V2.6-Pro,Xiaomi,1020.0,42.0,1000,29.94,MIT,"vision,audio,reasoning",True,False,,,-4.47
 MiniMax-M3.1-Flash,MiniMax,428.0,23.0,1000,29.06,MINIMAX COMMUNITY LICENSE,"vision,reasoning",True,False,,,-6.4
-DeepSeek V4.1 Flash 1017 (High),DeepSeek,552.0,16.0,1000,28.74,MIT,"vision,reasoning",True,False,,,1.53
 Qwen3.8-Flash-Next,Alibaba,176.0,6.0,256,28.47,Qwen Community License 1.0,"vision,reasoning",True,False,73.05,,-12.23
 GLM-5.3-Flash (Max),Z AI,320.0,18.0,1000,27.74,MIT,"vision,reasoning",True,False,,,0.67
 MiMo-V2.6-Flash,Xiaomi,309.0,15.0,1000,26.83,MIT,"vision,reasoning",True,False,,,-10.83
@@ -24,7 +23,6 @@ Qwen4 35B A3B (Low),Alibaba,35.0,3.0,984,22.83,Apache 2.0,"vision,reasoning",Tru
 DeepSeek V4 Pro 0813 (High),DeepSeek,1600.0,49.0,1000,20.8,MIT,reasoning,True,False,,,-6.5
 Nanbeige4.3-33B,Nanbeige,33.0,33.0,524,20.36,Apache 2.0,reasoning,False,False,,,-4.4
 Inkling 2 Mini,Thinking Machines,26.0,5.4,1024,20.13,Apache 2.0,"vision,reasoning",True,False,,,-8.57
-DeepSeek V4.1 Flash 1017 (Non-reasoning),DeepSeek,552.0,16.0,1000,18.51,MIT,vision,True,False,,,2.1
 K2 Horizon 375B A23B,Institute of Foundation Models,375.0,23.0,524,17.79,Apache 2.0,reasoning,True,False,61.52,40.93,-5.0
 Beam 1.0,Reflection,501.0,23.0,1049,17.66,Apache 2.0,reasoning,True,False,,,2.33
 Nanbeige4.3-3B,Nanbeige,4.17,4.17,524,14.89,Apache 2.0,reasoning,False,False,,,-2.83

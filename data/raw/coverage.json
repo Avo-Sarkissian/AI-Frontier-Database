@@ -1,7 +1,7 @@
 {
-  "upstream_host_model_rows": 301,
-  "distinct_upstream_models": 301,
-  "kept": 117,
+  "upstream_host_model_rows": 299,
+  "distinct_upstream_models": 299,
+  "kept": 115,
   "skipped_no_score": [
     "Apertus 70B Instruct",
     "Apertus 8B Instruct",
@@ -193,14 +193,14 @@
   "skipped_deprecated": [],
   "held_deprecated": [],
   "field_coverage": {
-    "rows": 117,
-    "cost_per_task": 117,
-    "cache_hit_price": 117,
+    "rows": 115,
+    "cost_per_task": 115,
+    "cache_hit_price": 115,
     "cache_write_price": 53,
-    "is_open_weights": 117,
-    "is_reasoning": 117,
+    "is_open_weights": 115,
+    "is_reasoning": 115,
     "release_date": 0,
-    "aa_slug": 117
+    "aa_slug": 115
   },
   "release_date_join": {
     "record": 0,
@@ -236,9 +236,7 @@
       "DeepSeek V4 Pro 0813 (High)",
       "DeepSeek V4 Pro 0813 (Max)",
       "DeepSeek V4 Pro 0813 (Non-reasoning)",
-      "DeepSeek V4.1 Flash 1017 (High)",
-      "DeepSeek V4.1 Flash 1017 (Max)",
-      "DeepSeek V4.1 Flash 1017 (Non-reasoning)",
+      "DeepSeek V4.1 Flash 1214 (Max)",
       "ERNIE 5.5 Flash Preview",
       "GLM-5.3-Flash (Max)",
       "GLM-5.4 (High)",

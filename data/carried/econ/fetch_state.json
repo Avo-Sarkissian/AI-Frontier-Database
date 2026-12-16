@@ -45,12 +45,12 @@
     "upstream_rows": 4894
   },
   "sofr": {
-    "checked_at": "2026-12-15T05:19:54Z",
+    "checked_at": "2026-12-16T01:22:29Z",
     "error": "",
     "failing_since": null,
-    "fetched_at": "2026-12-15T05:19:54Z",
+    "fetched_at": "2026-12-16T01:22:29Z",
     "ok": true,
-    "rows": 2172,
+    "rows": 2173,
     "upstream_rows": 10
   }
 }
