@@ -2715,6 +2715,27 @@
   "licenseName": "Apache 2.0",
   "parameters": 35.0
  },
+ "qwen4-35b-a3b-high": {
+  "inferenceParametersActiveBillions": 3.0,
+  "inputModalityImage": true,
+  "inputModalitySpeech": false,
+  "licenseName": "Apache 2.0",
+  "parameters": 35.0
+ },
+ "qwen4-35b-a3b-low": {
+  "inferenceParametersActiveBillions": 3.0,
+  "inputModalityImage": true,
+  "inputModalitySpeech": false,
+  "licenseName": "Apache 2.0",
+  "parameters": 35.0
+ },
+ "qwen4-35b-a3b-non-reasoning": {
+  "inferenceParametersActiveBillions": 3.0,
+  "inputModalityImage": true,
+  "inputModalitySpeech": false,
+  "licenseName": "Apache 2.0",
+  "parameters": 35.0
+ },
  "qwq-32b": {
   "inferenceParametersActiveBillions": null,
   "inputModalityImage": false,
