@@ -1798,6 +1798,20 @@
   "licenseName": "Apache 2.0",
   "parameters": 8.0
  },
+ "mistral-5-0-flash": {
+  "inferenceParametersActiveBillions": 24.0,
+  "inputModalityImage": true,
+  "inputModalitySpeech": false,
+  "licenseName": "Mistral 5 Ecosystem Open Weight License",
+  "parameters": 422.0
+ },
+ "mistral-5-0-nano": {
+  "inferenceParametersActiveBillions": 7.0,
+  "inputModalityImage": true,
+  "inputModalitySpeech": false,
+  "licenseName": "Mistral 5 Ecosystem Open Weight License",
+  "parameters": 95.0
+ },
  "mistral-7b-instruct": {
   "inferenceParametersActiveBillions": null,
   "inputModalityImage": false,

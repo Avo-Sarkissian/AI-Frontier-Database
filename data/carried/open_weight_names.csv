@@ -346,6 +346,8 @@ MiniMax-M4 (Xhigh),0,aa_isOpenWeights,2026-12-10
 Ministral 3 14B,1,aa_isOpenWeights,2026-05-06
 Ministral 3 3B,1,aa_isOpenWeights,2026-05-06
 Ministral 3 8B,1,aa_isOpenWeights,2026-05-06
+Mistral 5 Flash (Max),1,aa_isOpenWeights,2026-12-17
+Mistral 5 Nano (Max),1,aa_isOpenWeights,2026-12-17
 Mistral 7B Instruct,1,aa_open_weights_catalogue,2026-06-16
 Mistral Large 2 (Jul '24),1,aa_open_weights_catalogue,2026-06-16
 Mistral Large 2 (Nov '24),1,aa_open_weights_catalogue,2026-05-06

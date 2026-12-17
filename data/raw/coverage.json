@@ -1,7 +1,7 @@
 {
-  "upstream_host_model_rows": 299,
-  "distinct_upstream_models": 299,
-  "kept": 115,
+  "upstream_host_model_rows": 301,
+  "distinct_upstream_models": 301,
+  "kept": 117,
   "skipped_no_score": [
     "Apertus 70B Instruct",
     "Apertus 8B Instruct",
@@ -193,14 +193,14 @@
   "skipped_deprecated": [],
   "held_deprecated": [],
   "field_coverage": {
-    "rows": 115,
-    "cost_per_task": 115,
-    "cache_hit_price": 115,
+    "rows": 117,
+    "cost_per_task": 117,
+    "cache_hit_price": 117,
     "cache_write_price": 53,
-    "is_open_weights": 115,
-    "is_reasoning": 115,
+    "is_open_weights": 117,
+    "is_reasoning": 117,
     "release_date": 0,
-    "aa_slug": 115
+    "aa_slug": 117
   },
   "release_date_join": {
     "record": 0,
@@ -299,6 +299,8 @@
       "MiniMax-M4 (Max)",
       "MiniMax-M4 (Medium)",
       "MiniMax-M4 (Xhigh)",
+      "Mistral 5 Flash (Max)",
+      "Mistral 5 Nano (Max)",
       "Mistral Large 4 (High)",
       "Mistral Large 4 (Medium)",
       "Mistral Medium 3.5",
