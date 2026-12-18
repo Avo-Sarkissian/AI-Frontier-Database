@@ -1,6 +1,6 @@
 {
-  "upstream_host_model_rows": 301,
-  "distinct_upstream_models": 301,
+  "upstream_host_model_rows": 302,
+  "distinct_upstream_models": 302,
   "kept": 117,
   "skipped_no_score": [
     "Apertus 70B Instruct",
@@ -50,6 +50,7 @@
     "HyperCLOVA X SEED Think (32B)",
     "HyperNova 60B 2605 (High, Based on gpt-oss-120b)",
     "INTELLECT-3 (Based on GLM-4.5-Air)",
+    "Inkling Interaction",
     "JT-35B-Flash",
     "JT-MINI",
     "Jamba 1.7 Large",
