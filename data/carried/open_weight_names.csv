@@ -181,6 +181,11 @@ Gemini 4 Neon (High),0,aa_isOpenWeights,2026-11-18
 Gemini 4 Neon (Low),0,aa_isOpenWeights,2026-11-18
 Gemini 4 Neon (Medium),0,aa_isOpenWeights,2026-11-18
 Gemini 4 Neon (Xhigh),0,aa_isOpenWeights,2026-11-18
+Gemini Helium (High),0,aa_isOpenWeights,2026-12-18
+Gemini Helium (Low),0,aa_isOpenWeights,2026-12-18
+Gemini Helium (Medium),0,aa_isOpenWeights,2026-12-18
+Gemini Helium (Minimal),0,aa_isOpenWeights,2026-12-18
+Gemini Helium (Xhigh),0,aa_isOpenWeights,2026-12-18
 Gemma 3 12B Instruct,1,aa_open_weights_catalogue,2026-05-06
 Gemma 3 1B Instruct,1,aa_open_weights_catalogue,2026-05-06
 Gemma 3 270M,1,aa_open_weights_catalogue,2026-08-17

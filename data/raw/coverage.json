@@ -1,7 +1,7 @@
 {
-  "upstream_host_model_rows": 304,
-  "distinct_upstream_models": 304,
-  "kept": 83,
+  "upstream_host_model_rows": 309,
+  "distinct_upstream_models": 309,
+  "kept": 88,
   "skipped_no_score": [
     "A.X-K2",
     "Agnes 2.5 Pro Theta",
@@ -230,14 +230,14 @@
   "skipped_deprecated": [],
   "held_deprecated": [],
   "field_coverage": {
-    "rows": 83,
-    "cost_per_task": 83,
-    "cache_hit_price": 83,
+    "rows": 88,
+    "cost_per_task": 88,
+    "cache_hit_price": 88,
     "cache_write_price": 51,
-    "is_open_weights": 83,
-    "is_reasoning": 83,
+    "is_open_weights": 88,
+    "is_reasoning": 88,
     "release_date": 0,
-    "aa_slug": 83
+    "aa_slug": 88
   },
   "release_date_join": {
     "record": 0,
@@ -306,6 +306,11 @@
       "Gemini 4 Neon (Low)",
       "Gemini 4 Neon (Medium)",
       "Gemini 4 Neon (Xhigh)",
+      "Gemini Helium (High)",
+      "Gemini Helium (Low)",
+      "Gemini Helium (Medium)",
+      "Gemini Helium (Minimal)",
+      "Gemini Helium (Xhigh)",
       "Grok 4.7 (High)",
       "Grok 4.7 (Low)",
       "Grok 4.7 (Xhigh)",
