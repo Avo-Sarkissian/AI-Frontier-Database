@@ -1,7 +1,7 @@
 {
   "upstream_host_model_rows": 309,
   "distinct_upstream_models": 309,
-  "kept": 88,
+  "kept": 89,
   "skipped_no_score": [
     "A.X-K2",
     "Agnes 2.5 Pro Theta",
@@ -137,7 +137,6 @@
     "Molmo2-8B",
     "Motif 3",
     "Motif-2-12.7B-Reasoning",
-    "Muse Glimmer (High)",
     "Muse Spark Open (Xhigh)",
     "NVIDIA Nemotron 3 Nano 30B A3B (Non-reasoning)",
     "NVIDIA Nemotron 3 Nano 30B A3B (Reasoning)",
@@ -223,21 +222,21 @@
   ],
   "skipped_no_price": [
     "Command A+",
-    "DeepSeek V4.1 Flash 1214 (High)",
+    "Muse Glimmer 1.5 (Xhigh)",
     "Muse Wonder Full (Max)",
     "North Mini Code"
   ],
   "skipped_deprecated": [],
   "held_deprecated": [],
   "field_coverage": {
-    "rows": 88,
-    "cost_per_task": 88,
-    "cache_hit_price": 88,
+    "rows": 89,
+    "cost_per_task": 89,
+    "cache_hit_price": 89,
     "cache_write_price": 51,
-    "is_open_weights": 88,
-    "is_reasoning": 88,
+    "is_open_weights": 89,
+    "is_reasoning": 89,
     "release_date": 0,
-    "aa_slug": 88
+    "aa_slug": 89
   },
   "release_date_join": {
     "record": 0,
@@ -268,6 +267,7 @@
       "Claude Sonnet 5.5 (Max, Default Fallback)",
       "Claude Sonnet 5.5 (Medium, Default Fallback)",
       "Claude Sonnet 5.5 (Xhigh, Default Fallback)",
+      "DeepSeek V4.1 Flash 1214 (High)",
       "DeepSeek V4.1 Flash 1214 (Max)",
       "ERNIE 5.5 Flash Preview",
       "GLM-5.3-Flash (Max)",

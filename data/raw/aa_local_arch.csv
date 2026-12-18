@@ -195,3 +195,4 @@ Tencent Hy4 Flash,tencent/Hy4-flash,mla,42,512.0,64.0,,,,,220.251,2026-12-03,
 MiniCPM5-15B-A2.5B,openbmb/MiniCPM5-15B-A2.5B,gqa,28,,,2.0,128.0,,,15.003,2026-12-03,
 Ling 3.2 Flash,inclusionAI/Ling-3.2-flash,mla,72,512.0,64.0,,,,,572.572,2026-12-08,
 Nanbeige4.3-3B,Nanbeige/Nanbeige4.3-3B,gqa,22,,,8.0,128.0,,,4.17,2026-12-09,
+Muse Glimmer 1.5 (Xhigh),unsloth/Muse-Glimmer-1.5-30B,gqa,52,,,2.0,128.0,2048.0,13.0,29.777,2026-12-18,sliding

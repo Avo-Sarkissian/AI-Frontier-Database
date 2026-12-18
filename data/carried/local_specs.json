@@ -1952,6 +1952,13 @@
   "licenseName": "Apache 2.0",
   "parameters": 30.0
  },
+ "muse-glimmer-1-5": {
+  "inferenceParametersActiveBillions": null,
+  "inputModalityImage": true,
+  "inputModalitySpeech": false,
+  "licenseName": "Apache 2.0",
+  "parameters": 30.0
+ },
  "muse-spark-open": {
   "inferenceParametersActiveBillions": 42.0,
   "inputModalityImage": true,
