@@ -1,7 +1,7 @@
 {
   "upstream_host_model_rows": 309,
   "distinct_upstream_models": 309,
-  "kept": 89,
+  "kept": 90,
   "skipped_no_score": [
     "A.X-K2",
     "Agnes 2.5 Pro Theta",
@@ -96,7 +96,6 @@
     "LFM3-1.7B",
     "LFM3-VL-2B",
     "Ling 3.0 Tiny",
-    "Ling 3.2 Flash",
     "Ling-3.0-flash-Fin",
     "Ling-3.0-flash-VL",
     "Ling-3.2-air",
@@ -229,14 +228,14 @@
   "skipped_deprecated": [],
   "held_deprecated": [],
   "field_coverage": {
-    "rows": 89,
-    "cost_per_task": 89,
-    "cache_hit_price": 89,
+    "rows": 90,
+    "cost_per_task": 90,
+    "cache_hit_price": 90,
     "cache_write_price": 51,
-    "is_open_weights": 89,
-    "is_reasoning": 89,
+    "is_open_weights": 90,
+    "is_reasoning": 90,
     "release_date": 0,
-    "aa_slug": 89
+    "aa_slug": 90
   },
   "release_date_join": {
     "record": 0,
@@ -317,6 +316,7 @@
       "Inkling 2 Mini",
       "Inkling 2 Small",
       "Kimi K3.1 Pro",
+      "Ling 3.2 Flash",
       "MiMo-V2.6-Pro",
       "MiniMax-M4 (Low)",
       "MiniMax-M4 (Max)",
