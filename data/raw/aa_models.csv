@@ -2,7 +2,7 @@ model,provider,context,quality,price,speed,latency,price_in,price_out,quality_es
 "Claude Fable 5.2 (Max, Default Fallback)",Anthropic,1m,61.62,32.0,109.43108435079,258.580639267087,8.0,40.0,False,,,66.77,32.62961090672733,0.2,10.0,0,1,,claude-fable-5-2
 GPT-6.3 Astra (Max),OpenAI,1m,61.46,32.0,53.4592384998367,170.465978799814,8.0,40.0,False,,,43.2,8.064724848786053,0.4,10.0,0,1,,gpt-6-3-astra
 Gemini 4 Neon (Xhigh),Google,1m,59.1,12.0,129.823828562924,56.9622052714936,3.0,15.0,False,,,54.77,7.520994304010371,0.15,3.0,0,1,,gemini-4-neon
-"Claude Fable 5.2 (Xhigh, Default Fallback)",Anthropic,1m,58.99,32.0,110.038453186949,74.2710766540772,8.0,40.0,False,,,64.77,18.259961335094822,0.2,10.0,0,1,,claude-fable-5-2
+"Claude Fable 5.2 (Xhigh, Default Fallback)",Anthropic,1m,58.99,32.0,110.038453186948,74.2710766540772,8.0,40.0,False,,,64.77,18.259961335094822,0.2,10.0,0,1,,claude-fable-5-2
 GPT-6.3 Astra (Xhigh),OpenAI,1m,58.93,32.0,53.2161382184917,45.6207832444905,8.0,40.0,False,,,44.9,3.366666878696268,0.4,10.0,0,1,,gpt-6-3-astra
 "Claude Fable 5.2 (High, Default Fallback)",Anthropic,1m,58.05,32.0,109.605682260654,22.9529230892457,8.0,40.0,False,,,64.03,11.003059116911079,0.2,10.0,0,1,,claude-fable-5-2
 GPT-6.3 Astra (High),OpenAI,1m,57.64,32.0,55.2419625441529,14.5071021116164,8.0,40.0,False,,,43.1,2.391622841671564,0.4,10.0,0,1,,gpt-6-3-astra
