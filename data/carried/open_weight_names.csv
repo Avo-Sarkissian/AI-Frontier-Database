@@ -31,11 +31,21 @@ Claude Haiku 5.5 (Xhigh),0,aa_isOpenWeights,2026-10-27
 "Claude Opus 5.5 (Max, Default Fallback)",0,aa_isOpenWeights,2026-10-27
 "Claude Opus 5.5 (Medium, Default Fallback)",0,aa_isOpenWeights,2026-10-27
 "Claude Opus 5.5 (Xhigh, Default Fallback)",0,aa_isOpenWeights,2026-10-27
+"Claude Opus 5.6 (High, Default Fallback)",0,aa_isOpenWeights,2026-12-21
+"Claude Opus 5.6 (Low, Default Fallback)",0,aa_isOpenWeights,2026-12-21
+"Claude Opus 5.6 (Max, Default Fallback)",0,aa_isOpenWeights,2026-12-21
+"Claude Opus 5.6 (Medium, Default Fallback)",0,aa_isOpenWeights,2026-12-21
+"Claude Opus 5.6 (Xhigh, Default Fallback)",0,aa_isOpenWeights,2026-12-21
 "Claude Sonnet 5.5 (High, Default Fallback)",0,aa_isOpenWeights,2026-10-27
 "Claude Sonnet 5.5 (Low, Default Fallback)",0,aa_isOpenWeights,2026-10-27
 "Claude Sonnet 5.5 (Max, Default Fallback)",0,aa_isOpenWeights,2026-10-27
 "Claude Sonnet 5.5 (Medium, Default Fallback)",0,aa_isOpenWeights,2026-10-27
 "Claude Sonnet 5.5 (Xhigh, Default Fallback)",0,aa_isOpenWeights,2026-10-27
+"Claude Sonnet 5.6 (High, Default Fallback)",0,aa_isOpenWeights,2026-12-21
+"Claude Sonnet 5.6 (Low, Default Fallback)",0,aa_isOpenWeights,2026-12-21
+"Claude Sonnet 5.6 (Max, Default Fallback)",0,aa_isOpenWeights,2026-12-21
+"Claude Sonnet 5.6 (Medium, Default Fallback)",0,aa_isOpenWeights,2026-12-21
+"Claude Sonnet 5.6 (Xhigh, Default Fallback)",0,aa_isOpenWeights,2026-12-21
 Command A,1,aa_isOpenWeights,2026-05-06
 Command A+,1,aa_isOpenWeights,2026-06-09
 Command-R (Mar '24),1,aa_open_weights_catalogue,2026-06-16

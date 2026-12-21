@@ -1,15 +1,23 @@
 model,provider,context,quality,price,speed,latency,price_in,price_out,quality_estimated,coding,agentic,omniscience,cost_per_task,cache_hit_price,cache_write_price,is_open_weights,is_reasoning,release_date,aa_slug
+"Claude Opus 5.6 (Max, Default Fallback)",Anthropic,1m,64.82,16.0,0.0,0.0,4.0,20.0,False,,,68.83,11.371138948543853,0.2,5.0,0,1,,claude-opus-5-6
+"Claude Opus 5.6 (Xhigh, Default Fallback)",Anthropic,1m,61.99,16.0,0.0,0.0,4.0,20.0,False,,,67.47,3.350451146545223,0.2,5.0,0,1,,claude-opus-5-6
 "Claude Fable 5.2 (Max, Default Fallback)",Anthropic,1m,61.62,32.0,109.912795542756,230.853134455007,8.0,40.0,False,,,66.77,32.62961090672733,0.2,10.0,0,1,,claude-fable-5-2
 GPT-6.3 Astra (Max),OpenAI,1m,61.46,32.0,54.6645358387107,151.184505039839,8.0,40.0,False,,,43.2,8.064724848786053,0.4,10.0,0,1,,gpt-6-3-astra
+"Claude Opus 5.6 (High, Default Fallback)",Anthropic,1m,61.2,16.0,0.0,0.0,4.0,20.0,False,,,66.23,2.1218829370946524,0.2,5.0,0,1,,claude-opus-5-6
+"Claude Sonnet 5.6 (Max, Default Fallback)",Anthropic,1m,59.14,8.0,0.0,0.0,2.0,10.0,False,,,61.77,7.818412496032229,0.1,2.5,0,1,,claude-sonnet-5-6
 Gemini 4 Neon (Xhigh),Google,1m,59.1,12.0,131.302817248184,54.0836085529886,3.0,15.0,False,,,54.77,7.520994304010371,0.15,3.0,0,1,,gemini-4-neon
 "Claude Fable 5.2 (Xhigh, Default Fallback)",Anthropic,1m,58.99,32.0,110.150325687483,63.6786264015057,8.0,40.0,False,,,64.77,18.259961335094822,0.2,10.0,0,1,,claude-fable-5-2
 GPT-6.3 Astra (Xhigh),OpenAI,1m,58.93,32.0,54.263095998318,40.4377428810312,8.0,40.0,False,,,44.9,3.366666878696268,0.4,10.0,0,1,,gpt-6-3-astra
+"Claude Opus 5.6 (Medium, Default Fallback)",Anthropic,1m,58.91,16.0,0.0,0.0,4.0,20.0,False,,,65.07,1.5772212910247205,0.2,5.0,0,1,,claude-opus-5-6
+"Claude Opus 5.6 (Low, Default Fallback)",Anthropic,1m,58.71,16.0,0.0,0.0,4.0,20.0,False,,,64.8,1.4167031659158091,0.2,5.0,0,1,,claude-opus-5-6
 "Claude Fable 5.2 (High, Default Fallback)",Anthropic,1m,58.05,32.0,110.21535494467,21.5559600612105,8.0,40.0,False,,,64.03,11.003059116911079,0.2,10.0,0,1,,claude-fable-5-2
 GPT-6.3 Astra (High),OpenAI,1m,57.64,32.0,56.8612573270509,12.637378629787,8.0,40.0,False,,,43.1,2.391622841671564,0.4,10.0,0,1,,gpt-6-3-astra
+"Claude Sonnet 5.6 (Xhigh, Default Fallback)",Anthropic,1m,57.4,8.0,0.0,0.0,2.0,10.0,False,,,59.9,2.795148868242641,0.1,2.5,0,1,,claude-sonnet-5-6
 Gemini 4 Neon (High),Google,1m,56.83,12.0,128.525475814267,26.4317266179895,3.0,15.0,False,,,53.77,4.38868099517253,0.15,3.0,0,1,,gemini-4-neon
 "Claude Opus 5.5 (Max, Default Fallback)",Anthropic,1m,55.13,16.0,119.376474316827,335.26699904952,4.0,20.0,False,,,48.13,12.222114525505983,0.2,5.0,0,1,,claude-opus-5-5
 Gemini 4 Carbon (High),Google,1m,55.12,16.0,93.2018554039295,63.0824412980318,4.0,20.0,False,,,53.5,8.799811008672666,0.2,4.0,0,1,,gemini-4-carbon
 Gemini Helium (Xhigh),Google,1m,54.76,6.0,243.481055645713,25.3947892476177,1.5,7.5,False,,,47.97,3.7997387860125786,0.075,,0,1,,gemini-helium
+"Claude Sonnet 5.6 (High, Default Fallback)",Anthropic,1m,54.25,8.0,0.0,0.0,2.0,10.0,False,,,59.03,1.4044975794236005,0.1,2.5,0,1,,claude-sonnet-5-6
 GPT-6.2 Sol (Max),OpenAI,1m,53.81,8.0,67.9862608265291,93.8336581303725,2.0,10.0,False,,,40.37,1.142096342383229,0.1,2.5,0,1,,gpt-6-2-sol
 GPT-6.3 Astra (Medium),OpenAI,1m,53.68,32.0,56.7882094397329,3.10751366481452,8.0,40.0,False,,,40.63,1.2046366794000396,0.4,10.0,0,1,,gpt-6-3-astra
 "Claude Opus 5.5 (Xhigh, Default Fallback)",Anthropic,1m,53.57,16.0,113.507693300308,65.8139375109174,4.0,20.0,False,,,43.13,7.398021526556972,0.2,5.0,0,1,,claude-opus-5-5
@@ -23,11 +31,13 @@ Gemini 4 Neon (Medium),Google,1m,50.51,12.0,129.318685771012,19.7361610915186,3.
 Gemini 4 Carbon (Low),Google,1m,50.22,16.0,79.4255867852332,6.86675070529461,4.0,20.0,False,,,39.2,8.010827956072456,0.2,4.0,0,1,,gemini-4-carbon
 Gemini 4 Hydrogen (Xhigh),Google,1m,49.93,6.0,213.572047202399,36.0106836844295,1.5,7.5,False,,,46.27,3.606091858262653,0.075,,0,1,,gemini-4-hydrogen
 Gemini Helium (High),Google,1m,49.81,6.0,248.375462804132,13.7707068612202,1.5,7.5,False,,,46.53,2.280243190094752,0.075,,0,1,,gemini-helium
+"Claude Sonnet 5.6 (Medium, Default Fallback)",Anthropic,1m,49.07,8.0,0.0,0.0,2.0,10.0,False,,,56.77,0.7302983840656481,0.1,2.5,0,1,,claude-sonnet-5-6
 GPT-6.2 Sol (Medium),OpenAI,1m,47.89,8.0,69.1266557254456,2.99889312825204,2.0,10.0,False,,,34.2,0.47363610343910506,0.1,2.5,0,1,,gpt-6-2-sol
 "Claude Opus 5.5 (High, Default Fallback)",Anthropic,1m,47.64,16.0,109.574447550682,22.8603775038012,4.0,20.0,False,,,42.37,4.166621663755001,0.2,5.0,0,1,,claude-opus-5-5
 GPT-6.1 Terra (Max),OpenAI,1m,46.99,4.0,60.2880103917344,200.41402148929,1.0,5.0,False,,,29.57,1.0823609654084305,0.05,1.25,0,1,,gpt-6-1-terra
 Gemini 4 Hydrogen (High),Google,1m,46.77,6.0,199.129981249255,13.0177572302423,1.5,7.5,False,,,43.67,2.1653767055079887,0.075,,0,1,,gemini-4-hydrogen
 "Claude Sonnet 5.5 (Xhigh, Default Fallback)",Anthropic,1m,46.4,8.0,142.029927707646,26.31149169407,2.0,10.0,False,,,20.6,4.963604427944783,0.1,2.5,0,1,,claude-sonnet-5-5
+"Claude Sonnet 5.6 (Low, Default Fallback)",Anthropic,1m,45.92,8.0,0.0,0.0,2.0,10.0,False,,,56.2,0.552712577679632,0.1,2.5,0,1,,claude-sonnet-5-6
 "Claude Opus 5.5 (Medium, Default Fallback)",Anthropic,1m,44.71,16.0,111.156980703835,12.8477586555654,4.0,20.0,False,,,39.77,2.911699442759619,0.2,5.0,0,1,,claude-opus-5-5
 Kimi K3.1 Pro,Kimi,1m,43.06,8.0,36.3703747197825,3.66355749201249,2.0,10.0,False,,,29.87,4.59363842865948,0.2,,1,1,,kimi-k3-1-pro
 MiniMax-M4 (Max),MiniMax,1m,42.71,2.5250000000000004,84.5520405767948,1.33752891921075,0.8,3.1,False,,,16.4,1.9069976887688869,0.05,,0,1,,minimax-m4
