@@ -1,7 +1,7 @@
 {
-  "upstream_host_model_rows": 309,
-  "distinct_upstream_models": 309,
-  "kept": 90,
+  "upstream_host_model_rows": 310,
+  "distinct_upstream_models": 310,
+  "kept": 91,
   "skipped_no_score": [
     "A.X-K2",
     "Agnes 2.5 Pro Theta",
@@ -228,14 +228,14 @@
   "skipped_deprecated": [],
   "held_deprecated": [],
   "field_coverage": {
-    "rows": 90,
-    "cost_per_task": 90,
-    "cache_hit_price": 90,
+    "rows": 91,
+    "cost_per_task": 91,
+    "cache_hit_price": 91,
     "cache_write_price": 51,
-    "is_open_weights": 90,
-    "is_reasoning": 90,
+    "is_open_weights": 91,
+    "is_reasoning": 91,
     "release_date": 0,
-    "aa_slug": 90
+    "aa_slug": 91
   },
   "release_date_join": {
     "record": 0,
@@ -332,6 +332,7 @@
       "Qwen4 Max",
       "Solar Mini 4.5",
       "Step 5",
+      "SubQ Savant 1.5",
       "Tencent Hy4",
       "Tencent Hy4 Flash"
     ]
