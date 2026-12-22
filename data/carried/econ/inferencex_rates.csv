@@ -17,3 +17,4 @@ observed_on,hw_key,label,vendor,arch,tdp_w,cost_own_usd_per_chip_hr,cost_rent_us
 2026-11-27,trn3,Trainium3 PDS,AWS,Trainium3,9.99,1.05,1.05
 2026-12-10,trn3,Trainium3 PDS,AWS,Trainium3,,1.05,1.05
 2026-10-27,vr200,Vera Rubin NVL72,NVIDIA,Vera Rubin,1800,3.61,8.5
+2026-12-22,vr200,Vera Rubin NVL72,NVIDIA,Vera Rubin,2300,3.61,8.5
