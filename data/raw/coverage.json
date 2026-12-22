@@ -1,6 +1,6 @@
 {
-  "upstream_host_model_rows": 313,
-  "distinct_upstream_models": 313,
+  "upstream_host_model_rows": 314,
+  "distinct_upstream_models": 314,
   "kept": 93,
   "skipped_no_score": [
     "A.X-K2",
@@ -222,6 +222,7 @@
   ],
   "skipped_no_price": [
     "Command A+",
+    "Kimi K3.2 Flash",
     "Muse Glimmer 1.5 (Xhigh)",
     "Muse Wonder Full (Max)",
     "North Mini Code"
