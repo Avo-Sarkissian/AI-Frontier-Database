@@ -1,6 +1,6 @@
 {
-  "upstream_host_model_rows": 312,
-  "distinct_upstream_models": 312,
+  "upstream_host_model_rows": 313,
+  "distinct_upstream_models": 313,
   "kept": 93,
   "skipped_no_score": [
     "A.X-K2",
@@ -34,6 +34,7 @@
     "GPT-5.5 Instant (June 2026)",
     "GPT-5.5 Pro (Xhigh)",
     "GPT-6 Sol (Daybreak Blue, max)",
+    "GPT-6.3 Astra (Max, Default System Prompt)",
     "GPT-6.3 Astra (Persistent)",
     "Gemini 3 Deep Think",
     "Gemini 3.1 Pro Preview",
@@ -229,7 +230,7 @@
   "held_deprecated": [],
   "field_coverage": {
     "rows": 93,
-    "cost_per_task": 91,
+    "cost_per_task": 93,
     "cache_hit_price": 93,
     "cache_write_price": 51,
     "is_open_weights": 93,
