@@ -1,5 +1,5 @@
 name,family,params_b,active_b,context_k,quality,license,tags,moe,quality_estimated,coding,agentic,omniscience
-Kimi K3.1 Pro,Kimi,2800.0,104.0,1000,43.06,Kimi K3.1-Pro Licence,"vision,reasoning",True,False,,,29.87
+Kimi K3.1 Pro (Max),Kimi,2800.0,104.0,1000,43.06,Kimi K3.1-Pro Licence,"vision,reasoning",True,False,,,29.87
 DeepSeek V4.1 Flash 1214 (Max),DeepSeek,552.0,16.0,1000,37.67,MIT,"vision,reasoning",True,False,,,-0.53
 Mistral 5 Flash (Max),Mistral,422.0,24.0,1000,36.67,Mistral 5 Ecosystem Open Weight License,"vision,reasoning",True,False,,,8.2
 DeepSeek V4.1 Flash 1214 (High),DeepSeek,552.0,16.0,1000,35.59,MIT,"vision,reasoning",True,False,,,0.7
