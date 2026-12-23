@@ -1,6 +1,6 @@
 {
-  "upstream_host_model_rows": 314,
-  "distinct_upstream_models": 314,
+  "upstream_host_model_rows": 313,
+  "distinct_upstream_models": 313,
   "kept": 95,
   "skipped_no_score": [
     "A.X-K2",
@@ -34,7 +34,6 @@
     "GPT-5.5 Instant (June 2026)",
     "GPT-5.5 Pro (Xhigh)",
     "GPT-6 Sol (Daybreak Blue, max)",
-    "GPT-6.3 Astra (Max, Pre-Release, No Default System Prompt)",
     "GPT-6.3 Astra (Persistent)",
     "Gemini 3 Deep Think",
     "Gemini 3.1 Pro Preview",
