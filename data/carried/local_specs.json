@@ -776,6 +776,27 @@
   "licenseName": "GLM-5.3 License",
   "parameters": 753.0
  },
+ "glm-5-4": {
+  "inferenceParametersActiveBillions": 40.0,
+  "inputModalityImage": true,
+  "inputModalitySpeech": false,
+  "licenseName": "GLM-5.4 License",
+  "parameters": 754.0
+ },
+ "glm-5-4-high": {
+  "inferenceParametersActiveBillions": 40.0,
+  "inputModalityImage": true,
+  "inputModalitySpeech": false,
+  "licenseName": "GLM-5.4 License",
+  "parameters": 754.0
+ },
+ "glm-5-4-low": {
+  "inferenceParametersActiveBillions": 40.0,
+  "inputModalityImage": true,
+  "inputModalitySpeech": false,
+  "licenseName": "GLM-5.4 License",
+  "parameters": 754.0
+ },
  "glm-5-non-reasoning": {
   "inferenceParametersActiveBillions": 40.0,
   "inputModalityImage": false,

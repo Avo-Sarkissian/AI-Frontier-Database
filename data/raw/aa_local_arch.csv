@@ -197,3 +197,5 @@ Ling 3.2 Flash,inclusionAI/Ling-3.2-flash,mla,72,512.0,64.0,,,,,572.572,2026-12-
 Nanbeige4.3-3B,Nanbeige/Nanbeige4.3-3B,gqa,22,,,8.0,128.0,,,4.17,2026-12-09,
 Muse Glimmer 1.5 (Xhigh),unsloth/Muse-Glimmer-1.5-30B,gqa,52,,,2.0,128.0,2048.0,13.0,29.777,2026-12-18,sliding
 Kimi K3.1 Pro (Max),moonshotai/Kimi-K3.1-Pro,mla,93,512.0,64.0,,,,,2780.11,2026-12-22,
+GLM-5.4 (Max),zai-org/GLM-5.4,mla,78,512.0,64.0,,,,,753.986,2026-12-23,
+GLM-5.4 (Low),zai-org/GLM-5.4,mla,78,512.0,64.0,,,,,753.986,2026-12-23,

@@ -1,6 +1,7 @@
 name,family,params_b,active_b,context_k,quality,license,tags,moe,quality_estimated,coding,agentic,omniscience
 Kimi K3.1 Pro (Max),Kimi,2800.0,104.0,1000,43.06,Kimi K3.1-Pro Licence,"vision,reasoning",True,False,,,29.87
 DeepSeek V4.1 Flash 1214 (Max),DeepSeek,552.0,16.0,1000,37.67,MIT,"vision,reasoning",True,False,,,-0.53
+GLM-5.4 (Max),Z.ai,754.0,40.0,1000,37.17,GLM-5.4 License,"vision,reasoning",True,False,,,17.2
 Mistral 5 Flash (Max),Mistral,422.0,24.0,1000,36.67,Mistral 5 Ecosystem Open Weight License,"vision,reasoning",True,False,,,8.2
 DeepSeek V4.1 Flash 1214 (High),DeepSeek,552.0,16.0,1000,35.59,MIT,"vision,reasoning",True,False,,,0.7
 Amazon Ergo,Amazon,1100.0,55.0,1000,34.83,Amazon Ergo Open Weight License,reasoning,True,False,,,19.07
@@ -11,6 +12,7 @@ Ling 3.2 Flash,InclusionAI,560.0,25.0,1049,29.47,Mit,"vision,reasoning",True,Fal
 ERNIE 5.5 Flash Preview,Baidu,280.0,14.0,1024,28.91,Apache 2.0,reasoning,True,False,,,5.8
 Inkling 2 Small,Thinking Machines,594.0,17.0,1024,27.76,Apache 2.0,"vision,reasoning",True,False,,,16.1
 MiMo-V2.6-Pro,Xiaomi,1020.0,42.0,1000,27.43,MIT,"vision,audio,reasoning",True,False,,,-4.47
+GLM-5.4 (Low),Z.ai,754.0,40.0,1000,26.55,GLM-5.4 License,"vision,reasoning",True,False,,,-5.03
 GLM-5.3-Flash (Max),Z.ai,320.0,18.0,1000,25.9,MIT,"vision,reasoning",True,False,,,0.67
 Mistral Large 4 (High),Mistral,1050.0,52.0,1000,24.4,Mistral Ecosystem Open-Weight License,"vision,reasoning",True,False,,,5.13
 Qwen4 35B A3B (Xhigh),Alibaba,35.0,3.0,984,23.92,Apache 2.0,"vision,reasoning",True,False,,,2.37
