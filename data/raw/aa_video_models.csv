@@ -11,7 +11,7 @@ Wan 3.0,wan-3-0,Alibaba,,,True,False,1137.68,12.0,1088.12,12.0,True,12.0,,
 MiniMax H3 Max,minimax-h3-max-oct,Fal,,,True,False,1134.02,9.6,1122.29,9.6,True,9.6,,
 FLUX 3 Max,flux-3-max,Fal,,,True,False,1133.88,8.7,1042.66,8.7,True,8.7,,
 Hyperflow H3,hyperflow-h3,Video Rebirth,,,True,False,1133.35,9.0,1119.57,9.0,True,9.0,,
-MiniMax H3 (768p),minimax-h3-768p,MiniMax,,,True,False,1126.71,4.8,1111.58,4.8,True,4.8,110.105042042,MiniMax
+MiniMax H3 (768p),minimax-h3-768p,MiniMax,,,True,False,1126.71,4.8,1111.58,4.8,True,4.8,110.587929599,MiniMax
 Kling 4.0,kling-4-0,KlingAI,,,True,False,1114.84,12.6,1128.27,12.6,True,12.6,,
 Gemini Omni Flash 1.2,gemini-omni-flash-1-2,Google,,,True,False,1109.0,6.26,1052.22,6.26,True,6.26,,
 Dreamina Seedance 2.5,seedance-2-5-1080p,ByteDance Seed,,,True,False,1108.14,34.12,1125.42,34.12,True,34.12,,
@@ -40,7 +40,7 @@ Veo 3.1 Lite,veo-3-1-lite,Google,Google Veo,2026-03-31,True,False,937.79,3.0,919
 LTX-2.5 Pro,ltx-2-5-pro,Lightricks,LTX,2026-08-11,True,True,922.95,10.2,895.32,10.2,True,10.2,,
 LTX-2.5 Fast,ltx-2-5-fast,Lightricks,LTX,2026-08-11,True,True,921.88,7.8,909.09,7.8,True,7.8,,
 Runway Gen-4.5 (720p),runway-gen-4-5,Runway,Runway,2025-12-01,True,False,910.21,7.2,892.06,7.2,False,,,
-Vidu Q3 Pro,vidu-q3-pro,Vidu,Vidu,2026-01-30,True,False,903.03,7.2,903.92,7.2,True,7.2,91.0164134295001,Vidu
+Vidu Q3 Pro,vidu-q3-pro,Vidu,Vidu,2026-01-30,True,False,903.03,7.2,903.92,7.2,True,7.2,91.6127230255001,Vidu
 Vidu Q3 Turbo,vidu-q3-turbo,Vidu,Vidu,2026-02-09,True,False,890.83,3.9,915.03,3.9,True,3.9,38.6118577909999,Vidu
 Kling O1 Pro (January),kling-o1-pro-january,KlingAI,Kling,2026-01-13,True,False,888.43,6.72,870.47,6.72,False,,,
 LTX-2.3 Fast,ltx-2-3-fast,Lightricks,LTX,2026-03-05,True,True,844.08,3.6,821.27,3.6,True,3.6,17.5472422690001,Lightricks
