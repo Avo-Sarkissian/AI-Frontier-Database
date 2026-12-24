@@ -1,6 +1,6 @@
 {
-  "upstream_host_model_rows": 313,
-  "distinct_upstream_models": 313,
+  "upstream_host_model_rows": 314,
+  "distinct_upstream_models": 314,
   "kept": 96,
   "skipped_no_score": [
     "A.X-K2",
@@ -212,6 +212,7 @@
     "Tiny Aya Global",
     "Tri-21B-Think",
     "Trinity Large Thinking",
+    "dfs-flash1",
     "gpt-oss-120b (High)",
     "gpt-oss-120b (Low)",
     "gpt-oss-20b (High)",
