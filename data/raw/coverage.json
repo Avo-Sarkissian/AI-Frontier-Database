@@ -1,7 +1,7 @@
 {
   "upstream_host_model_rows": 313,
   "distinct_upstream_models": 313,
-  "kept": 95,
+  "kept": 96,
   "skipped_no_score": [
     "A.X-K2",
     "Agnes 2.5 Pro Theta",
@@ -34,7 +34,6 @@
     "GPT-5.5 Instant (June 2026)",
     "GPT-5.5 Pro (Xhigh)",
     "GPT-6 Sol (Daybreak Blue, max)",
-    "GPT-6.3 Astra (Persistent)",
     "Gemini 3 Deep Think",
     "Gemini 3.1 Pro Preview",
     "Gemini 3.5 Flash-Lite",
@@ -227,14 +226,14 @@
   "skipped_deprecated": [],
   "held_deprecated": [],
   "field_coverage": {
-    "rows": 95,
-    "cost_per_task": 95,
-    "cache_hit_price": 95,
-    "cache_write_price": 52,
-    "is_open_weights": 95,
-    "is_reasoning": 95,
+    "rows": 96,
+    "cost_per_task": 96,
+    "cache_hit_price": 96,
+    "cache_write_price": 53,
+    "is_open_weights": 96,
+    "is_reasoning": 96,
     "release_date": 0,
-    "aa_slug": 95
+    "aa_slug": 96
   },
   "release_date_join": {
     "record": 0,
@@ -292,6 +291,7 @@
       "GPT-6.3 Astra (Low)",
       "GPT-6.3 Astra (Max)",
       "GPT-6.3 Astra (Medium)",
+      "GPT-6.3 Astra (Persistent)",
       "GPT-6.3 Astra (Xhigh)",
       "Gemini 4 Carbon (High)",
       "Gemini 4 Carbon (Low)",
