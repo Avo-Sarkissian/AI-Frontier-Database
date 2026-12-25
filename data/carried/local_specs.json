@@ -1455,6 +1455,13 @@
   "licenseName": "Mit",
   "parameters": 560.0
  },
+ "ling-3-3-flash": {
+  "inferenceParametersActiveBillions": 25.0,
+  "inputModalityImage": true,
+  "inputModalitySpeech": false,
+  "licenseName": "MIT",
+  "parameters": 560.0
+ },
  "ling-flash-2-0": {
   "inferenceParametersActiveBillions": 6.1,
   "inputModalityImage": false,

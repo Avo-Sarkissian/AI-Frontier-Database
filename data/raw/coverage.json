@@ -1,6 +1,6 @@
 {
-  "upstream_host_model_rows": 314,
-  "distinct_upstream_models": 314,
+  "upstream_host_model_rows": 315,
+  "distinct_upstream_models": 315,
   "kept": 96,
   "skipped_no_score": [
     "A.X-K2",
@@ -221,6 +221,7 @@
   ],
   "skipped_no_price": [
     "Command A+",
+    "Ling 3.3 Flash",
     "Muse Wonder Full (Max)",
     "North Mini Code"
   ],

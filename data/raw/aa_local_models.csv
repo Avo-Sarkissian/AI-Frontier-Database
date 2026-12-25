@@ -1,5 +1,6 @@
 name,family,params_b,active_b,context_k,quality,license,tags,moe,quality_estimated,coding,agentic,omniscience
 Kimi K3.1 Pro (Max),Kimi,2800.0,104.0,1000,43.16,Kimi K3.1-Pro Licence,"vision,reasoning",True,False,,,29.87
+Ling 3.3 Flash,InclusionAI,560.0,25.0,1049,41.1,MIT,"vision,reasoning",True,False,,,20.33
 DeepSeek V4.1 Flash 1214 (Max),DeepSeek,552.0,16.0,1000,39.57,MIT,"vision,reasoning",True,False,,,-0.53
 DeepSeek V4.1 Flash 1214 (High),DeepSeek,552.0,16.0,1000,37.43,MIT,"vision,reasoning",True,False,,,0.7
 GLM-5.4 (Max),Z.ai,754.0,40.0,1000,37.17,GLM-5.4 License,"vision,reasoning",True,False,,,17.2
