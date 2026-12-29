@@ -1,7 +1,7 @@
 {
   "upstream_host_model_rows": 320,
   "distinct_upstream_models": 320,
-  "kept": 101,
+  "kept": 102,
   "skipped_no_score": [
     "A.X-K2",
     "Agnes 2.5 Pro Theta",
@@ -221,21 +221,20 @@
   ],
   "skipped_no_price": [
     "Command A+",
-    "Ling 3.3 Flash",
     "Muse Wonder Full (Max)",
     "North Mini Code"
   ],
   "skipped_deprecated": [],
   "held_deprecated": [],
   "field_coverage": {
-    "rows": 101,
-    "cost_per_task": 101,
-    "cache_hit_price": 101,
-    "cache_write_price": 57,
-    "is_open_weights": 101,
-    "is_reasoning": 101,
+    "rows": 102,
+    "cost_per_task": 102,
+    "cache_hit_price": 102,
+    "cache_write_price": 58,
+    "is_open_weights": 102,
+    "is_reasoning": 102,
     "release_date": 0,
-    "aa_slug": 101
+    "aa_slug": 102
   },
   "release_date_join": {
     "record": 0,
@@ -324,6 +323,7 @@
       "Kimi K3.2 Flash (Max)",
       "Kimi K3.2 Flash (Medium)",
       "Kimi K3.2 Flash (Xhigh)",
+      "Ling 3.3 Flash",
       "MiMo-V2.6-Pro",
       "MiniMax-M4 (Low)",
       "MiniMax-M4 (Max)",
