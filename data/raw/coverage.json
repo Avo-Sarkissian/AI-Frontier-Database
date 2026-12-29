@@ -1,7 +1,7 @@
 {
-  "upstream_host_model_rows": 315,
-  "distinct_upstream_models": 315,
-  "kept": 96,
+  "upstream_host_model_rows": 320,
+  "distinct_upstream_models": 320,
+  "kept": 101,
   "skipped_no_score": [
     "A.X-K2",
     "Agnes 2.5 Pro Theta",
@@ -228,14 +228,14 @@
   "skipped_deprecated": [],
   "held_deprecated": [],
   "field_coverage": {
-    "rows": 96,
-    "cost_per_task": 96,
-    "cache_hit_price": 96,
-    "cache_write_price": 53,
-    "is_open_weights": 96,
-    "is_reasoning": 96,
+    "rows": 101,
+    "cost_per_task": 101,
+    "cache_hit_price": 101,
+    "cache_write_price": 57,
+    "is_open_weights": 101,
+    "is_reasoning": 101,
     "release_date": 0,
-    "aa_slug": 96
+    "aa_slug": 101
   },
   "release_date_join": {
     "record": 0,
@@ -269,6 +269,7 @@
       "DeepSeek V4.1 Flash 1214 (High)",
       "DeepSeek V4.1 Flash 1214 (Low)",
       "DeepSeek V4.1 Flash 1214 (Max)",
+      "DeepSeek V4.1 Flash 1214 (Non-reasoning)",
       "ERNIE 5.5 Flash Preview",
       "GLM-5.3-Flash (Max)",
       "GLM-5.4 (Low)",
@@ -318,7 +319,11 @@
       "Inkling 2 Mini",
       "Inkling 2 Small",
       "Kimi K3.1 Pro (Max)",
+      "Kimi K3.2 Flash (High)",
+      "Kimi K3.2 Flash (Low)",
       "Kimi K3.2 Flash (Max)",
+      "Kimi K3.2 Flash (Medium)",
+      "Kimi K3.2 Flash (Xhigh)",
       "MiMo-V2.6-Pro",
       "MiniMax-M4 (Low)",
       "MiniMax-M4 (Max)",
