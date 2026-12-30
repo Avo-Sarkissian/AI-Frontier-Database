@@ -1,6 +1,6 @@
 {
-  "upstream_host_model_rows": 320,
-  "distinct_upstream_models": 320,
+  "upstream_host_model_rows": 321,
+  "distinct_upstream_models": 321,
   "kept": 102,
   "skipped_no_score": [
     "A.X-K2",
@@ -222,7 +222,8 @@
   "skipped_no_price": [
     "Command A+",
     "Muse Wonder Full (Max)",
-    "North Mini Code"
+    "North Mini Code",
+    "Xing4.1-flash"
   ],
   "skipped_deprecated": [],
   "held_deprecated": [],

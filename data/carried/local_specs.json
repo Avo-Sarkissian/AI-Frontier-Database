@@ -2994,5 +2994,12 @@
   "inputModalitySpeech": false,
   "licenseName": "LLAMA 3.1 COMMUNITY LICENSE AGREEMENT",
   "parameters": 405.0
+ },
+ "xing4-1-flash": {
+  "inferenceParametersActiveBillions": 17.0,
+  "inputModalityImage": false,
+  "inputModalitySpeech": false,
+  "licenseName": "Apache 2.0",
+  "parameters": 285.0
  }
 }
