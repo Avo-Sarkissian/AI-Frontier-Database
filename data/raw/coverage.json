@@ -1,7 +1,7 @@
 {
   "upstream_host_model_rows": 322,
   "distinct_upstream_models": 322,
-  "kept": 100,
+  "kept": 103,
   "skipped_no_score": [
     "A.X-K2",
     "Agnes 2.5 Pro Theta",
@@ -221,9 +221,6 @@
   ],
   "skipped_no_price": [
     "Command A+",
-    "Grok 5 (High)",
-    "Grok 5 (Low)",
-    "Grok 5 (Medium)",
     "Muse Wonder Full (Max)",
     "North Mini Code",
     "Xing4.1-flash"
@@ -231,14 +228,14 @@
   "skipped_deprecated": [],
   "held_deprecated": [],
   "field_coverage": {
-    "rows": 100,
-    "cost_per_task": 100,
-    "cache_hit_price": 100,
+    "rows": 103,
+    "cost_per_task": 103,
+    "cache_hit_price": 103,
     "cache_write_price": 58,
-    "is_open_weights": 100,
-    "is_reasoning": 100,
+    "is_open_weights": 103,
+    "is_reasoning": 103,
     "release_date": 0,
-    "aa_slug": 100
+    "aa_slug": 103
   },
   "release_date_join": {
     "record": 0,
@@ -316,7 +313,10 @@
       "Gemini Helium (Medium)",
       "Gemini Helium (Minimal)",
       "Gemini Helium (Xhigh)",
+      "Grok 5 (High)",
+      "Grok 5 (Low)",
       "Grok 5 (Max)",
+      "Grok 5 (Medium)",
       "Inkling 2 Mini",
       "Inkling 2 Small",
       "Kimi K3.1 Pro (Max)",
